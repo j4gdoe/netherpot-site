@@ -12,6 +12,8 @@
 <style>
 :root{--bg:#070708;--fg:#fafafa;--mut:#c4c4ca;--line:rgba(255,255,255,.14);--sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* Dedicated overall leaderboard is a fixed viewport; prevent document-level scrolling. */
+html:has(body[data-page="leaderboard"]), body[data-page="leaderboard"]{height:100%;overflow:hidden;overscroll-behavior:none}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
 #bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none;transform:translateZ(0)}
@@ -274,8 +276,8 @@ body[data-page="leaderboard"]{overflow-x:hidden;background:#03050a;color:#f5f6fb
 body[data-page="leaderboard"] #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body[data-page="leaderboard"] main{position:relative;z-index:1;padding:0!important;margin:0!important}
 body[data-page="leaderboard"] main > section:not(#leaderboard){display:none!important}
-body[data-page="leaderboard"] #leaderboard{display:block!important;padding:0!important;margin:0!important;min-height:100vh}
-body[data-page="leaderboard"] .showcase-shell{position:relative;isolation:isolate;width:100%;height:100svh;min-height:650px;overflow:hidden;background:linear-gradient(180deg,rgba(42,29,7,.42) 0%,rgba(18,14,10,.22) 31%,rgba(3,5,10,.48) 70%,rgba(3,5,10,.68) 100%)}
+body[data-page="leaderboard"] #leaderboard{display:block!important;padding:0!important;margin:0!important;height:100%;min-height:0;overflow:hidden}
+body[data-page="leaderboard"] .showcase-shell{position:relative;isolation:isolate;width:100%;height:100svh;min-height:0;overflow:hidden;background:linear-gradient(180deg,rgba(42,29,7,.42) 0%,rgba(18,14,10,.22) 31%,rgba(3,5,10,.48) 70%,rgba(3,5,10,.68) 100%)}
 body[data-page="leaderboard"] .showcase-header{display:none}
 .showcase-brand{position:absolute;z-index:10;top:23px;left:50%;transform:translateX(-50%);font:600 1.3rem/1 var(--mono);letter-spacing:.34em;color:#f5f6fb}
 .scroll-hint{position:absolute;z-index:10;top:28px;left:3.8%;font:600 .65rem var(--mono);letter-spacing:.09em;color:#8e98ab;text-transform:uppercase}
@@ -513,9 +515,14 @@ body[data-page="leaderboard"] .showcase-rank .rank-number {
   text-shadow: none !important;
 }
 body[data-page="leaderboard"] .showcase-rank .rank-hash {
-  margin-right: .06em;
-  opacity: .92;
-  font-weight: 300;
+  margin-right: 0;
+  opacity: 1;
+  font-weight: 400;
+  display: inline-block;
+  width: .8em;
+  min-width: .8em;
+  text-align: center;
+  overflow: hidden;
 }
 body[data-page="leaderboard"] .showcase-rank .rank-number {
   opacity: 1;
@@ -607,6 +614,317 @@ body[data-page="leaderboard"] #topnav{z-index:20}
 
 body[data-bg-variant="lt3"]
 @media(prefers-reduced-motion:reduce){#blue-atmosphere{animation:none}}
+</style>
+
+<style id="kinetic-reel">
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.kinetic{display:inline-block;position:relative;vertical-align:baseline;max-width:100%}
+.kinetic-line{white-space:nowrap;vertical-align:top;display:inline-block;overflow:hidden;margin:-.12em -.04em;padding:.12em .04em}
+.kinetic-line.out{position:absolute;top:0;left:0}
+.kinetic .char{display:inline-block;will-change:transform}
+@keyframes reel-char-in{0%{transform:translateY(calc(var(--way, 1) * 150%))}}
+@keyframes reel-char-out{to{transform:translateY(calc(var(--way, 1) * -150%))}}
+.kinetic-line.in .char{animation:reel-char-in .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 26ms)}
+.kinetic-line.out .char{animation:reel-char-out .24s cubic-bezier(.55,0,1,.45) both;animation-delay:calc(var(--i) * 9ms)}
+.kinetic-line.in.is-seed .char{animation:none}
+
+body[data-page="leaderboard"] .showcase-info,
+body[data-page="leaderboard"] .showcase-info.transition-out,
+body[data-page="leaderboard"] .showcase-info.transition-in{
+  opacity:1!important;filter:none!important;transform:none!important;animation:none!important
+}
+body[data-page="leaderboard"] .showcase-rank.transition-out,
+body[data-page="leaderboard"] .showcase-rank.transition-in{
+  animation:none!important;opacity:1!important;filter:none!important;transform:none!important
+}
+body[data-page="leaderboard"] .showcase-rank .rank-number{
+  overflow:hidden;display:inline-block;line-height:.8;vertical-align:middle
+}
+body[data-page="leaderboard"] .showcase-nick{overflow:hidden;line-height:1}
+body[data-page="leaderboard"] .showcase-place .place-number,
+body[data-page="leaderboard"] .showcase-place .place-title{overflow:hidden;display:inline-block;line-height:1;vertical-align:middle}
+body[data-page="leaderboard"] .showcase-counter-rank{display:inline-block;overflow:hidden;vertical-align:bottom}
+body[data-page="leaderboard"] .showcase-player-stage,
+body[data-page="leaderboard"] .showcase-player-stage.transition-out,
+body[data-page="leaderboard"] .showcase-player-stage.transition-in{
+  overflow:hidden!important;opacity:1!important;filter:none!important;
+  transform:none!important;animation:none!important;transition:none!important
+}
+body[data-page="leaderboard"] .showcase-player-stage .skin-snap{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3
+}
+body[data-page="leaderboard"] #lbSkinCanvas{
+  position:relative;z-index:2;transform:translate3d(0,0,0);will-change:transform
+}
+@media (prefers-reduced-motion:reduce){
+  .kinetic-line.in .char,.kinetic-line.out .char{animation:none!important}
+}
+</style>
+
+
+<style id="stable-kinetic-leaderboard-fix">
+/* Keep the showcase geometry stable: only the glyphs inside these slots animate. */
+body[data-page="leaderboard"] .showcase-info,
+body[data-page="leaderboard"] .showcase-info.transition-out,
+body[data-page="leaderboard"] .showcase-info.transition-in {
+  transform:none!important; filter:none!important; animation:none!important;
+}
+body[data-page="leaderboard"] .showcase-nick {
+  display:block; width:100%; min-height:1em; height:1em; line-height:1!important;
+  overflow:hidden!important; white-space:nowrap; overflow-wrap:normal!important;
+  font-size:clamp(2rem,4.4vw,5.3rem)!important; letter-spacing:-.055em;
+}
+body[data-page="leaderboard"] .showcase-nick > .kinetic {
+  display:block; position:relative; width:100%; height:1em; max-width:100%; overflow:hidden;
+}
+body[data-page="leaderboard"] .showcase-nick .kinetic-line {
+  display:block; width:max-content; height:1em; line-height:1; margin:0; padding:0;
+}
+body[data-page="leaderboard"] .showcase-nick .kinetic-line.out {position:absolute;left:0;top:0}
+body[data-page="leaderboard"] .showcase-place {flex-wrap:nowrap!important; white-space:nowrap; min-height:1.25em}
+body[data-page="leaderboard"] .showcase-place .place-number {
+  display:inline-flex!important; align-items:center; justify-content:center; flex:0 0 3.2ch;
+  width:3.2ch; height:1em; overflow:hidden!important; white-space:nowrap;
+}
+body[data-page="leaderboard"] .showcase-place .place-title {
+  display:inline-flex!important; align-items:center; flex:0 0 12ch; width:12ch; height:1em;
+  overflow:hidden!important; white-space:nowrap; margin-left:4px;
+}
+body[data-page="leaderboard"] .showcase-place .kinetic {
+  display:block; position:relative; width:100%; height:1em; overflow:hidden;
+}
+body[data-page="leaderboard"] .showcase-place .kinetic-line {
+  display:block; width:max-content; height:1em; line-height:1; margin:0; padding:0;
+}
+body[data-page="leaderboard"] .showcase-place .kinetic-line.out {position:absolute;left:0;top:0}
+body[data-page="leaderboard"] .showcase-rank .rank-number {
+  display:inline-block; width:.8em; min-width:.8em; text-align:center; overflow:hidden;
+}
+body[data-page="leaderboard"] .namemc-link { flex:none; transform:none!important; }
+body[data-page="leaderboard"] .namemc-link:hover { transform:none!important; }
+@media(max-width:640px){
+ body[data-page="leaderboard"] .showcase-nick{font-size:clamp(1rem,7vw,3rem)!important;letter-spacing:-.045em}
+ body[data-page="leaderboard"] .showcase-place{gap:6px}
+ body[data-page="leaderboard"] .showcase-place .place-title{flex-basis:12ch;width:12ch;font-size:.58rem}
+}
+</style>
+
+
+<style id="targeted-nickname-and-place-text-fix">
+/* Only correct the nickname scale and the nested kinetic text sizing. */
+body[data-page="leaderboard"] .showcase-nick {
+  font-size: clamp(1.5rem, 3.2vw, 3.2rem) !important;
+  letter-spacing: -.045em !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number {
+  font-size: clamp(1.25rem, 2vw, 2rem) !important;
+  letter-spacing: .025em !important;
+  margin-left: 0 !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-title {
+  font-size: .72rem !important;
+  letter-spacing: .12em !important;
+  margin-left: 4px !important;
+}
+/* The broad .showcase-place span rule was shrinking every nested span repeatedly. */
+body[data-page="leaderboard"] .showcase-place .kinetic,
+body[data-page="leaderboard"] .showcase-place .kinetic-line,
+body[data-page="leaderboard"] .showcase-place .kinetic-line .char {
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  margin-left: 0 !important;
+  vertical-align: baseline !important;
+}
+@media (max-width: 640px) {
+  body[data-page="leaderboard"] .showcase-nick {
+    font-size: clamp(1.32rem, 5.05vw, 2.15rem) !important;
+    letter-spacing: -.045em !important;
+  }
+}
+</style>
+
+
+
+<style id="fixed-v5-precise-overrides">
+/* Nicknames: a tiny extra horizontal safety margin; preserve kinetic animation. */
+body[data-page="leaderboard"] .showcase-nick {
+  font-size: clamp(1.42rem, 2.98vw, 2.98rem) !important;
+  letter-spacing: -.05em !important;
+  height: 1.18em !important;
+  min-height: 1.18em !important;
+  line-height: 1.12 !important;
+  overflow: visible !important;
+}
+body[data-page="leaderboard"] .showcase-nick > .kinetic {
+  height: 1.18em !important;
+  overflow: hidden !important;
+}
+body[data-page="leaderboard"] .showcase-nick .kinetic-line {
+  height: 1.18em !important;
+  line-height: 1.12 !important;
+  padding: 0 0 .06em !important;
+  box-sizing: border-box !important;
+}
+/* Tight, even spacing around the rank, without changing its rolling animation. */
+body[data-page="leaderboard"] .showcase-place { gap: 0 !important; }
+body[data-page="leaderboard"] .showcase-place .place-bracket {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  letter-spacing: 0 !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 .12em !important;
+  letter-spacing: 0 !important;
+}
+/* Wider label viewport; leave the v2 kinetic-line animation rules intact. */
+body[data-page="leaderboard"] .showcase-place .place-title {
+  flex: 0 0 15ch !important;
+  width: 15ch !important;
+  margin-left: .5em !important;
+  font-size: .756rem !important;
+  letter-spacing: .12em !important;
+}
+@media (max-width: 640px) {
+  body[data-page="leaderboard"] .showcase-place .place-title {
+    flex-basis: 15ch !important;
+    width: 15ch !important;
+    font-size: .61rem !important;
+  }
+}
+</style>
+
+
+<style id="rank-digit-tight-spacing-only">
+/* Tighten only the spacing between the two rolling digits and the small counter rank. */
+body[data-page="leaderboard"] .showcase-rank { gap: 0 !important; }
+body[data-page="leaderboard"] .showcase-rank .rank-hash { width: .52em !important; min-width: .52em !important; }
+body[data-page="leaderboard"] .showcase-counter-rank { letter-spacing: 0 !important; }
+</style>
+
+<style id="fixed-v12-rank-digit-and-counter-spacing">
+/* Keep both large digit slots wide enough for the glyphs, while aligning their edges together. */
+body[data-page="leaderboard"] .showcase-rank .rank-hash,
+body[data-page="leaderboard"] .showcase-rank .rank-number {
+  flex: 0 0 .62em !important;
+  width: .62em !important;
+  min-width: .62em !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+body[data-page="leaderboard"] .showcase-rank .rank-hash {
+  text-align: right !important;
+  padding-right: .015em !important;
+}
+body[data-page="leaderboard"] .showcase-rank .rank-number {
+  text-align: left !important;
+  padding-left: .015em !important;
+}
+/* The generic counter span rule was adding 7px to every animated character inside #1. */
+body[data-page="leaderboard"] .showcase-counter .showcase-counter-rank span {
+  margin-left: 0 !important;
+}
+body[data-page="leaderboard"] .showcase-counter .showcase-counter-rank .kinetic-line {
+  margin-left: 0 !important;
+  letter-spacing: 0 !important;
+}
+body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-hash { display:inline-block; margin:0 !important; }
+body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digits { display:inline-block; margin:0 !important; vertical-align:bottom; }
+body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digits { display:inline-flex; align-items:flex-end; gap:0; }
+body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digit { display:inline-block; margin:0 !important; }
+/* Match the rank-to-label gap to the ordinary word spacing in "ИЗ 10 ИГРОКОВ". */
+body[data-page="leaderboard"] .showcase-counter > span:not(.showcase-counter-rank) {
+  margin-left: 0 !important;
+}
+</style>
+
+<style id="place-rank-digit-only-animation">
+/* The bracketed rank keeps # static; each digit owns its own reel so unchanged digits stay still. */
+body[data-page="leaderboard"] .showcase-place .place-rank-prefix,
+body[data-page="leaderboard"] .showcase-place .place-rank-digit {
+  display: inline-block; vertical-align: middle; overflow: hidden;
+}
+body[data-page="leaderboard"] .showcase-place .place-rank-digit {
+  width: .62em; min-width: .62em; text-align: center;
+}
+body[data-page="leaderboard"] .showcase-place .place-rank-digit > .kinetic {
+  display: block; position: relative; width: 100%; height: 1em; overflow: hidden;
+}
+body[data-page="leaderboard"] .showcase-place .place-rank-digit .kinetic-line {
+  display: block; width: 100%; height: 1em; line-height: 1; margin: 0; padding: 0;
+}
+body[data-page="leaderboard"] .showcase-place .place-rank-digit .kinetic-line.out {
+  position: absolute; left: 0; top: 0;
+}
+</style>
+
+<style id="compact-bracketed-rank-final-fix">
+/* Keep the animated bracketed rank compact and at bracket-sized typography. */
+body[data-page="leaderboard"] .showcase-place .place-number {
+  display: inline-flex !important; align-items: center !important; gap: 0 !important;
+  margin: 0 !important; padding: 0 !important; white-space: nowrap !important;
+  font-size: inherit !important; letter-spacing: 0 !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-prefix,
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit {
+  display: inline-block !important; flex: 0 0 auto !important;
+  font-size: 1em !important; line-height: 1em !important;
+  letter-spacing: 0 !important; margin: 0 !important; padding: 0 !important;
+  vertical-align: middle !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-prefix {
+  width: auto !important; min-width: 0 !important;
+  margin-right: .10em !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit {
+  width: .56em !important; min-width: .56em !important;
+  text-align: center !important; overflow: hidden !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit > .kinetic {
+  width: 100% !important; height: 1em !important; overflow: hidden !important;
+}
+body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit .kinetic-line {
+  width: 100% !important; height: 1em !important; line-height: 1em !important;
+  margin: 0 !important; padding: 0 !important; letter-spacing: 0 !important;
+}
+</style>
+
+
+<style id="large-rank-reel-clipping-fix">
+/* Keep outgoing and incoming large rank digits inside their own fixed-height window. */
+body[data-page="leaderboard"] .showcase-rank .rank-hash,
+body[data-page="leaderboard"] .showcase-rank .rank-number {
+  overflow: hidden !important;
+  position: relative !important;
+  vertical-align: top !important;
+}
+body[data-page="leaderboard"] .showcase-rank .rank-hash > .kinetic,
+body[data-page="leaderboard"] .showcase-rank .rank-number > .kinetic {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: .8em !important;
+  overflow: hidden !important;
+  line-height: .8 !important;
+}
+body[data-page="leaderboard"] .showcase-rank .rank-hash .kinetic-line,
+body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line {
+  display: block !important;
+  width: 100% !important;
+  height: .8em !important;
+  line-height: .8 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+body[data-page="leaderboard"] .showcase-rank .rank-hash .kinetic-line.out,
+body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line.out {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+}
 </style>
 
 </head>
@@ -704,19 +1022,19 @@ body[data-bg-variant="lt3"]
     <button type="button" id="closeSkinInspector" hidden aria-label="Закрыть игрока"></button><div id="lbSkinNametag" hidden></div>
     <div class="showcase-info" id="showcaseInfo">
       <div class="showcase-region" id="showcaseRegion">✦ OVERALL / TOP 10</div>
-      <div class="showcase-place" id="showcasePlace"><span class="place-bracket">[</span><span class="place-number" id="selectedPlaceNumber">#01</span><span class="place-bracket">]</span><span class="place-title" id="selectedPlaceTitle">ЧЕМПИОН</span></div>
+      <div class="showcase-place" id="showcasePlace"><span class="place-bracket">[</span><span class="place-number" id="selectedPlaceNumber"><span class="place-rank-prefix">#</span><span class="place-rank-digit" id="selectedPlaceTens">0</span><span class="place-rank-digit" id="selectedPlaceOnes">1</span></span><span class="place-bracket">]</span><span class="place-title" id="selectedPlaceTitle">ЧЕМПИОН</span></div>
       <h1 class="showcase-nick" id="lbSkinTitle">vetakua</h1>
       <div class="showcase-profile-grid" id="showcaseProfileGrid" aria-label="Позиция игрока в рейтинге"><div><span>GL</span><strong id="rankGL">#01</strong></div><div><span>EU</span><strong id="rankEU">—</strong></div><div><span>NA</span><strong id="rankNA">—</strong></div><div><span>AS</span><strong id="rankAS">—</strong></div></div>
       <a class="namemc-link" id="namemcLink" href="https://namemc.com/profile/vetakua.1" target="_blank" rel="noopener noreferrer">NameMC профиль <span aria-hidden="true">↗</span></a>
     </div>
     <div class="showcase-player" id="skinInspector" aria-hidden="false">
-      <div class="showcase-rank transition-out" id="lbSkinRank" aria-hidden="true"><span class="rank-hash">#</span><span class="rank-number">1</span></div>
-      <div class="showcase-player-stage transition-out" id="showcasePlayerStage"><canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока"></canvas></div>
+      <div class="showcase-rank" id="lbSkinRank" aria-hidden="true"><span class="rank-hash" id="lbSkinRankTens">0</span><span class="rank-number" id="lbSkinRankNum">1</span></div>
+      <div class="showcase-player-stage" id="showcasePlayerStage"><canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока"></canvas></div>
       <div class="skin-inspector-status" id="lbSkinStatus" role="status" aria-live="polite"></div>
     </div>
     <aside class="showcase-roster" aria-label="Топ 10 игроков"><div class="roster-indicator" id="rosterIndicator" aria-hidden="true"></div><ol class="lb" id="lb"></ol></aside>
   </div>
-  <div class="showcase-counter" id="showcaseCounter">#1 <span>ИЗ 10 ИГРОКОВ</span></div>
+  <div class="showcase-counter" id="showcaseCounter"><span class="showcase-counter-rank" id="showcaseCounterRank"><span class="counter-rank-hash" aria-hidden="true">#</span><span class="counter-rank-digits" id="showcaseCounterDigits"><span class="counter-rank-digit" id="showcaseCounterTens"></span><span class="counter-rank-digit" id="showcaseCounterOnes">1</span></span></span> <span>ИЗ 10 ИГРОКОВ</span></div>
   <div class="showcase-updated">ОБНОВЛЕНО 19.10.2026</div>
   <div class="showcase-footer-left"><a class="back-home-bottom" href="index.html">← НА ГЛАВНУЮ</a></div>
 </div></section>
@@ -1314,14 +1632,16 @@ sync();
   }
   function fitPlayerNick() {
     if (!title || !infoPanel) return;
+    // Recalculate for every selected nickname using the actual visible title slot,
+    // not the wider parent panel. This prevents the final glyphs being clipped.
     title.style.fontSize = '';
     const base = parseFloat(getComputedStyle(title).fontSize) || 64;
-    let size = base;
-    const available = Math.max(80, infoPanel.clientWidth);
-    title.style.fontSize = `${size}px`;
-    while (title.scrollWidth > available && size > 16) {
-      size -= 1;
-      title.style.fontSize = `${size}px`;
+    title.style.fontSize = `${base}px`;
+    const line = title.querySelector('.kinetic-line.in');
+    const available = Math.max(40, title.clientWidth - 6); // small safety margin
+    const measured = line ? Math.max(line.scrollWidth, line.getBoundingClientRect().width) : title.scrollWidth;
+    if (measured > available && measured > 0) {
+      title.style.fontSize = `${Math.max(16, base * (available / measured) * 0.99)}px`;
     }
   }
   const knownUuids = { '192tenzo': '1ee49df6-2e55-46b0-9fde-ebfb77a066da' };
@@ -1467,62 +1787,157 @@ sync();
       status.textContent = '';
     };
 
+    const placeNumEl = document.getElementById('selectedPlaceNumber');
+    const placeTensEl = document.getElementById('selectedPlaceTens');
+    const placeOnesEl = document.getElementById('selectedPlaceOnes');
+    const placeTitleEl = document.getElementById('selectedPlaceTitle');
+    const rankTensEl = document.getElementById('lbSkinRankTens');
+    const rankNumEl = document.getElementById('lbSkinRankNum');
+    const counterRankEl = document.getElementById('showcaseCounterDigits');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const escText = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const charsHtml = (text) => [...String(text)].map((ch, i) => `<span class="char" style="--i:${i}">${ch === ' ' ? '&nbsp;' : escText(ch)}</span>`).join('');
+    const visibleText = (el) => (el?.querySelector('.sr-only')?.textContent ?? el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const seedReel = (el, text) => {
+      if (!el) return;
+      el.innerHTML = `<span class="kinetic" style="--way:1"><span class="sr-only">${escText(text)}</span><span class="kinetic-line in is-seed" aria-hidden="true">${charsHtml(text)}</span></span>`;
+    };
+    const setReel = (el, nextText, way, animate) => {
+      if (!el) return;
+      const next = String(nextText ?? '');
+      if (!animate || reducedMotion) { seedReel(el, next); return; }
+      if (visibleText(el) === next.replace(/\s+/g, ' ').trim() && el.querySelector('.kinetic')) return;
+      let kinetic = el.querySelector(':scope > .kinetic');
+      if (!kinetic) {
+        seedReel(el, visibleText(el) || next);
+        kinetic = el.querySelector(':scope > .kinetic');
+      }
+      kinetic.style.setProperty('--way', String(way));
+      const sr = kinetic.querySelector('.sr-only');
+      if (sr) sr.textContent = next;
+      kinetic.querySelectorAll('.kinetic-line.out').forEach(node => node.remove());
+      const oldLine = kinetic.querySelector('.kinetic-line.in');
+      if (oldLine) {
+        oldLine.classList.remove('in', 'is-seed');
+        oldLine.classList.add('out');
+        const n = oldLine.querySelectorAll('.char').length;
+        setTimeout(() => oldLine.remove(), 280 + n * 9);
+      }
+      const line = document.createElement('span');
+      line.className = 'kinetic-line in';
+      line.setAttribute('aria-hidden', 'true');
+      line.innerHTML = charsHtml(next);
+      kinetic.append(line);
+    };
+    const captureSkinFrame = () => {
+      try {
+        const snap = document.createElement('canvas');
+        snap.className = 'skin-snap';
+        snap.width = canvas.width;
+        snap.height = canvas.height;
+        snap.getContext('2d').drawImage(canvas, 0, 0);
+        return snap;
+      } catch (_) {
+        return null;
+      }
+    };
+    const parkSkin = (way, animate) => {
+      if (!playerStage || !canvas) return;
+      playerStage.querySelectorAll('.skin-snap').forEach(node => node.remove());
+      if (!animate || reducedMotion) {
+        canvas.style.transition = 'none';
+        canvas.style.transform = 'translate3d(0,0,0)';
+        return;
+      }
+      const snap = captureSkinFrame();
+      if (snap) playerStage.appendChild(snap);
+      const inFrom = way > 0 ? '118%' : '-118%';
+      canvas.style.transition = 'none';
+      canvas.style.transform = `translate3d(0,${inFrom},0)`;
+    };
+    const playSkinReel = (way, animate) => {
+      if (!playerStage || !canvas) return;
+      if (!animate || reducedMotion) {
+        canvas.style.transition = 'none';
+        canvas.style.transform = 'translate3d(0,0,0)';
+        playerStage.querySelectorAll('.skin-snap').forEach(node => node.remove());
+        return;
+      }
+      const outY = way > 0 ? '-118%' : '118%';
+      const snap = playerStage.querySelector('.skin-snap');
+      requestAnimationFrame(() => {
+        canvas.style.transition = 'transform .78s cubic-bezier(.16,1,.3,1)';
+        canvas.style.transform = 'translate3d(0,0,0)';
+        if (snap) {
+          snap.style.transition = 'transform .52s cubic-bezier(.55,0,1,.45)';
+          snap.style.transform = `translate3d(0,${outY},0)`;
+          setTimeout(() => snap.remove(), 640);
+        }
+      });
+    };
+
     const openPlayer = async (row) => {
       const rowKey = (row.dataset.nick || '').trim();
       const nick = (row.dataset.displayNick || rowKey).trim();
       if (!rowKey || !nick) return;
 
-      // Повторный клик по открытому игроку закрывает инспектор.
       if (selectedNick.toLowerCase() === rowKey.toLowerCase() && layout.classList.contains('show-inspector')) {
-        closePanel();
         return;
       }
 
       selectedNick = rowKey;
       const token = ++loadToken;
-
-      // Скрываем инспектор до любых изменений модели, останавливаем все
-      // библиотечные и кастомные движения, чтобы старая поза не пережила загрузку.
-      layout.classList.remove('show-inspector');
-      panel.setAttribute('aria-hidden', 'true');
       status.textContent = '';
+
+      const rankText = row.querySelector('.rk')?.textContent || String(Array.from(list.querySelectorAll('li[data-nick]')).indexOf(row) + 1);
+      const rankValue = Number.parseInt(rankText.replace(/[^0-9]/g, ''), 10) || 1;
+      const rankString = String(rankValue);
+      const isFirst = prevPlayerIndex < 0;
+      const newIdx = rankValue - 1;
+      const way = isFirst ? 1 : (newIdx >= prevPlayerIndex ? 1 : -1);
+      prevPlayerIndex = newIdx;
+      layout.style.setProperty('--dir', String(way));
+      layout.style.setProperty('--way', String(way));
+
+      parkSkin(way, !isFirst);
+
       if (inspectorViewer) {
         inspectorViewer.animation = null;
         try { inspectorViewer.animations?.removeAll?.(); } catch (err) { console.debug('Очистка анимаций пропущена:', err); }
       }
       activeEmote = 'idle';
-      neutralRotations();
+      if (isFirst) neutralRotations();
 
-      list.querySelectorAll('.selected-player').forEach(el => el.classList.remove('selected-player'));
-      const rankText = row.querySelector('.rk')?.textContent || String(Array.from(list.querySelectorAll('li[data-nick]')).indexOf(row) + 1);
-      const rankValue = Number.parseInt(rankText.replace(/[^0-9]/g, ''), 10) || 1;
-      const rankString = String(rankValue);
-      const newIdx = rankValue - 1;
-      const flipDir = prevPlayerIndex < 0 ? 1 : (newIdx >= prevPlayerIndex ? 1 : -1);
-      prevPlayerIndex = newIdx;
-      layout.style.setProperty('--dir', String(flipDir));
-      if (rankDisplay) { rankDisplay.classList.remove('transition-in'); rankDisplay.classList.add('transition-out'); }
-      if (infoPanel) { infoPanel.classList.remove('transition-in'); infoPanel.classList.add('transition-out'); }
-      if (playerStage) { playerStage.classList.remove('transition-in'); playerStage.classList.add('transition-out'); }
-
-      // Move the previous player out, then bring the next skin up from below.
-      await new Promise(resolve => setTimeout(resolve, 300));
-      if (token !== loadToken) return;
-      title.textContent = nick;
+      const placeTitle = rankValue === 1 ? 'ЧЕМПИОН' : rankValue === 2 ? 'ИДУЩИЙ ВЫШЕ' : rankValue === 3 ? 'ТРЕТЬЕ МЕСТО' : '';
       document.body.dataset.rank = String(rankValue);
-      if (placeLabel) {
-        const placeNum = document.getElementById('selectedPlaceNumber');
-        const placeTitle = document.getElementById('selectedPlaceTitle');
-        if (placeNum) placeNum.textContent = `#${String(rankValue).padStart(2, '0')}`;
-        if (placeTitle) placeTitle.textContent = rankValue === 1 ? 'ЧЕМПИОН' : rankValue === 2 ? 'ИДУЩИЙ ВЫШЕ' : rankValue === 3 ? 'ТРЕТЬЕ МЕСТО' : '';
-        const gl = document.getElementById('rankGL');
-        if (gl) gl.textContent = `#${String(rankValue).padStart(2, '0')}`;
-        ['rankEU','rankNA','rankAS'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
-      }
-      fitPlayerNick();
+      setReel(title, nick, way, !isFirst);
+      // The kinetic line is created asynchronously in the same frame; fit it
+      // after layout so long nicknames never lose their final characters.
+      requestAnimationFrame(() => requestAnimationFrame(fitPlayerNick));
+      const rankDigits = String(rankValue).padStart(2, '0');
+      // Keep the hash fixed and animate only digits whose values actually change.
+      setReel(placeTensEl, rankDigits[0], way, !isFirst);
+      setReel(placeOnesEl, rankDigits[1], way, !isFirst);
+      setReel(placeTitleEl, placeTitle, way, !isFirst);
+      setReel(rankTensEl, rankDigits[0], way, !isFirst);
+      setReel(rankNumEl, rankDigits[1], way, !isFirst);
+      // Keep the lower counter's hash static. When the rank changes digit count
+      // (10 -> 9 or 9 -> 10), replace the counter immediately so the old tens
+      // digit cannot linger briefly as a misleading '#1'. Same-width changes
+      // retain the existing digit-roll animation.
+      // Keep the counter's # static and animate its digit places independently.
+      // The tens reel is blank for ranks 1–9, so 10 -> 9 rolls both places
+      // out/in together instead of briefly leaving a misleading "#1" on screen.
+      const counterTensEl = document.getElementById('showcaseCounterTens');
+      const counterOnesEl = document.getElementById('showcaseCounterOnes');
+      const counterTens = rankValue >= 10 ? rankDigits[0] : '';
+      const counterOnes = rankDigits[1];
+      setReel(counterTensEl, counterTens, way, !isFirst);
+      setReel(counterOnesEl, counterOnes, way, !isFirst);
+      const gl = document.getElementById('rankGL');
+      if (gl) gl.textContent = `#${String(rankValue).padStart(2, '0')}`;
+      ['rankEU','rankNA','rankAS'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
       moveRosterIndicator(row);
-      if (rankDisplay) rankDisplay.innerHTML = `<span class="rank-hash">#</span><span class="rank-number">${rankString}</span>`;
-      if (counter) counter.innerHTML = `#${rankString} <span>ИЗ 10 ИГРОКОВ</span>`;
       if (profileLink) { const profileSlug = row.dataset.profile || PLAYER_NAMEMC_SLUGS[nick] || `${nick}.1`; profileLink.href = `https://namemc.com/profile/${encodeURIComponent(profileSlug)}`; profileLink.setAttribute('aria-label', `Открыть профиль ${nick} на NameMC`); }
 
       const sources = skinUrlsForRow(row);
@@ -1562,16 +1977,12 @@ sync();
         return;
       }
 
-      // Текстура уже готова: сбрасываем остаточные углы, запускаем эмоцию
-      // и только затем проявляем панель.
-      neutralRotations();
+      if (isFirst) neutralRotations();
       playRandomEmote();
       resizeInspector();
       layout.classList.add('show-inspector');
       panel.setAttribute('aria-hidden', 'false');
-      if (rankDisplay) { rankDisplay.classList.remove('transition-out'); rankDisplay.classList.add('transition-in'); }
-      if (playerStage) { playerStage.classList.remove('transition-out'); playerStage.classList.add('transition-in'); }
-      if (infoPanel) { infoPanel.classList.remove('transition-out'); infoPanel.classList.add('transition-in'); }
+      playSkinReel(way, !isFirst);
       requestAnimationFrame(() => requestAnimationFrame(resizeInspector));
     };
 
