@@ -2090,7 +2090,7 @@ sync();
 <!-- ПОДКЛЮЧЕНИЕ БАЗЫ ДАННЫХ REDIS -->
 <script src="/api/players?js=1"></script>
 
-<!-- СКРИПТ ЗАМЕНЫ ИМЕН НА САЙТЕ -->
+<!-- НОВЫЙ ИСПРАВЛЕННЫЙ СКРИПТ ЗАМЕНЫ -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (window.__NP) {
@@ -2100,21 +2100,19 @@ sync();
 
       const savedPlayers = window.__NP[currentBoard];
       if (savedPlayers && Array.isArray(savedPlayers)) {
-        // Ищем элементы вашей таблицы лидеров
+        // Ищем элементы таблицы внутри блока #lb
         const rows = document.querySelectorAll('#lb li');
+        
         rows.forEach((row, index) => {
           if (savedPlayers[index]) {
-            // Обновляем ник для админки
+            // Обязательно обновляем служебное имя для админки
             row.setAttribute('data-nick', savedPlayers[index]);
             
-            // Пытаемся найти внутренний текст ника (если он обернут в теги)
-            const internalText = row.querySelector('span, p, div, .name, .nick');
-            if (internalText) {
-              internalText.textContent = savedPlayers[index];
-            } else {
-              // Если внутри li только чистый текст
-              row.textContent = savedPlayers[index];
-            }
+            // Находим ЛЮБОЙ текстовый элемент или тег внутри li, где может быть ник
+            const textBlock = row.querySelector('span, a, p, div, .nick, .name') || row;
+            
+            // Жестко перезаписываем текст на ник из вашей базы данных Upstash
+            textBlock.textContent = savedPlayers[index];
           }
         });
       }
