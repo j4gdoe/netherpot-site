@@ -610,7 +610,7 @@ body[data-bg-variant="lt3"]
 </style>
 
 </head>
-<body data-page="leaderboard">
+<body data-page="leaderboard" data-rank="1">
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="blue-atmosphere" aria-hidden="true"></div>
 
@@ -711,13 +711,13 @@ body[data-bg-variant="lt3"]
       <a class="namemc-link" id="namemcLink" href="https://namemc.com/profile/vetakua.1" target="_blank" rel="noopener noreferrer">NameMC профиль <span aria-hidden="true">↗</span></a>
     </div>
     <div class="showcase-player" id="skinInspector" aria-hidden="false">
-      <div class="showcase-rank" id="lbSkinRank" aria-hidden="true">01</div>
-      <div class="showcase-player-stage" id="showcasePlayerStage"><canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока"></canvas></div>
+      <div class="showcase-rank transition-out" id="lbSkinRank" aria-hidden="true"><span class="rank-hash">#</span><span class="rank-number">1</span></div>
+      <div class="showcase-player-stage transition-out" id="showcasePlayerStage"><canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока"></canvas></div>
       <div class="skin-inspector-status" id="lbSkinStatus" role="status" aria-live="polite"></div>
     </div>
     <aside class="showcase-roster" aria-label="Топ 10 игроков"><div class="roster-indicator" id="rosterIndicator" aria-hidden="true"></div><ol class="lb" id="lb"></ol></aside>
   </div>
-  <div class="showcase-counter" id="showcaseCounter">01 <span>ИЗ 10 ИГРОКОВ</span></div>
+  <div class="showcase-counter" id="showcaseCounter">#1 <span>ИЗ 10 ИГРОКОВ</span></div>
   <div class="showcase-updated">ОБНОВЛЕНО НЕДАВНО</div>
   <div class="showcase-footer-left"><a class="back-home-bottom" href="index.html">← НА ГЛАВНУЮ</a></div>
 </div></section>
@@ -1378,8 +1378,7 @@ sync();
     inspectorViewer = new skinview3d.SkinViewer({
       canvas,
       width: 380,
-      height: 330,
-      skin: 'https://minotar.net/skin/192Tenzo'
+      height: 330
     });
     inspectorViewer.fov = 38;
     inspectorViewer.zoom = 0.92;
