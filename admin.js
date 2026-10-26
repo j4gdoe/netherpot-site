@@ -1,12 +1,12 @@
 (() => {
   const KEY = 'np_admin_token', $ = (s, r = document) => r.querySelector(s);
   const tok = () => sessionStorage.getItem(KEY) || '';
-  // Определяем раздел по имени файла — на overall.html/lt3.html нет
-  // реального переключателя вкладок в разметке (.showcase-tabs), так что
-  // полагаться на него нельзя: board() всегда возвращал 'home'.
+  // Определяем раздел по адресу страницы. Без привязки к .html —
+  // в vercel.json включён cleanUrls, так что в адресе расширения нет
+  // (overall.html открывается как /overall).
   const board = () => {
-    if (/overall\.html/.test(location.pathname)) return 'overall';
-    if (/lt3\.html/.test(location.pathname)) return 'lt3';
+    if (/overall/.test(location.pathname)) return 'overall';
+    if (/lt3/.test(location.pathname)) return 'lt3';
     return 'home';
   };
 
