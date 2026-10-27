@@ -1,19 +1,19 @@
 (() => {
   const KEY = 'np_admin_token', $ = (s, r = document) => r.querySelector(s);
   const tok = () => sessionStorage.getItem(KEY) || '';
-  // Определяем раздел по имени файла — на overall.html/lt3.html нет
-  // реального переключателя вкладок в разметке (.showcase-tabs), так что
-  // полагаться на него нельзя: board() всегда возвращал 'home'.
+  // Определяем раздел по адресу страницы. Без привязки к .html —
+  // в vercel.json включён cleanUrls, так что в адресе расширения нет
+  // (overall.html открывается как /overall).
   const board = () => {
-    if (/overall\.html/.test(location.pathname)) return 'overall';
-    if (/lt3\.html/.test(location.pathname)) return 'lt3';
+    if (/overall/.test(location.pathname)) return 'overall';
+    if (/lt3/.test(location.pathname)) return 'lt3';
     return 'home';
   };
 
   const st = document.createElement('style');
   st.textContent = `
-#npBtn{position:fixed;right:3.8%;bottom:4.2%;z-index:99999;font:600 .62rem var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;background:none;border:0;padding:0;margin:0;cursor:pointer;transition:color .2s}
-#npBtn:hover{color:#f5f6fb}
+#npBtn{all:unset;position:fixed;left:12px;bottom:12px;z-index:99999;font:600 .62rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85;transition:color .2s,opacity .2s}
+#npBtn:hover{color:#fff;opacity:1}
 .np-edit{order:9;flex:none;margin-left:auto;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 .np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -107,8 +107,19 @@
     });
   }
 
-  function sync() { btn.textContent = tok() ? 'LOGOUT' : 'ADMIN'; decorate(); }
+  function sync() { btn.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
+
+  // Встаёт в один ряд с подписью "MADE BY VIVIENN" (если она есть на странице)
+  function placeNear() {
+    const credit = $('.home-credit');
+    if (!credit) return;
+    const r = credit.getBoundingClientRect();
+    btn.style.left = (r.right + 18) + 'px';
+    btn.style.bottom = (innerHeight - r.bottom) + 'px';
+  }
+  placeNear();
+  addEventListener('resize', placeNear);
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
