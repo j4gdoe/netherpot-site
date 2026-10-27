@@ -435,6 +435,10 @@ const crafatarBust=(uuid)=>{const cleanUuid=String(uuid||'').replace(/-/g,'');re
 $('#lb').innerHTML=PL.map((n,i)=>{const uuid=PLAYER_UUIDS[n]||'char';return `<li class="player-row ${i<3?'top g'+(i+1):''}" style="--i:${i}" data-nick="${n}" data-uuid="${uuid}" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="rk">#${i+1}</span><div class="av avatar-container" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" loading="lazy" decoding="async"></div><span class="nm">${n}</span></li>`}).join('');
 
 // Надёжная загрузка аватарок: пробуем несколько сервисов и резервный UUID Стива.
+// Если точный UUID неизвестен — сначала пробуем Minotar по нику напрямую:
+// он сам ищет скин на своей стороне, без обращения к api.mojang.com из
+// браузера (значит, не упирается ни в CORS, ни в блокировку api.mojang.com
+// у некоторых провайдеров).
 function initPlayerAvatars(scope=document){
   const rows = [];
   if (scope.matches?.('.player-row')) rows.push(scope);
@@ -444,6 +448,7 @@ function initPlayerAvatars(scope=document){
     const img=row.querySelector('.avatar-container img, .av img');
     if(!img) return;
 
+    const nick=(row.dataset.nick || row.getAttribute('data-nick') || '').trim();
     const rawUuid=(row.getAttribute('data-uuid')||'').trim();
     const isValidUuid=rawUuid && !['char','default','unknown'].includes(rawUuid.toLowerCase()) &&
       /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(rawUuid);
@@ -456,14 +461,22 @@ function initPlayerAvatars(scope=document){
       `https://crafatar.com/renders/bust/${id}?scale=4&default=MHF_Steve`,
       `https://minotar.net/helm/${id}/64.png`
     ];
-    let sources=sourcesFor(cleanUuid);
-    if(cleanUuid!==steveUuid) sources=sources.concat(sourcesFor(steveUuid));
+    let sources;
+    if(isValidUuid){
+      sources=sourcesFor(cleanUuid);
+    }else if(nick){
+      // UUID не задан вручную — сперва пробуем Minotar по нику, и только
+      // потом общий запасной вариант (скин Стива).
+      sources=[`https://minotar.net/helm/${encodeURIComponent(nick)}/64.png`].concat(sourcesFor(steveUuid));
+    }else{
+      sources=sourcesFor(steveUuid);
+    }
     let sourceIndex=0;
 
     // Каждый повторный запуск сбрасывает цепочку источников и обработчик старой загрузки.
     img.onerror=null;
     img.dataset.avatarUuid=cleanUuid;
-    img.alt=`Аватар ${row.dataset.nick || row.getAttribute('data-nick') || ''}`.trim();
+    img.alt=`Аватар ${nick}`.trim();
     img.referrerPolicy='no-referrer';
     img.onerror=()=>{
       sourceIndex++;
@@ -479,22 +492,6 @@ function initPlayerAvatars(scope=document){
   });
 }
 initPlayerAvatars();
-
-// Для игроков без UUID пробуем получить официальный UUID по нику.
-$('#lb').querySelectorAll('.player-row[data-nick]').forEach(async row=>{
-  const nick=row.dataset.nick;
-  if(row.dataset.uuid && !['char','default','unknown'].includes(row.dataset.uuid.toLowerCase())) return;
-  try{
-    const response=await fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(nick)}`);
-    if(!response.ok) throw new Error('Mojang profile not found');
-    const profile=await response.json();
-    if(!profile?.id) throw new Error('Missing UUID');
-    row.dataset.uuid=profile.id.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5');
-  }catch(error){
-    row.dataset.uuid='char';
-  }
-  initPlayerAvatars(row);
-});
 $$('[data-words]').forEach(el=>{const w=el.textContent.trim().split(/\s+/);el.textContent='';w.forEach((t,i)=>{const s=document.createElement('span');s.className='w';s.style.animationDelay=(.15+i*.035)+'s';s.textContent=t;el.append(s,' ')})});
 (()=>{const el=$('#dec'),T=el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*';if(RM)return;let i=0;const id=setInterval(()=>{el.textContent=[...T].map((c,j)=>j<i||c===' '?c:ch[Math.random()*ch.length|0]).join('');if(++i>T.length){clearInterval(id);el.textContent=T}},55)})();
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
