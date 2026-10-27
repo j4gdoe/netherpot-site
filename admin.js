@@ -74,6 +74,17 @@
     }
   }
 
+  // Страница читает список игроков из localStorage (см. np_cache в самом
+  // HTML) и обновляет его в фоне с таймаутом, чтобы не виснуть при
+  // недоступной базе. После сохранения правим тот же кэш на лету — иначе
+  // сам админ увидит свежие данные только через одну лишнюю перезагрузку.
+  function patchCache(mut) {
+    let cache;
+    try { cache = JSON.parse(localStorage.getItem('np_cache') || '{}') || {}; } catch (e) { cache = {}; }
+    mut(cache);
+    try { localStorage.setItem('np_cache', JSON.stringify(cache)); } catch (e) {}
+  }
+
   function edit(li) {
     const rows = [...document.querySelectorAll('#lb li[data-nick]')];
     const idx = rows.indexOf(li), b = board();
@@ -93,6 +104,7 @@
           if (r.status === 401) { sessionStorage.removeItem(KEY); sync(); return 'Сессия истекла, войди заново'; }
           if (!r.ok) return j.error || 'Не удалось сохранить';
         } catch (e) { return 'Нет связи с сервером'; }
+        patchCache(cache => { cache[b] = players; });
         location.reload();
       }
     });
@@ -114,6 +126,7 @@
           if (r.status === 401) { sessionStorage.removeItem(KEY); sync(); return 'Сессия истекла, войди заново'; }
           if (!r.ok) return j.error || 'Не удалось сохранить';
         } catch (e) { return 'Нет связи с сервером'; }
+        patchCache(cache => { cache.updated = cache.updated || {}; cache.updated[board()] = text; });
         location.reload();
       }
     });

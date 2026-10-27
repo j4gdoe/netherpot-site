@@ -418,7 +418,24 @@ body.page-leaving{opacity:0;transform:translateY(-7px);pointer-events:none}
   </div>
 </footer>
 
-<script src="/api/players?js=1"></script>
+<script>
+// Мгновенно, без сети: берём последний успешно закэшированный ответ
+// админ-базы из localStorage (если его ещё не было — ниже сработает
+// обычный запасной список, зашитый в код). Страница рендерится сразу,
+// независимо от того, доступна база в этот момент или нет.
+window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
+</script>
+<script>
+// В фоне, не блокируя страницу, пробуем обновить кэш свежими данными
+// из админки. Таймаут — чтобы зависшая/недоступная база никогда не
+// висела дольше нескольких секунд и не мешала ничему другому.
+(()=>{
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);
+  fetch('/api/players',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
+    try{localStorage.setItem('np_cache',JSON.stringify(data))}catch(e){}
+  }).catch(()=>{}).finally(()=>clearTimeout(timer));
+})();
+</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
