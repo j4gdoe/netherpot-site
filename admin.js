@@ -110,13 +110,16 @@
   function sync() { btn.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
-  // Встаёт в один ряд с подписью "MADE BY VIVIENN" (если она есть на странице)
+  // Встаёт в один ряд с подписью "MADE BY VIVIENN" (если она есть на странице),
+  // выравнивание по вертикальному центру текста, а не по нижнему краю
   function placeNear() {
     const credit = $('.home-credit');
     if (!credit) return;
     const r = credit.getBoundingClientRect();
     btn.style.left = (r.right + 18) + 'px';
-    btn.style.bottom = (innerHeight - r.bottom) + 'px';
+    btn.style.bottom = 'auto';
+    btn.style.top = (r.top + r.height / 2) + 'px';
+    btn.style.transform = 'translateY(-50%)';
   }
   placeNear();
   addEventListener('resize', placeNear);
