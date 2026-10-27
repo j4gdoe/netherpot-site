@@ -63,15 +63,6 @@
       b.addEventListener('keydown', e => e.stopPropagation());
       li.appendChild(b);
     });
-    const upd = $('#updText');
-    if (upd && !$('.np-edit', upd)) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'np-edit'; b.title = 'Изменить дату'; b.textContent = '✎';
-      b.style.marginLeft = '6px'; b.style.verticalAlign = 'middle';
-      b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); editUpdated(); });
-      b.addEventListener('keydown', e => e.stopPropagation());
-      upd.appendChild(b);
-    }
   }
 
   function edit(li) {
@@ -88,27 +79,6 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() },
             body: JSON.stringify({ board: b, players })
-          });
-          const j = await r.json().catch(() => ({}));
-          if (r.status === 401) { sessionStorage.removeItem(KEY); sync(); return 'Сессия истекла, войди заново'; }
-          if (!r.ok) return j.error || 'Не удалось сохранить';
-        } catch (e) { return 'Нет связи с сервером'; }
-        location.reload();
-      }
-    });
-  }
-
-  function editUpdated() {
-    const val = $('#updVal');
-    dialog({
-      title: 'Текст "Обновлено"', value: val ? val.textContent : '', max: 40,
-      onSubmit: async text => {
-        if (!text) return 'Введите текст';
-        try {
-          const r = await fetch('/api/players', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() },
-            body: JSON.stringify({ board: board(), updated: text })
           });
           const j = await r.json().catch(() => ({}));
           if (r.status === 401) { sessionStorage.removeItem(KEY); sync(); return 'Сессия истекла, войди заново'; }
