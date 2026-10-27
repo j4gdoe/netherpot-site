@@ -39,5 +39,6 @@ module.exports = {
   redis, makeToken, checkToken,
   BOARDS: ['home', 'overall', 'lt3'],
   NICK: /^[A-Za-z0-9_]{3,16}$/,
+  UPDATED: /^[A-Za-zА-Яа-яЁё0-9 .,:()\-]{1,40}$/,
   KEY: 'netherpot:players'
 };
