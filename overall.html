@@ -1011,7 +1011,7 @@ body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line.out {
     <aside class="showcase-roster" aria-label="Топ 10 игроков"><div class="roster-indicator" id="rosterIndicator" aria-hidden="true"></div><ol class="lb" id="lb"></ol></aside>
   </div>
   <div class="showcase-counter" id="showcaseCounter"><span class="showcase-counter-rank" id="showcaseCounterRank"><span class="counter-rank-hash" aria-hidden="true">#</span><span class="counter-rank-digits" id="showcaseCounterDigits"><span class="counter-rank-digit" id="showcaseCounterTens"></span><span class="counter-rank-digit" id="showcaseCounterOnes">1</span></span></span> <span>ИЗ 10 ИГРОКОВ</span></div>
-  <div class="showcase-updated">ОБНОВЛЕНО 23.10.2026</div>
+  <div class="showcase-updated" id="updText">ОБНОВЛЕНО <span id="updVal">23.10.2026</span></div>
   <div class="showcase-footer-left"><a class="back-home-bottom" href="index.html">← НА ГЛАВНУЮ</a></div>
 </div></section>
 </main>
@@ -1052,6 +1052,7 @@ const LT3_PL = (window.__NP&&window.__NP.lt3)||[
   'Player6', 'Player7', 'Player8', 'Player9', 'Player10'
 ];
 let PL=OVERALL_PL.slice();
+const updVal=$('#updVal');if(updVal&&window.__NP&&window.__NP.updated&&window.__NP.updated.overall)updVal.textContent=window.__NP.updated.overall;
 // UUID нужен только если сервис скинов не находит игрока по нику.
 const PLAYER_UUIDS={'192Tenzo':'1ee49df6-2e55-46b0-9fde-ebfb77a066da'};
 // Необязательно: точный slug NameMC для игроков, у которых он отличается от ника.

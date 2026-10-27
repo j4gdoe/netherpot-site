@@ -1,79 +1,44 @@
 const crypto = require('crypto');
-const https = require('https');
+const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
-const BOARDS = ['home', 'lt3', 'overall'];
-const NICK = /^[A-Za-z0-9_]{3,16}$/;
-const UPDATED = /^.{1,40}$/;
-const KEY = 'np_data'; 
-
-function checkToken(token) {
-  if (!token || !process.env.ADMIN_PASSWORD) return false;
-  const expected = crypto.createHash('sha256').update(process.env.ADMIN_PASSWORD).digest('hex');
-  return token === expected;
-}
-
-function upstashRequest(url, token, method, path, bodyData = null) {
-  return new Promise((resolve, reject) => {
-    const fullUrl = url.replace(/^https?:\/\//, '');
-    const options = {
-      hostname: fullUrl,
-      port: 443,
-      path: path,
-      method: method,
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    };
-
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', (chunk) => { data += chunk; });
-      res.on('end', () => {
-        try {
-          resolve(JSON.parse(data));
-        } catch (e) {
-          reject(new Error('Не удалось распарсить ответ от БД'));
-        }
-      });
+async function redis(cmd) {
+  if (!URL_ || !TOK) throw new Error('storage_not_configured');
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), 2500);
+  try {
+    const r = await fetch(URL_, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + TOK, 'Content-Type': 'application/json' },
+      body: JSON.stringify(cmd),
+      signal: c.signal
     });
-
-    req.on('error', (err) => { reject(err); });
-
-    if (bodyData !== null) {
-      req.write(JSON.stringify({ value: bodyData }));
-    }
-    req.end();
-  });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    return j.result;
+  } finally { clearTimeout(t); }
 }
 
-async function redis(args) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
+const secret = () => process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || '';
+const sign = p => crypto.createHmac('sha256', secret()).update(p).digest('base64url');
 
-  if (!url || !token) {
-    throw new Error('Переменные окружения KV не настроены в панели Vercel');
-  }
-
-  // Правильно достаем команду и ключ из переданного массива аргументов
-  const command = String(args[0]).toUpperCase();
-  const key = args[1];
-
-  if (command === 'GET') {
-    const data = await upstashRequest(url, token, 'GET', `/get/${key}`);
-    if (data.error) throw new Error(data.error);
-    return data.result; 
-  }
-
-  if (command === 'SET') {
-    const value = args[2];
-    // Для сохранения строк/объектов в Upstash REST API отправляем POST запрос
-    const data = await upstashRequest(url, token, 'POST', `/set/${key}`, value);
-    if (data.error) throw new Error(data.error);
-    return data.result; 
-  }
-
-  throw new Error(`Неподдерживаемая команда Redis: ${command}`);
+function makeToken() {
+  const p = Buffer.from(JSON.stringify({ exp: Date.now() + 12 * 3600e3 })).toString('base64url');
+  return p + '.' + sign(p);
+}
+function checkToken(t) {
+  if (!secret() || !t) return false;
+  const [p, s] = String(t).split('.');
+  if (!p || !s) return false;
+  const a = Buffer.from(s), b = Buffer.from(sign(p));
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
+  try { return JSON.parse(Buffer.from(p, 'base64url').toString()).exp > Date.now(); } catch { return false; }
 }
 
-module.exports = { redis, checkToken, BOARDS, NICK, UPDATED, KEY };
+module.exports = {
+  redis, makeToken, checkToken,
+  BOARDS: ['home', 'overall', 'lt3'],
+  NICK: /^[A-Za-z0-9_]{3,16}$/,
+  UPDATED: /^[A-Za-zА-Яа-яЁё0-9 .,:()\-]{1,40}$/,
+  KEY: 'netherpot:players'
+};
