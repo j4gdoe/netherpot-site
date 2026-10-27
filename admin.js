@@ -48,16 +48,9 @@
     inp.focus(); inp.select();
   }
 
-  // Кнопка входа/выхода в админку визуально оформлена как обычный текст
-  // "MADE BY VIVIENN" и показывается только на главной странице (index.html).
-  const isHomePage = board() === 'home';
-  let btn = null;
-  if (isHomePage) {
-    btn = document.createElement('button');
-    btn.id = 'npBtn'; btn.type = 'button';
-    document.body.appendChild(btn);
-    btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
-  }
+  const btn = document.createElement('button');
+  btn.id = 'npBtn'; btn.type = 'button';
+  document.body.appendChild(btn);
 
   function decorate() {
     document.querySelectorAll('.np-edit').forEach(b => { if (!tok()) b.remove(); });
@@ -114,7 +107,8 @@
     });
   }
 
-  function sync() { if (btn) btn.textContent = tok() ? 'LOGOUT' : 'ADMIN'; decorate(); }
+  function sync() { btn.textContent = tok() ? 'LOGOUT' : 'ADMIN'; decorate(); }
+  btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
