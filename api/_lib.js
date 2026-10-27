@@ -1,10 +1,11 @@
 const crypto = require('crypto');
+const https = require('https');
 
 // Оригинальные константы из вашего проекта
 const BOARDS = ['home', 'lt3', 'overall'];
 const NICK = /^[A-Za-z0-9_]{3,16}$/;
 const UPDATED = /^.{1,40}$/;
-const KEY = 'np_data'; // Ключ, в котором хранятся все данные вашего сайта
+const KEY = 'np_data'; 
 
 // Функция проверки токена/пароля админа
 function checkToken(token) {
@@ -13,7 +14,43 @@ function checkToken(token) {
   return token === expected;
 }
 
-// Новая HTTP REST-версия функции для обхода блокировок Upstash в России
+// Надежная функция запросов через встроенный модуль https (без fetch)
+function upstashRequest(url, token, method, path, bodyData = null) {
+  return new Promise((resolve, reject) => {
+    const fullUrl = url.replace(/^https?:\/\//, '');
+    const options = {
+      hostname: fullUrl,
+      port: 443,
+      path: path,
+      method: method,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    };
+
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(data));
+        } catch (e) {
+          reject(new Error('Не удалось распарсить ответ от БД'));
+        }
+      });
+    });
+
+    req.on('error', (err) => { reject(err); });
+
+    if (bodyData) {
+      req.write(JSON.stringify(bodyData));
+    }
+    req.end();
+  });
+}
+
+// Новая REST-версия функции для обхода блокировок Upstash в России
 async function redis(args) {
   const url = process.env.KV_REST_API_URL;
   const token = process.env.KV_REST_API_TOKEN;
@@ -22,29 +59,20 @@ async function redis(args) {
     throw new Error('Переменные окружения KV не настроены в панели Vercel');
   }
 
-  // Правильно разбираем массив аргументов ['GET', KEY] или ['SET', KEY, VALUE]
   const command = args[0].toUpperCase();
   const key = args[1];
 
   if (command === 'GET') {
-    const response = await fetch(`${url}/get/${key}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    const data = await response.json();
+    const data = await upstashRequest(url, token, 'GET', `/get/${key}`);
     if (data.error) throw new Error(data.error);
-    return data.result; // Возвращает строку данных или null
+    return data.result; 
   }
 
   if (command === 'SET') {
     const value = args[2];
-    const response = await fetch(`${url}/set/${key}`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      body: JSON.stringify(value)
-    });
-    const data = await response.json();
+    const data = await upstashRequest(url, token, 'POST', `/set/${key}`, value);
     if (data.error) throw new Error(data.error);
-    return data.result; // Возвращает "OK" при успешной записи
+    return data.result; 
   }
 
   throw new Error(`Неподдерживаемая команда Redis: ${command}`);
