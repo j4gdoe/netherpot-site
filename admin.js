@@ -110,19 +110,19 @@
   function sync() { btn.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
-  // Встаёт в один ряд с подписью "MADE BY VIVIENN" (если она есть на странице),
-  // выравнивание по вертикальному центру текста, а не по нижнему краю
+  // Если на странице есть подпись "MADE BY VIVIENN" — кнопка становится
+  // её частью (вставляется внутрь того же блока сразу после текста), чтобы
+  // браузер сам выровнял их по одной строке и одной базовой линии, без
+  // ручного подбора координат.
   function placeNear() {
     const credit = $('.home-credit');
-    if (!credit) return;
-    const r = credit.getBoundingClientRect();
-    btn.style.left = (r.right + 18) + 'px';
-    btn.style.bottom = 'auto';
-    btn.style.top = (r.top + r.height / 2) + 'px';
-    btn.style.transform = 'translateY(-50%)';
+    if (!credit || btn.parentElement === credit) return;
+    credit.appendChild(btn);
+    btn.style.position = 'static';
+    btn.style.display = 'inline';
+    btn.style.marginLeft = '18px';
   }
   placeNear();
-  addEventListener('resize', placeNear);
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
