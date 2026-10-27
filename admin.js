@@ -1,12 +1,12 @@
 (() => {
   const KEY = 'np_admin_token', $ = (s, r = document) => r.querySelector(s);
   const tok = () => sessionStorage.getItem(KEY) || '';
-  // Определяем раздел по адресу страницы. Без привязки к .html —
-  // в vercel.json включён cleanUrls, так что в адресе расширения нет
-  // (overall.html открывается как /overall).
+  // Определяем раздел по имени файла — на overall.html/lt3.html нет
+  // реального переключателя вкладок в разметке (.showcase-tabs), так что
+  // полагаться на него нельзя: board() всегда возвращал 'home'.
   const board = () => {
-    if (/overall/.test(location.pathname)) return 'overall';
-    if (/lt3/.test(location.pathname)) return 'lt3';
+    if (/overall\.html/.test(location.pathname)) return 'overall';
+    if (/lt3\.html/.test(location.pathname)) return 'lt3';
     return 'home';
   };
 
@@ -14,7 +14,6 @@
   st.textContent = `
 #npBtn{position:fixed;left:12px;bottom:12px;z-index:99999;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:rgba(10,10,14,.7);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;cursor:pointer;opacity:.55}
 #npBtn:hover{opacity:1}
-#npBtn .np-admin-label{text-decoration:underline;text-underline-offset:2px}
 .np-edit{order:9;flex:none;margin-left:auto;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 .np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -108,7 +107,7 @@
     });
   }
 
-  function sync() { btn.innerHTML = tok() ? '✕ Выйти' : '⚙ <span class="np-admin-label">ADMIN</span>'; decorate(); }
+  function sync() { btn.textContent = tok() ? '✕ Выйти' : '⚙ Админ'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
   const lb = $('#lb');
