@@ -12,11 +12,9 @@
 
   const st = document.createElement('style');
   st.textContent = `
-#npBtn{position:fixed;left:3.8%;bottom:4.2%;z-index:99999;display:flex;align-items:center;gap:.45em;padding:0;border:0;border-radius:0;background:transparent;font:600 .62rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;color:#748198;text-transform:uppercase;cursor:default;opacity:1}
-#npBtn .np-admin-label{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#npBtn .np-admin-label:hover{color:#dbe7fa}
-#npBtn:focus-visible .np-admin-label{outline:1px solid currentColor;outline-offset:3px}
-@media(max-width:600px){#npBtn{left:5%;bottom:4%;font-size:.52rem}}
+#npBtn{position:fixed;left:12px;bottom:12px;z-index:99999;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:rgba(10,10,14,.7);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;cursor:pointer;opacity:.55}
+#npBtn:hover{opacity:1}
+#npBtn .np-admin-label{text-decoration:underline;text-underline-offset:2px}
 .np-edit{order:9;flex:none;margin-left:auto;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 .np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -110,24 +108,8 @@
     });
   }
 
-  function sync() {
-    btn.innerHTML = '<span>MADE BY VIVIENN</span><span class="np-admin-label" role="button" tabindex="0">' + (tok() ? 'ВЫЙТИ' : 'АДМИН') + '</span>';
-    decorate();
-  }
-  const activateAdmin = e => {
-    const label = e.target.closest('.np-admin-label');
-    if (!label) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login();
-  };
-  btn.addEventListener('click', activateAdmin);
-  btn.addEventListener('keydown', e => {
-    if (e.target.closest('.np-admin-label') && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      activateAdmin(e);
-    }
-  });
+  function sync() { btn.innerHTML = tok() ? '✕ Выйти' : '⚙ <span class="np-admin-label">ADMIN</span>'; decorate(); }
+  btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
