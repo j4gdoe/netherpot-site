@@ -5,7 +5,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 async function redis(cmd) {
   if (!URL_ || !TOK) throw new Error('storage_not_configured');
   const c = new AbortController();
-  const t = setTimeout(() => c.abort(), 2500);
+  const t = setTimeout(() => c.abort(), 8000);
   try {
     const r = await fetch(URL_, {
       method: 'POST',
