@@ -1,19 +1,19 @@
 (() => {
   const KEY = 'np_admin_token', $ = (s, r = document) => r.querySelector(s);
   const tok = () => sessionStorage.getItem(KEY) || '';
-  // Определяем раздел по адресу страницы. Без привязки к .html —
-  // в vercel.json включён cleanUrls, так что в адресе расширения нет
-  // (overall.html открывается как /overall).
+  // Определяем раздел по имени файла — на overall.html/lt3.html нет
+  // реального переключателя вкладок в разметке (.showcase-tabs), так что
+  // полагаться на него нельзя: board() всегда возвращал 'home'.
   const board = () => {
-    if (/overall/.test(location.pathname)) return 'overall';
-    if (/lt3/.test(location.pathname)) return 'lt3';
+    if (/overall\.html/.test(location.pathname)) return 'overall';
+    if (/lt3\.html/.test(location.pathname)) return 'lt3';
     return 'home';
   };
 
   const st = document.createElement('style');
   st.textContent = `
-#npBtn{position:fixed;left:12px;bottom:12px;z-index:99999;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:rgba(10,10,14,.7);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;cursor:pointer;opacity:.55}
-#npBtn:hover{opacity:1}
+#npBtn{position:fixed;right:3.8%;bottom:4.2%;z-index:99999;font:600 .62rem var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;background:none;border:0;padding:0;margin:0;cursor:pointer;transition:color .2s}
+#npBtn:hover{color:#f5f6fb}
 .np-edit{order:9;flex:none;margin-left:auto;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 .np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -48,9 +48,16 @@
     inp.focus(); inp.select();
   }
 
-  const btn = document.createElement('button');
-  btn.id = 'npBtn'; btn.type = 'button';
-  document.body.appendChild(btn);
+  // Кнопка входа/выхода в админку визуально оформлена как обычный текст
+  // "MADE BY VIVIENN" и показывается только на главной странице (index.html).
+  const isHomePage = board() === 'home';
+  let btn = null;
+  if (isHomePage) {
+    btn = document.createElement('button');
+    btn.id = 'npBtn'; btn.type = 'button';
+    document.body.appendChild(btn);
+    btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
+  }
 
   function decorate() {
     document.querySelectorAll('.np-edit').forEach(b => { if (!tok()) b.remove(); });
@@ -107,8 +114,7 @@
     });
   }
 
-  function sync() { btn.textContent = tok() ? '✕ Выйти' : '⚙ Админ'; decorate(); }
-  btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
+  function sync() { if (btn) btn.textContent = tok() ? 'LOGOUT' : 'ADMIN'; decorate(); }
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
