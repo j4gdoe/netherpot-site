@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
   const k = 'netherpot:fail:' + ip;
   try {
     const n = Number((await redis(['GET', k])) || 0);
-    if (n >= 8) return res.status(429).json({ error: 'Слишком много попыток. Подожди 10 минут.' });
+    if (n >= 8) return res.status(429).json({ error: 'Слишком дохуя попыток. Подожди 10 минут.' });
   } catch (e) {}
 
   const ok = crypto.timingSafeEqual(h((req.body || {}).password || ''), h(pw));
