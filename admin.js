@@ -20,7 +20,7 @@
 .np-box{width:100%;max-width:340px;background:#101014;color:#fafafa;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px;font-family:system-ui,sans-serif}
 .np-box h3{margin:0 0 12px;font-size:15px}
 .np-box input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#06060a;color:#fff;font:500 15px ui-monospace,Menlo,Consolas,monospace}
-.np-err{min-height:18px;margin:8px 0 0;color:#ff8a8a;font-size:12px}
+.np-err{min-height:120px;margin:8px 0 0;color:#ff8a8a;font-size:12px}
 .np-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .np-row button{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:13px}
 .np-row button[type=submit]{background:#fff;color:#000;border-color:#fff}`;
