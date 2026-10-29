@@ -14,7 +14,7 @@
   st.textContent = `
 #npBtn{all:unset;position:fixed;left:12px;bottom:12px;z-index:99999;font:600 .62rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85;transition:color .2s,opacity .2s}
 #npBtn:hover{color:#fff;opacity:1}
-.np-edit{order:9;flex:none;margin-left:auto;width:26px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.np-edit{order:9;flex:none;margin-left:auto;width:26px;height:120px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 .np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
 .np-box{width:100%;max-width:340px;background:#101014;color:#fafafa;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px;font-family:system-ui,sans-serif}
