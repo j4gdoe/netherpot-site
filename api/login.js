@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
   const pw = process.env.ADMIN_PASSWORD;
-  if (!pw) return res.status(500).json({ error: 'ADMIN_PASSWORD не задан в настройках Vercel' });
+  if (!pw) return res.status(500).json({ error: 'ADMIN_PASSWORD не задан' });
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   const k = 'netherpot:fail:' + ip;
