@@ -589,14 +589,14 @@ body.page-leaving{opacity:0;transform:translateY(-7px);pointer-events:none}
 
 <style id="leaderboard-blue-ambient-variants">
 /* Cool blue glow shared with the main menu, layered behind all interface elements. */
-#blue-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.78;background:radial-gradient(ellipse 48% 42% at 82% 24%,rgba(42,112,255,.19),transparent 72%),radial-gradient(ellipse 38% 48% at 18% 78%,rgba(35,91,220,.13),transparent 72%),radial-gradient(ellipse 28% 32% at 34% 14%,rgba(73,160,255,.075),transparent 75%);mix-blend-mode:screen;animation:blueAtmosphereDrift 17s ease-in-out infinite alternate;}
-@keyframes blueAtmosphereDrift{0%{opacity:.58;transform:translate3d(-1.1%,.4%,0) scale(1)}100%{opacity:.88;transform:translate3d(1.2%,-.7%,0) scale(1.035)}}
+
+
 body[data-page="leaderboard"] main,body[data-page="leaderboard"] footer{position:relative;z-index:2}
 body[data-page="leaderboard"] #topnav{z-index:20}
 /* Overall mirrors the menu's live shader; LT3+ uses the same mirrored field with a slightly different drift speed/offset. */
 
 body[data-bg-variant="lt3"]
-@media(prefers-reduced-motion:reduce){#blue-atmosphere{animation:none}}
+
 </style>
 
 <style id="kinetic-reel">
@@ -914,7 +914,7 @@ body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line.out {
 </head>
 <body data-page="leaderboard" data-rank="1">
 <div id="bg" aria-hidden="true"><div id="particle-canvas"></div></div><script src="assets/particle-background.js" defer></script>
-<div id="blue-atmosphere" aria-hidden="true"></div>
+
 
 <header class="showcase-header" id="topnav" aria-label="NethPot"></header>
 
@@ -1383,18 +1383,11 @@ const loop=now=>{requestAnimationFrame(loop);if(document.hidden)return;bgDraw&&b
       targetX = ny * 0.32;
     }, { passive: true });
 
-    const levitateReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const levitateStart = performance.now();
     function animateHead() {
       currentX += (targetX - currentX) * 0.045;
       currentY += (targetY - currentY) * 0.045;
       head.rotation.y = currentY;
       head.rotation.x = currentX;
-      if (!levitateReduced && viewer.playerObject) {
-        const t = (performance.now() - levitateStart) / 1000;
-        viewer.playerObject.position.y = Math.sin(t * 1.05) * 0.9;
-        viewer.playerObject.rotation.z = Math.sin(t * 0.7 + 1) * 0.012;
-      }
       requestAnimationFrame(animateHead);
     }
     animateHead();
@@ -1912,18 +1905,12 @@ const loop=now=>{requestAnimationFrame(loop);if(document.hidden)return;bgDraw&&b
       targetY = clamp(nx, -1, 1) * (Math.PI / 4);
       targetX = clamp(ny, -1, 1) * (Math.PI / 12);
     }, { passive: true });
-    const inspectorLevitateStart = performance.now();
     const animate = () => {
       currentX += (targetX - currentX) * 0.055;
       currentY += (targetY - currentY) * 0.055;
       if (inspectorViewer?.playerObject) {
         inspectorViewer.playerObject.rotation.x = currentX;
         inspectorViewer.playerObject.rotation.y = currentY;
-        if (!reducedMotion) {
-          const t = (performance.now() - inspectorLevitateStart) / 1000;
-          inspectorViewer.playerObject.position.y = Math.sin(t * 1.15) * 0.7;
-          inspectorViewer.playerObject.rotation.z = currentX * 0.05 + Math.sin(t * 0.75) * 0.01;
-        }
       }
       updateEmote(performance.now());
       requestAnimationFrame(animate);
