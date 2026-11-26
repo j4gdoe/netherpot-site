@@ -127,7 +127,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a12}
   .lb-players-count{top:calc(50% + 2.5vh + 48px)}
   .lb-nethpot{top:14px;font-size:15px}
   .lb-choose-rating{top:44px}
-  .lb-buttons{right:20px;top:auto;bottom:62px;transform:none;gap:16px}
+  .lb-buttons{left:50%;right:auto;top:auto;bottom:62px;transform:translateX(-50%);gap:16px;align-items:center}
+  .lb-btn{justify-content:center}
 }
 @media (prefers-reduced-motion: reduce){
   .lb-rating-label,.lb-rating-label::after,.lb-players-count,.lb-players-count::after,.lb-choose-rating,.lb-choose-rating::after,.lb-nethpot,.lb-made-by,.lb-btn-intro-0,.lb-btn-intro-1,.lb-btn-intro-0::before,.lb-btn-intro-1::before{animation:none}
@@ -441,15 +442,17 @@ initSideRays();
     }
 
     const probe = scratchCtx;
+    const isMobileLayout = width <= 640;
+    const margin = isMobileLayout ? 18 : 60;
     setFont(probe, s, s.fontSize);
     let m = probe.measureText(s.text);
-    const fit = Math.min(1, (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1), (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1));
+    const availWidth = isMobileLayout ? Math.max(1, width - margin * 2) : width * 0.9;
+    const fit = Math.min(1, availWidth / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1), (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1));
     const size = s.fontSize * fit;
     setFont(probe, s, size);
     m = probe.measureText(s.text);
     const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
     const inkHeight = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-    const margin = 60;
     const start = s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
     const x = start + m.actualBoundingBoxLeft;
     const baseline = (height - inkHeight) / 2 + height * 0.025 + m.actualBoundingBoxAscent;

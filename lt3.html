@@ -423,17 +423,58 @@ body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]
   .scroll-hint{top:56px;left:5%;font-size:10px}
   .showcase-brand{top:18px;font-size:15px}
   .showcase-links{top:20px;right:5%}
-  .showcase-info{left:5%;top:auto;bottom:16%;width:62%}
-  .showcase-nick{font-size:clamp(1.5rem,7vw,2.4rem);margin-bottom:16px}
-  .namemc-link{padding:12px 16px;font-size:10px}
-  .showcase-player-stage{inset:14% -5% 18% 15%}
-  .showcase-rank{inset:12% 0 18% 15%;font-size:48vw}
-  .showcase-roster{top:20%;right:5%;transform:none;width:120px}
-  .showcase-roster .lb li{padding:4px 0;gap:6px}
-  .showcase-roster .lb li .nm,.showcase-roster .lb li .rk{font-size:10px}
-  .back-home-bottom{left:5%;bottom:3.5%;font-size:10px}
-  .showcase-counter{bottom:3.5%;font-size:10px}
-  .showcase-updated{right:5%;bottom:7.5%;font-size:9px}
+
+  /* Player skin: confined to its own band, clear of the roster and info blocks below */
+  .showcase-player-stage{inset:11% 8% 50% 8%}
+  .showcase-rank{inset:9% 2% 52% 2%;font-size:42vw}
+  .floor-ring{bottom:50%;width:min(220px,46vw)}
+
+  /* Player info: its own band, above the roster strip */
+  .showcase-info{left:5%;right:5%;top:auto;bottom:30%;width:90%}
+  .showcase-nick{font-size:clamp(1.3rem,6.2vw,1.9rem);margin-bottom:14px}
+  .namemc-link{padding:10px 14px;font-size:10px;gap:10px}
+
+  /* Roster: horizontal scroll strip instead of a vertical list overlapping the skin */
+  .showcase-roster{
+    left:0;
+    right:0;
+    top:auto;
+    bottom:12.5%;
+    width:100%;
+    transform:none;
+    padding:0 5%;
+  }
+  .showcase-roster .lb{
+    flex-direction:row;
+    gap:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:4px;
+  }
+  .showcase-roster .lb::-webkit-scrollbar{display:none}
+  .showcase-roster .lb li{
+    flex:0 0 auto;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:3px;
+    padding:4px 2px;
+  }
+  .showcase-roster .lb li .nm{
+    font-size:10px;
+    max-width:78px;
+    text-align:center;
+  }
+  .showcase-roster .lb li .rk{font-size:9px;min-width:auto;text-align:center}
+  .showcase-roster .lb li::after{margin:2px auto 0}
+  .showcase-roster .lb li:hover{transform:none}
+  .showcase-roster .lb li.selected-player::after{width:14px}
+
+  .back-home-bottom{left:5%;bottom:3%;font-size:9px}
+  .showcase-counter{bottom:3%;font-size:9px}
+  .showcase-updated{right:5%;bottom:7%;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
   .kinetic-line.in .char,.kinetic-line.out .char,.floor-ring{animation:none!important}
