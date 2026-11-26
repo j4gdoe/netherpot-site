@@ -34,7 +34,7 @@ html,body{
 }
 a{color:inherit;text-decoration:none}
 
-/* ===== Background from main.html ===== */
+/* ===== Background from index.html ===== */
 #side-rays{
   position:fixed;
   inset:0;
@@ -444,7 +444,7 @@ body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]
 </head>
 <body data-page="leaderboard" data-rank="1">
 
-<!-- Background from main.html -->
+<!-- Background from index.html -->
 <div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
 
 <div class="showcase-shell" id="lbLayout">
@@ -499,7 +499,7 @@ body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]
     </span>
     <span class="scramble-text">SCROLL</span>
   </div>
-  <div class="showcase-updated"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
+  <div class="showcase-updated" id="updText"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
 </div>
 
 <!-- Instant cache + background API refresh -->
@@ -513,7 +513,7 @@ window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null'
 })();
 </script>
 
-<!-- WebGL Rays Background from main.html -->
+<!-- WebGL Rays Background from index.html -->
 <script>
 "use strict";
 const PIXEL_BUDGET=2.4e6, TAU=Math.PI*2;
@@ -990,7 +990,7 @@ initSideRays();
 })();
 </script>
 
-<!-- 2s Scramble intro animation (from main.html) -->
+<!-- 2s Scramble intro animation (from index.html) -->
 <script>
 (function(){
   "use strict";
