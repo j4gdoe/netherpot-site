@@ -3,1040 +3,508 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOP 10 NethPot - СНГ</title>
-<meta name="description" content="Лидерборд игроков уровня LT3 и выше.">
+<title>TOP 10 OVERALL — NethPot СНГ</title>
+<meta name="description" content="Лидерборд Top 10 Overall игроков NethPot СНГ.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070708;--fg:#fafafa;--mut:#c4c4ca;--line:rgba(255,255,255,.14);--sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-/* Dedicated overall leaderboard is a fixed viewport; prevent document-level scrolling. */
-html:has(body[data-page="leaderboard"]), body[data-page="leaderboard"]{height:100%;overflow:hidden;overscroll-behavior:none}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
-#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none;transform:translateZ(0);isolation:isolate}#particle-canvas{width:100%;height:100%}
+:root{
+  --bg:#070a12;
+  --fg:#f5f6fb;
+  --accent:#f2c84b;
+  --rk:242,200,75;
+  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+  -webkit-user-select:none;
+}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,p{margin:0}
-.mono{font-family:var(--mono)}
-main,footer{position:relative;z-index:1}
-.wrap{max-width:1152px;margin:0 auto;padding:0 1.5rem}
 
-/* ===== liquid glass ===== */
-.glass{--r:26px;position:relative;isolation:isolate;border-radius:var(--r);
- background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.018) 42%,rgba(255,255,255,.055)),rgba(8,8,11,.19);
- -webkit-backdrop-filter:blur(5px) saturate(1.42) brightness(.97);backdrop-filter:blur(5px) saturate(1.42) brightness(.97);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.055),inset 0 -1px 0 rgba(255,255,255,.018),inset 0 0 18px rgba(255,255,255,.012),0 22px 54px -22px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.35)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
- background:conic-gradient(from 200deg at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.065),rgba(255,255,255,.008) 28%,rgba(255,255,255,.035) 52%,rgba(255,255,255,.006) 78%,rgba(255,255,255,.065));
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--ga,0);transition:opacity .25s;
- background:radial-gradient(260px circle at var(--gx,50%) var(--gy,-30%),rgba(255,255,255,.11),rgba(255,255,255,.025) 45%,transparent 70%)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(14,14,18,.88)}}
-.plate{padding:1.15rem 1.45rem;background:linear-gradient(132deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.012) 32%,rgba(255,255,255,.006) 68%,rgba(180,190,220,.022) 100%),rgba(8,8,11,.025);-webkit-backdrop-filter:blur(5px) saturate(1.5) brightness(1.02);backdrop-filter:blur(5px) saturate(1.5) brightness(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),inset 0 -1px 0 rgba(255,255,255,.012),inset 0 0 16px rgba(255,255,255,.008),0 18px 44px -30px rgba(0,0,0,.55)}
-.pill{display:inline-flex;align-items:center;--r:999px;padding:.5rem 1rem;font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.02em;color:#e6e6ea}
+/* ===== Background from main.html ===== */
+#side-rays{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 70% 15%,#111c30 0%,#080d18 45%,#05070d 100%);
+}
+#side-rays canvas{display:block;width:100%;height:100%}
 
-/* ===== header ===== */
-.nav{position:fixed;z-index:20;left:max(12px,calc(50% - 576px));right:max(12px,calc(50% - 576px));top:env(safe-area-inset-top,0px);--r:18px;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;background:transparent;border:0!important;outline:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;opacity:1;visibility:visible;pointer-events:auto;transition:top .45s cubic-bezier(.2,.7,.2,1),background-color .55s ease,backdrop-filter .55s ease,box-shadow .55s ease}
-.nav:not(.scrolled){background:rgba(8,8,11,0);border:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}.nav::before{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;padding:0;z-index:-1;pointer-events:none;mask:none!important;-webkit-mask:none!important;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.018) 42%,rgba(255,255,255,.055)),rgba(8,8,11,.19);backdrop-filter:blur(5px) saturate(1.42) brightness(.97);-webkit-backdrop-filter:blur(5px) saturate(1.42) brightness(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 22px 54px -22px rgba(0,0,0,.35);opacity:0;transition:opacity .42s ease}.nav:not(.scrolled)::before{opacity:0!important}.nav.scrolled::before{opacity:1!important}.nav:not(.scrolled)::after{opacity:0!important}.nav-actions{display:flex;align-items:center;gap:.55rem}.nav .btn{height:40px;padding:0 1.05rem;font-size:.9rem;border-radius:13px}.nav .btn.discord{background:rgba(145,145,155,.16);color:#d0d0d6;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px rgba(255,255,255,.08)}.nav.scrolled{opacity:1;visibility:visible;pointer-events:auto;top:calc(env(safe-area-inset-top,0px) + 10px);border:0!important;outline:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
-.brand{font-family:var(--mono);font-weight:600}.brand-tier{color:#e6bd58;text-shadow:0 0 16px rgba(230,189,88,.24)}
-
-/* ===== buttons ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:46px;padding:0 1.5rem;border:0;border-radius:15px;font:500 1rem var(--sans);color:var(--fg);cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s,opacity .2s}
-.btn:hover{transform:translateY(-1px)}.nav .btn{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}.nav .btn.primary:hover{box-shadow:0 0 28px rgba(255,255,255,.24),0 10px 30px -10px rgba(255,255,255,.4)}.nav .btn.discord:hover{background:rgba(170,170,185,.23)}.btn:active{transform:translateY(0) scale(.98)}
-.btn.primary{background:#fafafa;color:#0a0a0a;box-shadow:0 10px 30px -10px rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12)}
-.btn.glass{--r:15px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn.ic{width:46px;padding:0}
-.btn svg,.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn svg.fill{fill:currentColor;stroke:none}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-
-/* ===== hero ===== */
-.hero{min-height:100svh;display:grid;gap:7rem;align-items:center;max-width:1200px;margin:0 auto;padding:6.5rem 1.5rem 3rem}
-.htext{display:flex;flex-direction:column;gap:1rem;align-items:flex-start;max-width:560px}
-h1{font-size:clamp(1.9rem,4.1vw,3rem);line-height:1.13;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-.lead{font-size:1.07rem;line-height:1.65;color:#dcdce0;text-wrap:pretty}
-.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
-.w{display:inline-block;animation:bi .85s both cubic-bezier(.2,.7,.2,1)}
-@keyframes bi{from{opacity:0;filter:blur(10px);transform:translateY(8px)}}
-.card-col{display:flex;flex-direction:column;align-items:center;width:100%;scroll-margin-top:80px}
-.stage{position:relative;width:100%;height:clamp(460px,64vh,590px);isolation:isolate;overflow:visible}.stage:before{content:"";position:absolute;inset:8% 3%;pointer-events:none;z-index:0;border-radius:40%;background:radial-gradient(ellipse at 30% 28%,rgba(255,255,255,.055),transparent 48%),radial-gradient(ellipse at 72% 68%,rgba(135,135,150,.045),transparent 50%);filter:blur(18px)}
-.ctrl{width:min(100%,450px);padding:1rem 1.1rem;margin-top:-.3rem;--r:24px}
-.clabel{font-size:.9rem;font-weight:500;color:#e8e8ec}
-.field{position:relative;flex:1;min-width:0}
-.field input{width:100%;height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff;padding:0 4.2rem 0 .9rem;font:500 .95rem var(--mono)}
-.field input::placeholder{color:#9b9ba3}
-.field input:focus{outline:2px solid rgba(255,255,255,.7);outline-offset:1px}
-.cnt{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font:.75rem var(--mono);color:#a8a8b0}
-.cnt.warn{color:#f2b24c}.cnt.max{color:#ff7a7a}
-.hide{display:none!important}
-
-/* ===== sections ===== */
-section{position:relative}
-.sec{padding:clamp(3.5rem,8vw,7rem) 0}
-.center{text-align:center;display:flex;flex-direction:column;align-items:center}
-h2{font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-
-.sup .lab{font:500 .85rem var(--mono);text-transform:uppercase;padding:1.5rem 1.5rem 1.5rem 0;border-right:1px solid var(--line);white-space:nowrap}
-
-
-
-
-@keyframes mq{to{transform:translateX(-50%)}}
-.feat{margin-top:2.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));--r:28px;overflow:hidden}
-.feat>div{padding:2.2rem 1.8rem;text-align:center}
-.feat>div+div{border-left:1px solid var(--line)}
-.fi{width:52px;height:52px;margin:0 auto 1.1rem;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-right-color:rgba(255,255,255,.06);border-bottom-color:rgba(255,255,255,.06)}
-.fi svg{width:24px;height:24px}
-h3{font-size:1.25rem;font-weight:500;margin-bottom:.6rem}
-.feat p,.tier p{color:var(--mut);font-size:.95rem}
-.tiers{display:grid;gap:2rem 3rem;padding:2.5rem clamp(1.4rem,4vw,2.5rem);--r:30px}
-.tier{padding:1.3rem 0;border-bottom:1px dashed var(--line)}.tier:first-child{padding-top:0}.tier:last-child{border:0;padding-bottom:0}
-.tier b{font-weight:500}.tier .t{font-family:var(--mono);color:var(--mut);margin-right:.5rem}
-.tier p{margin-top:.5rem}
-.cta{padding:clamp(3rem,8vw,6rem) 1.5rem;--r:30px;max-width:1024px;margin:0 auto}
-.cta p{color:var(--mut);margin-top:1rem}
-.cta .btns{justify-content:center;margin-top:2rem}
-
-/* ===== leaderboard ===== */
-.lbw{max-width:760px;margin:0 auto;padding:clamp(1.4rem,4vw,2.4rem);--r:32px;outline:1px solid transparent;outline-offset:0}
-.flash .lbw{animation:fl 1.9s ease-out}
-@keyframes fl{0%{outline-color:rgba(255,255,255,0);outline-offset:0}30%{outline-color:rgba(255,255,255,.75);outline-offset:9px}100%{outline-color:rgba(255,255,255,0);outline-offset:18px}}
-.lbh{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
-.lbh span{color:var(--mut);font-size:.92rem}
-.lb{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.lb li{display:flex;align-items:center;gap:1rem;padding:.8rem 1.1rem;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);transition:background .2s,transform .2s,opacity .7s,filter .7s;opacity:0;transform:translateY(22px);filter:blur(6px)}
-.lbw.in .lb li{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i)*75ms),calc(var(--i)*75ms),calc(var(--i)*75ms),calc(var(--i)*75ms)}
-.lbw.in .lb li:hover{background:rgba(255,255,255,.14);transform:translateX(5px);transition-delay:0s}
-.rk{width:2.2rem;text-align:center;font:600 1.15rem var(--mono);color:#cfcfd5}
-.av,.avatar-container{width:45px;height:45px;flex:0 0 45px;border-radius:50%;display:flex;align-items:center;justify-content:center;place-items:center;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22)}
-.av img,.avatar-container img{display:block;width:100%;height:100%;border-radius:50%;object-fit:contain;image-rendering:pixelated}
-.av img.avatar-fallback,.avatar-container img.avatar-fallback{object-fit:contain}
-.nm{font:500 1.08rem var(--mono);overflow:hidden;text-overflow:ellipsis}
-.lb li.top{padding:1rem 1.2rem}
-.lb li.top .av,.lb li.top .avatar-container{width:50px;height:50px;flex-basis:50px}
-.lb li.top .nm{font-size:1.25rem;font-weight:600}
-.lb li.g1{--m:#f0cd72}.lb li.g2{--m:#d3d8e2}.lb li.g3{--m:#d9965f}
-.lb li.top{border-color:color-mix(in srgb,var(--m) 55%,transparent);background:linear-gradient(100deg,color-mix(in srgb,var(--m) 20%,transparent),rgba(255,255,255,.06) 60%)}
-.lb li.top .rk{color:var(--m)}.lb li.top .av{border-color:var(--m);box-shadow:0 0 18px color-mix(in srgb,var(--m) 40%,transparent)}
-
-/* ===== leaderboard player skin inspector ===== */
-.lb-layout{display:flex;align-items:stretch;justify-content:center;gap:0;position:relative;width:100%;}
-.lb-layout .lbw{flex:0 1 760px;width:100%;min-width:0;margin:0;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.75,.25,1);}
-.skin-inspector{flex:0 0 0;width:0;min-width:0;opacity:0;overflow:hidden;transform:translateX(-18px);pointer-events:none;position:relative;box-sizing:border-box;transition:width .5s cubic-bezier(.22,.75,.25,1),flex-basis .5s cubic-bezier(.22,.75,.25,1),opacity .5s ease,transform .5s cubic-bezier(.22,.75,.25,1),margin-right .5s;}
-.skin-inspector-inner{width:100%;height:100%;min-height:430px;padding:1.1rem;border-radius:28px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;position:relative;}
-.skin-inspector-close{position:absolute;right:.75rem;top:.7rem;z-index:4;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.45rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s;}
-.skin-inspector-close:hover{background:rgba(255,255,255,.17);transform:rotate(90deg)}
-.skin-inspector-title{font:600 1rem var(--mono);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.15rem 2rem .2rem;color:#fff;}
-.skin-inspector-stage{position:relative;width:100%;height:330px;min-height:260px;margin-top:.25rem;isolation:isolate;overflow:hidden;opacity:0;transition:opacity .35s ease;}
-.lb-layout.show-inspector .skin-inspector-stage{opacity:1;}
-.lb-skin-rank{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;user-select:none;font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:normal;font-feature-settings:"zero" 0,"tnum" 0;font-size:clamp(9rem,20vw,14rem);font-weight:300;line-height:1;letter-spacing:-.09em;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:2.5px #fff;paint-order:stroke fill;opacity:.98;transform:translateY(-2%) scale(.98);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1),-webkit-text-stroke-color .25s ease;text-shadow:none !important;background:none !important;}
-.lb-skin-rank.rank-gold{color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke-color:#ffd76a;text-shadow:none !important;}
-.lb-skin-rank.rank-silver{color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke-color:#e6edf5;text-shadow:none !important;}
-.lb-skin-rank.rank-bronze{color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke-color:#d99461;text-shadow:none !important;}
-.lb-skin-rank.rank-white{color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke-color:#fff;text-shadow:none !important;}
-.lb-skin-rank::selection{background:transparent;}
-#lbSkinCanvas{position:relative;z-index:2;display:block;width:100%;height:100%;}
-.skin-inspector-tag{z-index:3;}
-.skin-inspector-stage.has-rank .lb-skin-rank{opacity:.98;transform:translateY(0) scale(1.02);}
-.skin-inspector-tag{position:absolute;left:50%;top:3%;transform:translateX(-50%);max-width:92%;padding:.35rem .7rem;border-radius:9px;background:rgba(8,8,11,.42);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);font:600 .85rem var(--mono);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
-.skin-inspector-status{font-size:.78rem;color:var(--mut);text-align:center;min-height:1.2rem;margin-top:.2rem;}
-.lb-layout.show-inspector{gap:1rem;}
-.lb-layout.show-inspector .skin-inspector{flex:0 0 380px;width:380px;opacity:1;transform:translateX(0);pointer-events:auto;margin-right:0;}
-.lb-layout.show-inspector .lbw{transform:translateX(0);}
-.lb li[data-nick]{cursor:pointer;}
-.lb li[data-nick]:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:3px;}
-.lb li.selected-player{box-shadow:inset 0 0 0 1px rgba(255,255,255,.48);background:rgba(255,255,255,.16);}
-@media(max-width:900px){.lb-layout.show-inspector .skin-inspector{flex-basis:320px;width:320px}.lb-layout.show-inspector .lbw{transform:translateX(0)}.skin-inspector-stage{height:300px}}
-@media(max-width:680px){.lb-layout{display:flex;flex-direction:column;align-items:stretch;gap:0}.lb-layout.show-inspector{gap:.8rem}.lb-layout.show-inspector .skin-inspector{order:0;flex:0 0 auto;width:100%;height:0;min-height:0;opacity:0;transform:translateY(-12px);margin:0;}
-.lb-layout.show-inspector .skin-inspector{height:380px;opacity:1;transform:translateY(0);pointer-events:auto;overflow:hidden}.lb-layout.show-inspector .lbw{transform:translateX(0)}.skin-inspector-inner{min-height:0;height:380px}.skin-inspector-stage{height:290px}}
-
-footer{padding:1rem 1.5rem calc(3rem + env(safe-area-inset-bottom,0px))}
-.ft{max-width:760px;margin:0 auto;padding:2rem 1.5rem;text-align:center;--r:28px}
-.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;margin:1.2rem 0;font-size:.92rem}
-.fl a{color:var(--mut);transition:color .15s}.fl a:hover{color:#fff}
-.cp{font:.8rem var(--mono);color:var(--mut)}
-
-/* ===== reveal / modal ===== */
-[data-r]{opacity:0;filter:blur(10px);transform:translateY(16px);transition:opacity .9s,filter .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-[data-r].in{opacity:1;filter:none;transform:none}
-.lbw[data-r]{filter:none}
-
-@media(min-width:1024px){.hero{grid-template-columns:1fr 1fr;column-gap:9rem}.htext{max-width:560px;padding-right:.5rem}}
-.tiers #tierlist{width:100%;max-width:560px;margin:0 auto}
-@media(max-width:640px){.nav{padding:.55rem .65rem}.nav .brand{font-size:.72rem}.nav .btn{height:36px;padding:0 .65rem;font-size:.75rem}.nav-actions{gap:.35rem}.sup .lab{border:0;padding:1.2rem 1.2rem .2rem}.feat>div+div{border-left:0;border-top:1px solid var(--line)}.nav{padding:.65rem 1rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r],.lb li{opacity:1!important;filter:none!important;transform:none!important}}
-
-/* Minecraft Alex player customizer */
-.player-controls{position:relative;z-index:5;width:min(100%,460px);margin-top:-.2rem;padding:1.05rem 1.15rem 1rem}
-.player-form{display:flex;gap:.6rem;margin-top:.65rem;align-items:stretch}
-.player-name-field{flex:1;min-width:0}
-.player-name-field input{padding-right:4rem;font-family:var(--mono)}
-.tier-picker-wrap{position:relative;flex:0 0 auto}
-.trophy-btn{height:46px;width:46px;min-width:46px;display:flex;align-items:center;justify-content:center;gap:0;padding:0;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,13,.65);font-family:'Press Start 2P',monospace;font-size:9px;color:#f3d66b}
-.trophy-btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.trophy-btn .chev{font:16px var(--sans);color:#bdbdc4}
-.trophy-btn:hover{border-color:rgba(255,220,110,.55);background:rgba(255,255,255,.07)}
-.tier-menu{position:absolute;right:0;bottom:calc(100% + 10px);width:190px;padding:.4rem;z-index:20;border-radius:12px;background:rgba(13,13,17,.97);backdrop-filter:blur(18px);box-shadow:0 20px 55px #000b;border:1px solid rgba(255,255,255,.14);animation:menu-pop .16s ease-out}
-.tier-menu[hidden]{display:none}
-@keyframes menu-pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
-.tier-option{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;color:#e9e9ef;border-radius:8px;padding:.65rem .7rem;text-align:left;font:9px 'Press Start 2P',monospace;cursor:pointer;transition:background .15s,transform .15s}
-.tier-option:hover,.tier-option:focus-visible{background:rgba(255,255,255,.09);outline:none;transform:translateX(2px)}
-.tier-option.selected{background:rgba(255,255,255,.08)}
-.tier-option .tier-dot{width:10px;height:10px;border-radius:2px;background:var(--tier-color);box-shadow:0 0 12px color-mix(in srgb,var(--tier-color) 40%,transparent)}
-.mc-help{margin-top:.7rem;color:#a5a5ae;font-size:.78rem}
-.alex-stage{overflow:hidden;cursor:grab;touch-action:none;user-select:none}
-.alex-stage.dragging{cursor:grabbing}
-.alex-glow{position:absolute;inset:8% 5%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(112,130,110,.13),transparent 55%),radial-gradient(ellipse at 50% 75%,rgba(255,255,255,.045),transparent 68%);filter:blur(24px);pointer-events:none}
-.mc-scene{position:absolute;inset:0;perspective:900px;perspective-origin:50% 46%;z-index:2}
-.mc-player{position:absolute;left:50%;top:47%;width:190px;height:255px;transform:translate(-50%,-48%) scale(.92);transform-style:preserve-3d;will-change:transform}
-.mc-part{position:absolute;transform-style:preserve-3d;image-rendering:pixelated}
-.mc-cube-face{position:absolute;left:50%;top:50%;box-sizing:border-box;image-rendering:pixelated;background-repeat:no-repeat;background-size:100% 100%;backface-visibility:visible;outline:1px solid rgba(0,0,0,.12)}
-.mc-head{width:56px;height:56px;left:67px;top:0;transform-style:preserve-3d;transform:rotateX(var(--head-x,0deg)) rotateY(var(--head-y,0deg));transform-origin:50% 50%;z-index:5}
-.mc-torso{width:56px;height:84px;left:67px;top:54px;z-index:3}
-.mc-arm{width:21px;height:84px;top:56px;z-index:4}
-.mc-arm-left{left:45px;transform:rotateZ(var(--arm-left,2deg));transform-origin:50% 5%}
-.mc-arm-right{left:124px;transform:rotateZ(var(--arm-right,-2deg));transform-origin:50% 5%}
-.mc-leg{width:28px;height:84px;top:135px;z-index:2}
-.mc-leg-left{left:67px;transform:rotateX(var(--leg-left,0deg));transform-origin:50% 0}
-.mc-leg-right{left:95px;transform:rotateX(var(--leg-right,0deg));transform-origin:50% 0}
-.mc-nametag{position:absolute;z-index:8;left:50%;top:calc(47% - 250px);transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:10px 13px 9px;border:0;border-radius:3px;background:rgba(0,0,0,.28);box-shadow:none;font:13px 'Press Start 2P',monospace;white-space:nowrap;max-width:92%;transition:top .12s}
-#mcTier{color:var(--tier-color,#655b79);text-shadow:0 0 10px color-mix(in srgb,var(--tier-color,#655b79) 55%,transparent)}
-#mcTagNick{color:#fff;text-shadow:none;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.mc-shadow{position:absolute;left:50%;top:75%;width:180px;height:35px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.52),transparent 70%);filter:blur(7px);z-index:1}
-.mc-tip{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;color:rgba(225,225,232,.6);font-size:.72rem;z-index:5;pointer-events:none}
-.mouse-glyph{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid rgba(255,255,255,.2);border-radius:6px;font-size:15px;color:#d7d7de}
-.tier-row{padding:.5rem .3rem;border-bottom:1px solid rgba(255,255,255,.06)}
-.tier-row:last-child{border-bottom:0}
-.tier-row .t{color:var(--tier-color);border:1px solid color-mix(in srgb,var(--tier-color) 55%,transparent);background:color-mix(in srgb,var(--tier-color) 12%,transparent);min-width:58px;display:inline-flex;justify-content:center}
-.tier-row b{color:#a9a9b2;font-weight:400}
-@media(max-width:680px){.mc-player{transform:translate(-50%,-48%) scale(.82)}.mc-nametag{top:calc(47% - 230px);font-size:11px;padding:9px 11px}.player-controls{padding:.9rem}.trophy-btn{width:46px;min-width:46px}.mc-tip{font-size:.65rem}}
-@media(prefers-reduced-motion:reduce){.tier-menu{animation:none}.tier-option{transition:none}}
-
-
-/* skinview3d renders the actual Minecraft Alex skin */
-.skinview-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;image-rendering:pixelated;pointer-events:none}
-.mc-player{display:none!important}
-.mc-nametag{z-index:8}
-
-
-/* Dedicated leaderboard page */
-body[data-page="leaderboard"] main > section:not(#leaderboard) { display: none !important; }
-body[data-page="leaderboard"] #leaderboard { display: block !important; min-height: calc(100vh - 110px); padding-top: 28px !important; }
-body[data-page="leaderboard"] #leaderboard > .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
-body[data-page="leaderboard"] #leaderboard .lb-layout { margin-top: 20px; }
-body[data-page="leaderboard"] footer { display: none !important; }
-body[data-page="leaderboard"] .nav { position: sticky; top: 12px; z-index: 100; }
-@media (max-width: 680px) {
-  body[data-page="leaderboard"] #leaderboard { padding-top: 12px !important; }
-  body[data-page="leaderboard"] #leaderboard > .wrap { width: min(100% - 20px, 1180px); }
+/* ===== Rank Colors ===== */
+body[data-rank="1"]{--accent:#f2c84b;--rk:242,200,75}
+body[data-rank="2"]{--accent:#a9d4ff;--rk:169,212,255}
+body[data-rank="3"]{--accent:#d99a6b;--rk:217,154,107}
+body[data-rank="4"],body[data-rank="5"],body[data-rank="6"],
+body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]{
+  --accent:#e8f2ff;--rk:200,210,225
 }
 
-/* Leaderboard-only header polish; the home page file is intentionally untouched. */
-body[data-page="leaderboard"] #topnav { justify-content:flex-end; min-height:62px; padding:10px 18px; }
-body[data-page="leaderboard"] #topnav .nav-actions { margin-left:auto; gap:10px; }
-body[data-page="leaderboard"] #topnav .nav-plain,
-body[data-page="leaderboard"] #topnav .nav-plain:hover,
-body[data-page="leaderboard"] #topnav .nav-plain:focus-visible { background:transparent !important; box-shadow:none !important; border-color:transparent !important; }
-body[data-page="leaderboard"] #topnav .nav-plain { color:rgba(245,245,250,.78); padding:.65rem .85rem; }
-body[data-page="leaderboard"] #topnav .nav-plain:hover { color:#fff; transform:translateY(-1px); }
-.external-arrow { width:14px; height:14px; margin-left:5px; vertical-align:-2px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.lb li[data-nick] { position:relative; }
-.lb li.selected-player { z-index:1; border-color:rgba(255,255,255,.8) !important; background:linear-gradient(100deg,rgba(255,255,255,.19),rgba(255,255,255,.075)) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 0 0 1px rgba(255,255,255,.12),0 0 26px rgba(220,225,255,.16) !important; }
-.lb li.selected-player::after { content:'NOW VIEWING'; margin-left:auto; padding:.28rem .48rem; border:1px solid rgba(255,255,255,.22); border-radius:7px; color:#fff; background:rgba(255,255,255,.08); font:600 .58rem var(--mono); letter-spacing:.08em; white-space:nowrap; animation:selectedPulse 1.8s ease-in-out infinite; }
-@keyframes selectedPulse { 0%,100% { box-shadow:0 0 0 rgba(255,255,255,0); } 50% { box-shadow:0 0 14px rgba(255,255,255,.18); } }
-@media(max-width:560px) { .lb li.selected-player::after { content:'VIEWING'; font-size:.52rem; padding:.24rem .35rem; } body[data-page="leaderboard"] #topnav { padding:8px 10px; } }
-
-
-/* Fullscreen editorial leaderboard — leaderboard page only */
-
-/* Requested cleanup: remove the regional GL/EU/NA/AS strip. */
-body[data-page="leaderboard"] .showcase-profile-grid{display:none!important}
-
-body[data-page="leaderboard"]{overflow-x:hidden;background:#03050a;color:#f5f6fb}
-body[data-page="leaderboard"] #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;isolation:isolate}
-body[data-page="leaderboard"] main{position:relative;z-index:1;padding:0!important;margin:0!important}
-body[data-page="leaderboard"] main > section:not(#leaderboard){display:none!important}
-body[data-page="leaderboard"] #leaderboard{display:block!important;padding:0!important;margin:0!important;height:100%;min-height:0;overflow:hidden}
-body[data-page="leaderboard"] .showcase-shell{position:relative;isolation:isolate;width:100%;height:100svh;min-height:0;overflow:hidden;background:linear-gradient(180deg,rgba(42,29,7,.42) 0%,rgba(18,14,10,.22) 31%,rgba(3,5,10,.48) 70%,rgba(3,5,10,.68) 100%)}
-body[data-page="leaderboard"] .showcase-header{display:none}
-.showcase-brand{position:absolute;z-index:10;top:23px;left:50%;transform:translateX(-50%);font:600 1.3rem/1 var(--mono);letter-spacing:.34em;color:#f5f6fb}
-.scroll-hint{position:absolute;z-index:10;top:28px;left:3.8%;font:600 .65rem var(--mono);letter-spacing:.09em;color:#8e98ab;text-transform:uppercase}
-.scroll-hint span{font-size:1rem;margin-left:8px;color:#d9b44f}
-.showcase-links{position:absolute;z-index:10;right:3.7%;top:28px;display:flex;gap:24px}
-.showcase-links a{font:600 .64rem var(--mono);letter-spacing:.08em;color:#aab2c1;text-decoration:none;transition:color .2s,transform .2s}
-.showcase-links a:hover{color:#fff;transform:translateY(-2px)}
-.showcase-glow{position:absolute;z-index:0;left:50%;top:-26%;width:80vw;height:57vh;transform:translateX(-50%);border-radius:50%;opacity:0;filter:blur(50px);pointer-events:none;transition:opacity .7s ease,background .7s ease}
-body[data-rank="1"] .showcase-glow{opacity:.26;background:radial-gradient(ellipse,rgba(246,190,48,.78),rgba(185,125,16,.18) 42%,transparent 72%)}
-body[data-rank="2"] .showcase-glow{opacity:.23;background:radial-gradient(ellipse,rgba(210,224,242,.8),rgba(150,167,188,.16) 42%,transparent 72%)}
-body[data-rank="3"] .showcase-glow{opacity:.24;background:radial-gradient(ellipse,rgba(202,125,65,.78),rgba(151,81,35,.15) 42%,transparent 72%)}
-.showcase-layout{position:absolute;inset:0;z-index:2}
-.showcase-info{position:absolute;z-index:6;left:3.8%;top:34%;width:min(36vw,590px);transform:translateY(0);opacity:1;transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
-.showcase-info.transition-out{transform:translateY(-28px);opacity:.72}
-.showcase-info.transition-in{animation:infoRise .62s cubic-bezier(.2,.8,.2,1) both}
-@keyframes infoRise{from{transform:translateY(52px);opacity:0}to{transform:translateY(0);opacity:1}}
-.showcase-region{font:600 .66rem var(--mono);letter-spacing:.1em;color:#9aa5b8;margin-bottom:22px}
-.showcase-place{font:700 clamp(1.15rem,1.8vw,1.9rem)/1.1 var(--mono);letter-spacing:.04em;color:#f0c34f;margin-bottom:18px}
-.showcase-place span{font-size:.52em;letter-spacing:.12em;margin-left:10px;vertical-align:middle}
-.showcase-nick{font:800 clamp(2.6rem,4.4vw,5.3rem)/.98 system-ui,sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere;margin:0 0 24px;color:#f7f8fc;text-shadow:0 4px 35px rgba(0,0,0,.35)}
-.showcase-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(45px,56px));width:max-content;max-width:100%;border-top:1px solid rgba(180,193,215,.13);margin-bottom:24px}
-.showcase-profile-grid>div{display:flex;flex-direction:column;gap:8px;padding:12px 12px 0 0;margin-right:12px;border-right:1px solid rgba(180,193,215,.13)}
-.showcase-profile-grid>div:last-child{border:0;margin:0}
-.showcase-profile-grid span{font:600 .62rem var(--mono);color:#728099}.showcase-profile-grid div:first-child span{color:#eec54c}
-.showcase-profile-grid b{font:700 .77rem var(--mono);color:#dce1eb}
-.namemc-link{display:inline-flex;align-items:center;gap:18px;margin-left:4px;padding:16px 20px;border:1px solid rgba(218,226,242,.38);color:#e7eaf2;text-decoration:none;font:700 .67rem var(--mono);letter-spacing:.06em;transition:background .2s,border-color .2s,transform .2s}
-.namemc-link:hover{background:rgba(255,255,255,.1);border-color:#f4f6fb;transform:translateY(-2px)}
-.namemc-link span{font-size:1.1rem}
-/* NameMC button: slightly larger, lighter and more transparent liquid glass */
-.namemc-link{padding:18px 23px!important;font-size:.72rem!important;background:linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 55%,rgba(160,185,225,.035))!important;border:1px solid rgba(220,232,255,.27)!important;border-radius:3px;backdrop-filter:blur(16px) saturate(155%)!important;-webkit-backdrop-filter:blur(16px) saturate(155%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.025),0 8px 28px rgba(0,0,0,.12)!important;transition:background .28s ease,border-color .28s ease,transform .28s ease,box-shadow .28s ease!important}
-.namemc-link:hover{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 55%,rgba(160,185,225,.055))!important;border-color:rgba(230,239,255,.48)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 10px 34px rgba(0,0,0,.18)!important}
-
-.showcase-player{position:absolute;inset:0;z-index:3;pointer-events:none}
-.showcase-player-stage{position:absolute;inset:3.5% 20% 5% 20%;z-index:2;opacity:1;transform:translateY(0) scale(1);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease;pointer-events:none}
-.showcase-player-stage.transition-out{opacity:0;transform:translateY(-11vh) scale(.97)}
-.showcase-player-stage.transition-in{animation:playerRise .75s cubic-bezier(.18,.72,.18,1) both}
-@keyframes playerRise{from{opacity:0;transform:translateY(12vh) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-#lbSkinCanvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-.showcase-rank{position:absolute;z-index:1;left:50%;top:23%;transform:translate(-50%,-50%);font:300 clamp(24rem,49vw,53rem)/.8 system-ui,sans-serif;letter-spacing:-.1em;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(224,187,79,.32);white-space:nowrap;pointer-events:none;user-select:none;transition:transform .55s ease,opacity .35s ease,-webkit-text-stroke-color .5s ease}
-body[data-rank="2"] .showcase-rank{-webkit-text-stroke-color:rgba(113,174,255,.48);text-shadow:0 0 38px rgba(78,145,255,.08)}
-body[data-rank="3"] .showcase-rank{-webkit-text-stroke-color:rgba(207,139,87,.32)}
-body[data-rank="4"] .showcase-rank,body[data-rank="5"] .showcase-rank,body[data-rank="6"] .showcase-rank,body[data-rank="7"] .showcase-rank,body[data-rank="8"] .showcase-rank,body[data-rank="9"] .showcase-rank,body[data-rank="10"] .showcase-rank{-webkit-text-stroke-color:rgba(200,210,225,.07)}
-.showcase-roster{position:absolute;z-index:8;right:3.5%;top:32%;width:150px}
-.showcase-roster .lb{display:flex;flex-direction:column;gap:0}
-.showcase-roster .lb li{opacity:1;filter:none;transform:none;display:flex;gap:10px;align-items:center;padding:9px 0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;transition:color .2s,transform .25s,opacity .25s}
-.showcase-roster .lb li:hover{background:transparent;transform:translateX(-5px)}
-.showcase-roster .lb li .av,.showcase-roster .lb li .avatar-container{display:none}
-.showcase-roster .lb li .rk{width:auto;order:2;text-align:right;font:600 .65rem var(--mono);color:#6f7c92}
-.showcase-roster .lb li .nm{order:1;flex:1;text-align:right;font:600 .67rem var(--mono);color:#738098;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.showcase-roster .lb li.selected-player{box-shadow:none!important;background:transparent!important}
-.showcase-roster .lb li.selected-player .nm,.showcase-roster .lb li.selected-player .rk{color:#f4f6fb}
-.showcase-roster .lb li.selected-player::after{content:'';display:block;order:3;flex:0 0 16px;width:16px;height:1px;margin:0 0 0 2px;padding:0;border:0;border-radius:0;background:#eec54c;box-shadow:0 0 12px rgba(238,197,76,.5);animation:none}
-.back-home-bottom{position:absolute;z-index:12;left:3.8%;bottom:4%;display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#929db0;font:700 .65rem var(--mono);letter-spacing:.1em;transition:color .2s,transform .2s}
-.back-home-bottom span{font-size:1.2rem}.back-home-bottom:hover{color:#fff;transform:translateX(-3px)}
-.showcase-counter{position:absolute;z-index:10;left:50%;bottom:4.2%;transform:translateX(-50%);font:700 .68rem var(--mono);color:#f3f5fb;letter-spacing:.08em}
-.showcase-counter span{color:#758198;font-weight:500;margin-left:7px}
-.showcase-updated{position:absolute;z-index:10;right:3.7%;bottom:4.2%;font:600 .62rem var(--mono);letter-spacing:.06em;color:#8490a4}
-.skin-inspector-status{position:absolute;z-index:9;left:50%;bottom:7%;transform:translateX(-50%);font:600 .7rem var(--mono);color:#f1b7a8;text-align:center;white-space:nowrap;text-shadow:0 2px 12px #000}
-body[data-page="leaderboard"] footer{display:none!important}
-@media(max-width:900px){.showcase-info{left:4%;top:29%;width:42vw}.showcase-nick{font-size:clamp(2rem,5vw,3.8rem)}.showcase-player-stage{inset:8% 16% 8% 25%}.showcase-roster{right:2.5%;width:120px}.showcase-roster .lb li .nm{font-size:.58rem}.showcase-rank{font-size:48vw}}
-@media(max-width:640px){.showcase-shell{height:100svh;min-height:620px}.showcase-brand{top:18px;font-size:1rem}.scroll-hint{top:64px;left:5%;font-size:.55rem}.showcase-links{top:20px;right:4%;gap:10px}.showcase-links a{font-size:.52rem}.showcase-info{left:5%;top:auto;bottom:18%;width:60%;}.showcase-region{font-size:.55rem;margin-bottom:12px}.showcase-place{font-size:1rem;margin-bottom:10px}.showcase-place span{display:block;margin:5px 0 0}.showcase-nick{font-size:clamp(1.8rem,7vw,3rem);margin-bottom:14px}.showcase-profile-grid{grid-template-columns:repeat(4,38px);margin-bottom:14px}.showcase-profile-grid>div{padding:8px 5px 0 0;margin-right:5px;gap:5px}.showcase-profile-grid span{font-size:.5rem}.showcase-profile-grid b{font-size:.59rem}.namemc-link{font-size:.52rem;padding:10px 12px;gap:10px}.showcase-player-stage{inset:14% -10% 16% 13%;}.showcase-rank{top:31%;font-size:55vw}.showcase-roster{top:16%;right:4%;width:100px}.showcase-roster .lb li{padding:6px 0;gap:5px}.showcase-roster .lb li .nm{font-size:.5rem}.showcase-roster .lb li .rk{font-size:.52rem}.showcase-roster .lb li.selected-player::after{flex-basis:8px;width:8px}.back-home-bottom{left:5%;bottom:4%;font-size:.56rem}.showcase-counter{bottom:4%;font-size:.58rem}.showcase-updated{right:4%;bottom:7%;font-size:.48rem}.skin-inspector-status{bottom:11%;font-size:.58rem}}
-@media(prefers-reduced-motion:reduce){.showcase-info,.showcase-player-stage,.showcase-glow,.showcase-roster .lb li{transition:none!important;animation:none!important}}
-
-
-/* Keep the full Minecraft avatar inside the viewport at common desktop sizes. */
-body[data-page="leaderboard"] .showcase-player-stage{inset:5% 23% 8% 23%;}
-body[data-page="leaderboard"] #lbSkinCanvas{max-width:100%;max-height:100%;}
-@media (max-height:760px) and (min-width:641px){
-  body[data-page="leaderboard"] .showcase-player-stage{inset:8% 26% 12% 26%;}
-  body[data-page="leaderboard"] .showcase-rank{top:27%;font-size:43vw;}
+.showcase-shell{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100svh;
+  overflow:hidden;
 }
 
-
-/* Refinements: single-line player names, tier-colored rank label and smooth roster marker. */
-body[data-page="leaderboard"] .showcase-nick{
-  display:block;width:100%;max-width:100%;white-space:nowrap;overflow-wrap:normal;word-break:normal;
-  font-size:clamp(1rem,4.4vw,5.3rem);line-height:1;letter-spacing:-.055em;
-  transform-origin:left center;will-change:font-size,transform;
+/* ===== Top Bar ===== */
+.scroll-hint{
+  position:absolute;
+  z-index:10;
+  top:28px;
+  left:3.8%;
+  font:600 11px var(--mono);
+  letter-spacing:.12em;
+  color:rgba(232,242,255,.55);
+  text-transform:uppercase;
 }
-body[data-page="leaderboard"] .showcase-profile-grid{display:none!important}
-body[data-page="leaderboard"] .showcase-info.transition-out{transform:translateY(-24px);opacity:.72}
-body[data-page="leaderboard"] .showcase-info.transition-in{animation:infoRise .58s cubic-bezier(.2,.8,.2,1) both}
-body[data-page="leaderboard"] .showcase-place{color:#fff;transition:color .45s ease,text-shadow .45s ease}
-body[data-page="leaderboard"] .showcase-place span{color:inherit;transition:color .45s ease}
-body[data-rank="1"] .showcase-place{color:#f2c84b;text-shadow:0 0 24px rgba(242,200,75,.18)}
-body[data-rank="2"] .showcase-place{color:#a9d4ff;text-shadow:0 0 24px rgba(87,157,255,.34)}
-body[data-rank="3"] .showcase-place{color:#d99a6b;text-shadow:0 0 22px rgba(217,154,107,.14)}
-body[data-rank="4"] .showcase-place,body[data-rank="5"] .showcase-place,body[data-rank="6"] .showcase-place,body[data-rank="7"] .showcase-place,body[data-rank="8"] .showcase-place,body[data-rank="9"] .showcase-place,body[data-rank="10"] .showcase-place{color:#f7f8fc;text-shadow:none}
-.showcase-roster{position:absolute}
-.roster-indicator{position:absolute;z-index:20;right:-23px;top:0;width:16px;height:2px;background:#eec54c;box-shadow:0 0 12px rgba(238,197,76,.7);opacity:0;transform:translateY(0);transition:transform .48s cubic-bezier(.22,.8,.22,1),opacity .22s ease;pointer-events:none}
-.showcase-roster.has-selection .roster-indicator{opacity:1}
-.showcase-roster .lb li.selected-player::after{display:none!important}
-@media(max-width:640px){body[data-page="leaderboard"] .showcase-nick{font-size:clamp(1rem,7vw,3rem);letter-spacing:-.045em}}
-
-
-/* Latest leaderboard refinements: rank numeral sits to the right of the skin. */
-body[data-page="leaderboard"] .showcase-rank{
-  left: 48% !important; right: -10% !important; top: 0 !important; bottom: 0 !important;
-  width: auto !important; height: auto !important; display: flex !important;
-  align-items: center !important; justify-content: center !important;
-  font-size: min(58svh, 34vw) !important; letter-spacing: -.055em !important;
+.showcase-brand{
+  position:absolute;
+  z-index:10;
+  top:24px;
+  left:50%;
+  transform:translateX(-50%);
+  font:600 18px/1 var(--mono);
+  letter-spacing:.34em;
+  color:#f5f6fb;
+  white-space:nowrap;
 }
-body[data-page="leaderboard"] .showcase-roster .lb li.selected-player{
-  transform: scale(1.10) !important; transform-origin: center bottom;
-  transition: transform .42s cubic-bezier(.2,.8,.2,1), color .25s ease, opacity .25s ease !important;
+.showcase-links{
+  position:absolute;
+  z-index:10;
+  top:28px;
+  right:3.8%;
+  display:flex;
+  gap:24px;
 }
-body[data-page="leaderboard"] .showcase-roster .lb li:not(.selected-player){
-  transform: scale(1) !important;
+.showcase-links a{
+  font:600 11px var(--mono);
+  letter-spacing:.12em;
+  color:rgba(232,242,255,.65);
+  transition:color .2s,transform .2s;
 }
-@media(max-width:640px){
- body[data-page="leaderboard"] .showcase-rank{left:42% !important;right:-12% !important;font-size:min(48svh,48vw) !important;}
+.showcase-links a:hover{color:#fff;transform:translateY(-1px)}
+
+/* ===== Center 3D Player & Outlined Rank ===== */
+.showcase-player{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+.showcase-rank{
+  position:absolute;
+  inset:8% 20% 10% 20%;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:300 min(56svh,34vw)/1 var(--sans);
+  letter-spacing:-.05em;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.5px rgba(var(--rk),.28);
+  transition:-webkit-text-stroke-color .45s ease;
+}
+.showcase-rank .rank-digit{
+  display:inline-block;
+  width:.62em;
+  height:.9em;
+  line-height:.9;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+.showcase-player-stage{
+  position:absolute;
+  inset:6% 24% 10% 24%;
+  z-index:2;
+  overflow:hidden;
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+}
+.showcase-player-stage.dragging{
+  cursor:grabbing;
+}
+#lbSkinCanvas{
+  position:relative;
+  z-index:2;
+  display:block;
+  width:100%;
+  height:100%;
+  image-rendering:pixelated;
+  will-change:transform,opacity;
+}
+.showcase-player-stage .skin-snap{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  z-index:3;
+}
+.floor-ring{
+  position:absolute;
+  left:50%;
+  bottom:12%;
+  width:min(340px,30vw);
+  height:54px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  border:1px solid rgba(232,242,255,.15);
+  background:radial-gradient(ellipse at center,rgba(var(--rk),.09) 0%,transparent 70%);
+  z-index:1;
+  transition:background .45s ease;
+  animation:ring-intro .9s cubic-bezier(.16,1,.3,1) both, ring-pulse 5.7s ease-in-out .9s infinite;
+}
+@keyframes ring-intro{
+  from{transform:translateX(-50%) scale(.5);opacity:0}
+  to{transform:translateX(-50%) scale(1);opacity:1}
+}
+@keyframes ring-pulse{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:1}
+  50%{transform:translateX(-50%) scale(.93);opacity:.68}
 }
 
-.showcase-tabs{position:absolute;z-index:15;right:3.7%;top:66px;display:flex;gap:8px;align-items:center}
-.showcase-tabs button{font:600 .62rem var(--mono);letter-spacing:.04em;color:#8792a6;background:rgba(8,10,16,.72);border:1px solid rgba(180,193,215,.18);padding:10px 12px;cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .2s}
-.showcase-tabs button:hover{color:#fff;border-color:rgba(220,228,245,.5);transform:translateY(-1px)}
-.showcase-tabs button.active{color:#f5f6fb;border-color:rgba(238,197,76,.65);background:rgba(238,197,76,.09)}
-.showcase-credit{position:absolute;z-index:10;left:3.8%;bottom:4.2%;font:600 .62rem var(--mono);letter-spacing:.09em;color:#748198}
-@media(max-width:640px){.showcase-tabs{top:52px;left:5%;right:5%;justify-content:flex-end;gap:5px}.showcase-tabs button{font-size:.48rem;padding:8px 7px}.showcase-credit{left:5%;bottom:7%;font-size:.5rem}}
-
-</style>
-
-<style id="v6-overrides">
-/* v6 — top roster sliding on X · directional player flip · refined rank numeral */
-body[data-page="leaderboard"]{--rk:200,210,225}
-body[data-page="leaderboard"][data-rank="1"]{--rk:242,200,75}
-body[data-page="leaderboard"][data-rank="2"]{--rk:169,212,255}
-body[data-page="leaderboard"][data-rank="3"]{--rk:217,154,107}
-
-body[data-page="leaderboard"] .showcase-roster{left:50%;right:auto;top:68px;width:min(98vw,1400px);transform:translateX(-50%);overflow:hidden;z-index:12;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
-body[data-page="leaderboard"] .showcase-roster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(180,193,215,.16);pointer-events:none}
-body[data-page="leaderboard"] .showcase-roster .lb{position:relative;display:flex;flex-direction:row;gap:6px;width:max-content;transition:transform .5s cubic-bezier(.22,.8,.22,1)}
-body[data-page="leaderboard"] .showcase-roster .lb li{flex:none;flex-direction:row;justify-content:center;gap:8px;padding:12px 16px 14px}
-body[data-page="leaderboard"] .showcase-roster .lb li:hover{transform:translateY(-3px)}
-body[data-page="leaderboard"] .showcase-roster .lb li .rk{order:1;width:auto;text-align:left;font-size:.66rem}
-body[data-page="leaderboard"] .showcase-roster .lb li .nm{order:2;flex:none;text-align:left;font-size:.74rem}
-body[data-page="leaderboard"] .showcase-roster .roster-indicator{left:0;right:auto;top:auto;bottom:0;width:30px;height:2px;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.8,.22,1),width .5s cubic-bezier(.22,.8,.22,1),opacity .22s ease}
-
-body[data-page="leaderboard"] .showcase-player{perspective:1600px}
-body[data-page="leaderboard"] .showcase-player-stage,body[data-page="leaderboard"] .showcase-rank{inset:14% 23% 9% 23%}
-
-/* rank numeral: centred on the skin, soft gradient + hairline outline, tinted by place */
-body[data-page="leaderboard"] .showcase-rank{left:auto;top:auto;transform:none;display:grid;place-items:center;z-index:1;
- font:300 min(58svh,30vw)/1 var(--sans);letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;
- background:none;-webkit-background-clip:initial;background-clip:initial;
- color:rgba(var(--rk),.13);-webkit-text-fill-color:rgba(var(--rk),.13);-webkit-text-stroke:0;text-shadow:none;
- filter:none;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .32s ease,filter .4s ease}
-body[data-page="leaderboard"] .showcase-rank.transition-out{opacity:0;transform:translate3d(calc(var(--dir,1)*6vw),0,0) scale(.97)}
-body[data-page="leaderboard"] .showcase-rank.transition-in{animation:rankFlipIn .9s cubic-bezier(.16,.8,.2,1) both}
-@keyframes rankFlipIn{from{opacity:0;transform:translate3d(calc(var(--dir,1)*-6vw),0,0) scale(.97)}to{opacity:1;transform:none}}
-
-/* player flip: old skin turns away along X, the next one swings in from the opposite side */
-body[data-page="leaderboard"] .showcase-player-stage{transform-origin:50% 62%;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .32s ease,filter .4s ease}
-body[data-page="leaderboard"] .showcase-player-stage.transition-out{opacity:0;filter:blur(6px);transform:translate3d(calc(var(--dir,1)*-14vw),0,-140px) rotateY(calc(var(--dir,1)*44deg)) scale(.94)}
-body[data-page="leaderboard"] .showcase-player-stage.transition-in{animation:playerFlipIn .85s cubic-bezier(.16,.8,.2,1) both}
-@keyframes playerFlipIn{from{opacity:0;filter:blur(8px);transform:translate3d(calc(var(--dir,1)*14vw),0,-140px) rotateY(calc(var(--dir,1)*-44deg)) scale(.94)}to{opacity:1;filter:blur(0);transform:none}}
-body[data-page="leaderboard"] .showcase-info{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .3s ease,filter .35s ease}
-body[data-page="leaderboard"] .showcase-info.transition-out{opacity:0;filter:blur(4px);transform:translateX(calc(var(--dir,1)*-48px))}
-body[data-page="leaderboard"] .showcase-info.transition-in{animation:infoSlideIn .75s cubic-bezier(.16,.8,.2,1) both}
-@keyframes infoSlideIn{from{opacity:0;filter:blur(6px);transform:translateX(calc(var(--dir,1)*64px))}to{opacity:1;filter:blur(0);transform:none}}
-
-@media (max-height:760px) and (min-width:641px){body[data-page="leaderboard"] .showcase-player-stage,body[data-page="leaderboard"] .showcase-rank{inset:17% 26% 12% 26%}}
-@media (max-width:640px){
- body[data-page="leaderboard"] .showcase-roster{top:58px;width:100vw}
- body[data-page="leaderboard"] .showcase-roster .lb li{padding:10px 12px 12px}
- body[data-page="leaderboard"] .showcase-player-stage,body[data-page="leaderboard"] .showcase-rank{inset:20% -10% 14% 13%}
- body[data-page="leaderboard"] .showcase-rank{font-size:min(52svh,48vw) !important;}
+/* ===== Left Player Info ===== */
+.showcase-info{
+  position:absolute;
+  z-index:6;
+  left:3.8%;
+  top:34%;
+  width:min(35vw,560px);
 }
-@media(prefers-reduced-motion:reduce){body[data-page="leaderboard"] .showcase-player-stage,body[data-page="leaderboard"] .showcase-rank,body[data-page="leaderboard"] .showcase-info,body[data-page="leaderboard"] .showcase-roster .lb{transition:none!important;animation:none!important}}
-</style>
-
-<style id="rank-number-outline-refinement">
-/* Bright, clean outlines for all roster rank labels (#1–#10). */
-body[data-page="leaderboard"] .showcase-roster .lb li .rk{
-  display:inline-block; min-width:2.1em; text-align:center; font-weight:800 !important;
-  -webkit-text-stroke:.7px currentColor; paint-order:stroke fill;
-  text-shadow:0 0 8px currentColor, 0 0 15px color-mix(in srgb, currentColor 38%, transparent);
-  transition:color .3s ease, text-shadow .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+.showcase-region{
+  font:600 11px var(--mono);
+  letter-spacing:.12em;
+  color:rgba(232,242,255,.55);
+  margin-bottom:18px;
+  text-transform:uppercase;
 }
-body[data-page="leaderboard"] .showcase-roster .lb li:nth-child(1) .rk{color:#f4c84b;text-shadow:0 0 9px rgba(244,200,75,.78),0 0 18px rgba(244,200,75,.35)}
-body[data-page="leaderboard"] .showcase-roster .lb li:nth-child(2) .rk{color:#a9d8ff;text-shadow:0 0 9px rgba(116,190,255,.8),0 0 18px rgba(116,190,255,.38)}
-body[data-page="leaderboard"] .showcase-roster .lb li:nth-child(3) .rk{color:#e5a06e;text-shadow:0 0 9px rgba(229,160,110,.78),0 0 18px rgba(229,160,110,.32)}
-body[data-page="leaderboard"] .showcase-roster .lb li:nth-child(n+4) .rk{color:#e2e9f5;text-shadow:0 0 7px rgba(190,211,245,.6),0 0 14px rgba(190,211,245,.22)}
-body[data-page="leaderboard"] .showcase-roster .lb li.selected-player .rk{transform:scale(1.13);text-shadow:0 0 11px currentColor,0 0 20px color-mix(in srgb, currentColor 50%, transparent)}
-</style>
-
-
-<style id="showcase-rank-outline-refinement">
-/* Large rank numeral: return to the soft filled look with only a hairline outline. */
-body[data-page="leaderboard"] .showcase-rank{
-  -webkit-text-stroke: .45px rgba(225,235,250,.22) !important;
-  text-shadow: none !important;
-  paint-order: fill stroke;
+.showcase-place{
+  display:flex;
+  align-items:center;
+  gap:0;
+  white-space:nowrap;
+  margin-bottom:16px;
+  color:var(--accent);
+  transition:color .35s ease;
 }
-body[data-page="leaderboard"][data-rank="1"] .showcase-rank{-webkit-text-stroke-color:rgba(255,207,66,.28)!important;}
-body[data-page="leaderboard"][data-rank="2"] .showcase-rank{-webkit-text-stroke-color:rgba(143,202,255,.3)!important;}
-body[data-page="leaderboard"][data-rank="3"] .showcase-rank{-webkit-text-stroke-color:rgba(225,151,99,.28)!important;}
-body[data-page="leaderboard"][data-rank="4"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="5"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="6"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="7"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="8"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="9"] .showcase-rank,
-body[data-page="leaderboard"][data-rank="10"] .showcase-rank{-webkit-text-stroke-color:rgba(218,231,250,.2)!important;}
-</style>
-
-
-<style id="rank-contrast-and-spacing">
-/* Brighter, more readable large rank; separate hash from the numeral. */
-body[data-page="leaderboard"] .showcase-rank {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: .13em !important;
-  font-weight: 400 !important;
-  letter-spacing: -.045em !important;
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-stroke: 0 transparent !important;
-  text-shadow: none !important;
-  filter: none !important;
-  paint-order: normal !important;
-  -webkit-text-fill-color: rgba(var(--rk, 200,210,225), .34) !important;
-  color: rgba(var(--rk, 200,210,225), .34) !important;
+.showcase-place .place-bracket{
+  font:700 clamp(1.2rem,1.9vw,1.9rem)/1 var(--mono);
 }
-body[data-page="leaderboard"] .showcase-rank .rank-hash,
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  display: inline-block;
-  color: inherit !important;
-  -webkit-text-fill-color: inherit !important;
-  background: none !important;
-  -webkit-text-stroke: 0 transparent !important;
-  text-shadow: none !important;
+.showcase-place .place-number{
+  display:inline-flex;
+  align-items:center;
+  margin:0 .14em;
+  font:700 clamp(1.2rem,1.9vw,1.9rem)/1 var(--mono);
 }
-body[data-page="leaderboard"] .showcase-rank .rank-hash {
-  margin-right: 0;
-  opacity: 1;
-  font-weight: 400;
-  display: inline-block;
-  width: .8em;
-  min-width: .8em;
-  text-align: center;
-  overflow: hidden;
+.showcase-place .place-rank-prefix{margin-right:.08em}
+.showcase-place .place-rank-digit{
+  display:inline-block;
+  width:.6em;
+  height:1.1em;
+  line-height:1.1;
+  text-align:center;
+  overflow:hidden;
 }
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  opacity: 1;
-  font-weight: 400;
+.showcase-place .place-title{
+  display:inline-block;
+  margin-left:14px;
+  font:700 12px/1.2 var(--mono);
+  height:1.2em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  overflow:hidden;
 }
-body[data-page="leaderboard"][data-rank="1"] .showcase-rank { -webkit-text-fill-color: rgba(242,200,75,.38) !important; color: rgba(242,200,75,.38) !important; }
-body[data-page="leaderboard"][data-rank="2"] .showcase-rank { -webkit-text-fill-color: rgba(169,212,255,.40) !important; color: rgba(169,212,255,.40) !important; }
-body[data-page="leaderboard"][data-rank="3"] .showcase-rank { -webkit-text-fill-color: rgba(217,154,107,.38) !important; color: rgba(217,154,107,.38) !important; }
-</style>
-
-
-<style id="remove-rank-digit-glow-final">
-/* Keep rank digits crisp; remove decorative glow from both featured rank and roster numbers. */
-body[data-page="leaderboard"] .showcase-rank,
-body[data-page="leaderboard"] .showcase-rank .rank-hash,
-body[data-page="leaderboard"] .showcase-rank .rank-number,
-body[data-page="leaderboard"] .showcase-roster .lb .rk,
-body[data-page="leaderboard"] .showcase-roster .lb li.selected-player .rk {
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-text-stroke-color: transparent !important;
+.showcase-nick{
+  margin:0 0 28px;
+  font:800 clamp(1.8rem,3.6vw,4.2rem)/1.12 var(--sans);
+  height:1.14em;
+  letter-spacing:-.04em;
+  color:#f7f8fc;
+  white-space:nowrap;
+  overflow:hidden;
+  text-shadow:0 6px 32px rgba(0,0,0,.35);
 }
-</style>
-<style id="footer-home-button-order">
-.showcase-footer-left{position:absolute;z-index:12;left:3.8%;bottom:4.2%;display:flex;align-items:center;gap:22px}
-.showcase-footer-left .back-home-bottom{position:static;left:auto;bottom:auto}
-.showcase-footer-left .showcase-credit{position:static;left:auto;bottom:auto}
-@media(max-width:640px){.showcase-footer-left{left:5%;bottom:7%;gap:12px}.showcase-footer-left .back-home-bottom{font-size:.5rem}.showcase-footer-left .showcase-credit{font-size:.46rem;letter-spacing:.06em}}
-</style>
 
-<style id="rank-detail-layout-fix">
-.showcase-place{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;color:#f0c34f}
-.showcase-place .place-bracket,.showcase-place .place-number{font:700 clamp(1.25rem,2vw,2rem)/1 var(--mono);letter-spacing:.025em;color:#f0c34f}
-.showcase-place .place-title{font:700 .72rem var(--mono);letter-spacing:.12em;color:#f0c34f;margin-left:4px}
-.showcase-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(37px,56px));width:max-content;max-width:100%;border-top:1px solid rgba(180,193,215,.13);margin:0 0 24px;}
-.showcase-profile-grid>div{display:flex;flex-direction:column;gap:7px;padding:11px 12px 0 0;margin-right:8px;border-right:1px solid rgba(180,193,215,.12);min-width:37px}
-.showcase-profile-grid>div:last-child{border-right:0}
-.showcase-profile-grid span{font:600 .62rem var(--mono);letter-spacing:.08em;color:#718098}
-.showcase-profile-grid strong{font:700 .72rem var(--mono);color:#dce1eb}
-.showcase-profile-grid #rankGL{color:#f0c34f}
-.showcase-nick{margin-bottom:24px}
-</style>
+/* Corner-bracketed NameMC button */
+.namemc-link{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 24px;
+  background:rgba(12,17,29,.55);
+  border:1px solid rgba(232,242,255,.16);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font:700 11px/1 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#f5f6fb;
+  transition:background .22s,border-color .22s,transform .22s;
+}
+.namemc-link:hover{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(232,242,255,.45);
+  transform:translateY(-2px);
+}
+.namemc-link .corner{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-color:rgba(232,242,255,.75);
+  border-style:solid;
+  pointer-events:none;
+}
+.namemc-link .corner.tl{top:-10px;left:-10px;border-width:1px 0 0 1px}
+.namemc-link .corner.tr{top:-10px;right:-10px;border-width:1px 1px 0 0}
+.namemc-link .corner.bl{bottom:-10px;left:-10px;border-width:0 0 1px 1px}
+.namemc-link .corner.br{bottom:-10px;right:-10px;border-width:0 1px 1px 0}
 
+/* ===== Right Vertical Roster ===== */
+.showcase-roster{
+  position:absolute;
+  z-index:8;
+  right:3.8%;
+  top:50%;
+  transform:translateY(-50%);
+  width:190px;
+}
+.showcase-roster .lb{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.showcase-roster .lb li{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  padding:6px 0;
+  cursor:pointer;
+  transition:transform .22s ease;
+}
+.showcase-roster .lb li:hover{transform:translateX(-4px)}
+.showcase-roster .lb li .nm{
+  font:500 12px var(--mono);
+  color:rgba(232,242,255,.42);
+  text-align:right;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:color .22s ease;
+}
+.showcase-roster .lb li .rk{
+  font:600 11px var(--mono);
+  color:rgba(232,242,255,.35);
+  min-width:20px;
+  text-align:right;
+  transition:color .22s ease;
+}
+.showcase-roster .lb li::after{
+  content:"";
+  display:block;
+  width:0;
+  height:1px;
+  background:var(--accent);
+  box-shadow:0 0 10px rgba(var(--rk),.6);
+  transition:width .28s cubic-bezier(.22,1,.36,1);
+}
+.showcase-roster .lb li.selected-player .nm,
+.showcase-roster .lb li.selected-player .rk{
+  color:#ffffff;
+  font-weight:700;
+}
+.showcase-roster .lb li.selected-player::after{width:18px}
 
-<style id="footer-home-button-refinement">
-.showcase-footer-left{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:7px!important;left:3.8%!important;bottom:3.2%!important}
-.showcase-footer-left .back-home-bottom{position:static!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:.82rem!important;line-height:1.3!important;letter-spacing:.08em!important;color:#aab8cf!important;text-decoration:none!important;transform:none!important}
-.showcase-footer-left .back-home-bottom:hover{color:#f3f6ff!important;transform:translateX(-2px)!important}
-.showcase-footer-left .back-home-bottom .esc-key{display:none!important}
-.showcase-footer-left .showcase-credit{position:static!important;left:auto!important;bottom:auto!important;font-size:.29rem!important;letter-spacing:.07em!important}
-@media(max-width:640px){.showcase-footer-left{left:5%!important;bottom:4%!important;gap:5px!important}.showcase-footer-left .back-home-bottom{font-size:.68rem!important}.showcase-footer-left .showcase-credit{font-size:.25rem!important;letter-spacing:.05em!important}}
-</style>
+/* ===== Bottom Bar ===== */
+.back-home-bottom{
+  position:absolute;
+  z-index:10;
+  left:3.8%;
+  bottom:3.8%;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:600 11px var(--mono);
+  letter-spacing:.1em;
+  color:rgba(232,242,255,.65);
+  transition:color .2s,transform .2s;
+}
+.back-home-bottom:hover{color:#fff;transform:translateX(-2px)}
+.esc-key{
+  padding:3px 6px;
+  border:1px solid rgba(232,242,255,.28);
+  border-radius:3px;
+  font-size:10px;
+  color:rgba(232,242,255,.8);
+}
+.showcase-counter{
+  position:absolute;
+  z-index:10;
+  left:50%;
+  bottom:3.8%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font:600 11px var(--mono);
+  letter-spacing:.1em;
+  color:rgba(232,242,255,.45);
+}
+.showcase-counter-rank{color:#fff;font-weight:700}
+.showcase-counter-digits{display:inline-flex}
+.showcase-counter-digit{display:inline-block;width:.65em;height:1.2em;line-height:1.2;text-align:center;overflow:hidden;vertical-align:bottom}
+.showcase-updated{
+  position:absolute;
+  z-index:10;
+  right:3.8%;
+  bottom:3.8%;
+  font:600 11px var(--mono);
+  letter-spacing:.08em;
+  color:rgba(232,242,255,.5);
+  text-transform:uppercase;
+}
+.skin-inspector-status{
+  position:absolute;
+  z-index:9;
+  left:50%;
+  bottom:8%;
+  transform:translateX(-50%);
+  font:600 11px var(--mono);
+  color:#f1b7a8;
+  text-align:center;
+  white-space:nowrap;
+}
 
-<style id="smooth-page-transitions">
-html{background:#03050a}
-html.has-page-transitions body:not(.page-ready){opacity:0;transform:translateY(8px)}
-body{opacity:1;transform:translateY(0);transition:opacity .34s ease,transform .42s cubic-bezier(.2,.7,.2,1)}
-body.page-entering{opacity:0;transform:translateY(8px)}
-body.page-ready{opacity:1;transform:translateY(0)}
-body.page-leaving{opacity:0;transform:translateY(-7px);pointer-events:none}
-@media(prefers-reduced-motion:reduce){body{transition:none!important}body.page-entering,body.page-leaving{opacity:1;transform:none}}
-</style>
-<script id="smooth-page-transitions-script">
-(function(){
-  document.documentElement.classList.add('has-page-transitions');
-  document.body && document.body.classList.add('page-entering');
-  function ready(){document.body.classList.remove('page-entering');document.body.classList.add('page-ready');}
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready,{once:true}); else ready();
-  window.addEventListener('pageshow',ready);
-  document.addEventListener('click',function(e){
-    const a=e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
-    const href=a.getAttribute('href'); if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:'))return;
-    let u; try{u=new URL(href,location.href)}catch(_){return;}
-    if(u.origin!==location.origin||!(/\.html?$/i.test(u.pathname)))return;
-    e.preventDefault(); document.body.classList.remove('page-ready','page-entering');document.body.classList.add('page-leaving');
-    setTimeout(function(){location.href=u.href;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);
-  });
-})();
-</script>
-
-
-<style id="leaderboard-blue-ambient-variants">
-/* Cool blue glow shared with the main menu, layered behind all interface elements. */
-
-
-body[data-page="leaderboard"] main,body[data-page="leaderboard"] footer{position:relative;z-index:2}
-body[data-page="leaderboard"] #topnav{z-index:20}
-/* Overall mirrors the menu's live shader; LT3+ uses the same mirrored field with a slightly different drift speed/offset. */
-
-body[data-bg-variant="lt3"]
-
-</style>
-
-<style id="kinetic-reel">
+/* ===== Fixed Kinetic Reel Animation ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.kinetic{display:inline-block;position:relative;vertical-align:baseline;max-width:100%}
-.kinetic-line{white-space:nowrap;vertical-align:top;display:inline-block;overflow:hidden;margin:-.12em -.04em;padding:.12em .04em}
+.kinetic{display:block;position:relative;width:100%;height:100%;overflow:hidden}
+.kinetic-line{display:block;width:100%;height:100%;white-space:nowrap}
 .kinetic-line.out{position:absolute;top:0;left:0}
 .kinetic .char{display:inline-block;will-change:transform}
-@keyframes reel-char-in{0%{transform:translateY(calc(var(--way, 1) * 150%))}}
-@keyframes reel-char-out{to{transform:translateY(calc(var(--way, 1) * -150%))}}
-.kinetic-line.in .char{animation:reel-char-in .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 26ms)}
-.kinetic-line.out .char{animation:reel-char-out .24s cubic-bezier(.55,0,1,.45) both;animation-delay:calc(var(--i) * 9ms)}
+@keyframes reel-char-in{0%{transform:translateY(calc(var(--way,1)*115%))}}
+@keyframes reel-char-out{to{transform:translateY(calc(var(--way,1)*-115%))}}
+.kinetic-line.in .char{animation:reel-char-in .62s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*18ms)}
+.kinetic-line.out .char{animation:reel-char-out .24s cubic-bezier(.55,0,1,.45) both;animation-delay:calc(var(--i)*7ms)}
 .kinetic-line.in.is-seed .char{animation:none}
 
-body[data-page="leaderboard"] .showcase-info,
-body[data-page="leaderboard"] .showcase-info.transition-out,
-body[data-page="leaderboard"] .showcase-info.transition-in{
-  opacity:1!important;filter:none!important;transform:none!important;animation:none!important
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .showcase-info{width:46vw;top:30%}
+  .showcase-player-stage{inset:10% 18% 12% 24%}
+  .showcase-roster{width:150px}
 }
-body[data-page="leaderboard"] .showcase-rank.transition-out,
-body[data-page="leaderboard"] .showcase-rank.transition-in{
-  animation:none!important;opacity:1!important;filter:none!important;transform:none!important
-}
-body[data-page="leaderboard"] .showcase-rank .rank-number{
-  overflow:hidden;display:inline-block;line-height:.8;vertical-align:middle
-}
-body[data-page="leaderboard"] .showcase-nick{overflow:hidden;line-height:1}
-body[data-page="leaderboard"] .showcase-place .place-number,
-body[data-page="leaderboard"] .showcase-place .place-title{overflow:hidden;display:inline-block;line-height:1;vertical-align:middle}
-body[data-page="leaderboard"] .showcase-counter-rank{display:inline-block;overflow:hidden;vertical-align:bottom}
-body[data-page="leaderboard"] .showcase-player-stage,
-body[data-page="leaderboard"] .showcase-player-stage.transition-out,
-body[data-page="leaderboard"] .showcase-player-stage.transition-in{
-  overflow:hidden!important;opacity:1!important;filter:none!important;
-  transform:none!important;animation:none!important;transition:none!important
-}
-body[data-page="leaderboard"] .showcase-player-stage .skin-snap{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3
-}
-body[data-page="leaderboard"] #lbSkinCanvas{
-  position:relative;z-index:2;transform:translate3d(0,0,0);will-change:transform
-}
-@media (prefers-reduced-motion:reduce){
-  .kinetic-line.in .char,.kinetic-line.out .char{animation:none!important}
-}
-</style>
-
-
-<style id="stable-kinetic-leaderboard-fix">
-/* Keep the showcase geometry stable: only the glyphs inside these slots animate. */
-body[data-page="leaderboard"] .showcase-info,
-body[data-page="leaderboard"] .showcase-info.transition-out,
-body[data-page="leaderboard"] .showcase-info.transition-in {
-  transform:none!important; filter:none!important; animation:none!important;
-}
-body[data-page="leaderboard"] .showcase-nick {
-  display:block; width:100%; min-height:1em; height:1em; line-height:1!important;
-  overflow:hidden!important; white-space:nowrap; overflow-wrap:normal!important;
-  font-size:clamp(2rem,4.4vw,5.3rem)!important; letter-spacing:-.055em;
-}
-body[data-page="leaderboard"] .showcase-nick > .kinetic {
-  display:block; position:relative; width:100%; height:1em; max-width:100%; overflow:hidden;
-}
-body[data-page="leaderboard"] .showcase-nick .kinetic-line {
-  display:block; width:max-content; height:1em; line-height:1; margin:0; padding:0;
-}
-body[data-page="leaderboard"] .showcase-nick .kinetic-line.out {position:absolute;left:0;top:0}
-body[data-page="leaderboard"] .showcase-place {flex-wrap:nowrap!important; white-space:nowrap; min-height:1.25em}
-body[data-page="leaderboard"] .showcase-place .place-number {
-  display:inline-flex!important; align-items:center; justify-content:center; flex:0 0 3.2ch;
-  width:3.2ch; height:1em; overflow:hidden!important; white-space:nowrap;
-}
-body[data-page="leaderboard"] .showcase-place .place-title {
-  display:inline-flex!important; align-items:center; flex:0 0 12ch; width:12ch; height:1em;
-  overflow:hidden!important; white-space:nowrap; margin-left:4px;
-}
-body[data-page="leaderboard"] .showcase-place .kinetic {
-  display:block; position:relative; width:100%; height:1em; overflow:hidden;
-}
-body[data-page="leaderboard"] .showcase-place .kinetic-line {
-  display:block; width:max-content; height:1em; line-height:1; margin:0; padding:0;
-}
-body[data-page="leaderboard"] .showcase-place .kinetic-line.out {position:absolute;left:0;top:0}
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  display:inline-block; width:.8em; min-width:.8em; text-align:center; overflow:hidden;
-}
-body[data-page="leaderboard"] .namemc-link { flex:none; transform:none!important; }
-body[data-page="leaderboard"] .namemc-link:hover { transform:none!important; }
 @media(max-width:640px){
- body[data-page="leaderboard"] .showcase-nick{font-size:clamp(1rem,7vw,3rem)!important;letter-spacing:-.045em}
- body[data-page="leaderboard"] .showcase-place{gap:6px}
- body[data-page="leaderboard"] .showcase-place .place-title{flex-basis:12ch;width:12ch;font-size:.58rem}
+  .scroll-hint{top:56px;left:5%;font-size:10px}
+  .showcase-brand{top:18px;font-size:15px}
+  .showcase-links{top:20px;right:5%}
+  .showcase-info{left:5%;top:auto;bottom:16%;width:62%}
+  .showcase-nick{font-size:clamp(1.5rem,7vw,2.4rem);margin-bottom:16px}
+  .namemc-link{padding:12px 16px;font-size:10px}
+  .showcase-player-stage{inset:14% -5% 18% 15%}
+  .showcase-rank{inset:12% 0 18% 15%;font-size:48vw}
+  .showcase-roster{top:20%;right:5%;transform:none;width:120px}
+  .showcase-roster .lb li{padding:4px 0;gap:6px}
+  .showcase-roster .lb li .nm,.showcase-roster .lb li .rk{font-size:10px}
+  .back-home-bottom{left:5%;bottom:3.5%;font-size:10px}
+  .showcase-counter{bottom:3.5%;font-size:10px}
+  .showcase-updated{right:5%;bottom:7.5%;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kinetic-line.in .char,.kinetic-line.out .char,.floor-ring{animation:none!important}
+  *{transition:none!important}
 }
 </style>
-
-
-<style id="targeted-nickname-and-place-text-fix">
-/* Only correct the nickname scale and the nested kinetic text sizing. */
-body[data-page="leaderboard"] .showcase-nick {
-  font-size: clamp(1.5rem, 3.2vw, 3.2rem) !important;
-  letter-spacing: -.045em !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number {
-  font-size: clamp(1.25rem, 2vw, 2rem) !important;
-  letter-spacing: .025em !important;
-  margin-left: 0 !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-title {
-  font-size: .72rem !important;
-  letter-spacing: .12em !important;
-  margin-left: 4px !important;
-}
-/* The broad .showcase-place span rule was shrinking every nested span repeatedly. */
-body[data-page="leaderboard"] .showcase-place .kinetic,
-body[data-page="leaderboard"] .showcase-place .kinetic-line,
-body[data-page="leaderboard"] .showcase-place .kinetic-line .char {
-  font-size: inherit !important;
-  letter-spacing: inherit !important;
-  margin-left: 0 !important;
-  vertical-align: baseline !important;
-}
-@media (max-width: 640px) {
-  body[data-page="leaderboard"] .showcase-nick {
-    font-size: clamp(1.32rem, 5.05vw, 2.15rem) !important;
-    letter-spacing: -.045em !important;
-  }
-}
-</style>
-
-
-
-<style id="fixed-v5-precise-overrides">
-/* Nicknames: a tiny extra horizontal safety margin; preserve kinetic animation. */
-body[data-page="leaderboard"] .showcase-nick {
-  font-size: clamp(1.42rem, 2.98vw, 2.98rem) !important;
-  letter-spacing: -.05em !important;
-  height: 1.18em !important;
-  min-height: 1.18em !important;
-  line-height: 1.12 !important;
-  overflow: visible !important;
-}
-body[data-page="leaderboard"] .showcase-nick > .kinetic {
-  height: 1.18em !important;
-  overflow: hidden !important;
-}
-body[data-page="leaderboard"] .showcase-nick .kinetic-line {
-  height: 1.18em !important;
-  line-height: 1.12 !important;
-  padding: 0 0 .06em !important;
-  box-sizing: border-box !important;
-}
-/* Tight, even spacing around the rank, without changing its rolling animation. */
-body[data-page="leaderboard"] .showcase-place { gap: 0 !important; }
-body[data-page="leaderboard"] .showcase-place .place-bracket {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  letter-spacing: 0 !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  margin: 0 .12em !important;
-  letter-spacing: 0 !important;
-}
-/* Wider label viewport; leave the v2 kinetic-line animation rules intact. */
-body[data-page="leaderboard"] .showcase-place .place-title {
-  flex: 0 0 15ch !important;
-  width: 15ch !important;
-  margin-left: .5em !important;
-  font-size: .756rem !important;
-  letter-spacing: .12em !important;
-}
-@media (max-width: 640px) {
-  body[data-page="leaderboard"] .showcase-place .place-title {
-    flex-basis: 15ch !important;
-    width: 15ch !important;
-    font-size: .61rem !important;
-  }
-}
-</style>
-
-
-<style id="rank-digit-tight-spacing-only">
-/* Tighten only the spacing between the two rolling digits and the small counter rank. */
-body[data-page="leaderboard"] .showcase-rank { gap: 0 !important; }
-body[data-page="leaderboard"] .showcase-rank .rank-hash { width: .52em !important; min-width: .52em !important; }
-body[data-page="leaderboard"] .showcase-counter-rank { letter-spacing: 0 !important; }
-</style>
-
-<style id="fixed-v12-rank-digit-and-counter-spacing">
-/* Keep both large digit slots wide enough for the glyphs, while aligning their edges together. */
-body[data-page="leaderboard"] .showcase-rank .rank-hash,
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  flex: 0 0 .62em !important;
-  width: .62em !important;
-  min-width: .62em !important;
-  overflow: visible !important;
-  box-sizing: border-box !important;
-}
-body[data-page="leaderboard"] .showcase-rank .rank-hash {
-  text-align: right !important;
-  padding-right: .015em !important;
-}
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  text-align: left !important;
-  padding-left: .015em !important;
-}
-/* The generic counter span rule was adding 7px to every animated character inside #1. */
-body[data-page="leaderboard"] .showcase-counter .showcase-counter-rank span {
-  margin-left: 0 !important;
-}
-body[data-page="leaderboard"] .showcase-counter .showcase-counter-rank .kinetic-line {
-  margin-left: 0 !important;
-  letter-spacing: 0 !important;
-}
-body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-hash { display:inline-block; margin:0 !important; }
-body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digits { display:inline-block; margin:0 !important; vertical-align:bottom; }
-body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digits { display:inline-flex; align-items:flex-end; gap:0; }
-body[data-page="leaderboard"] .showcase-counter-rank .counter-rank-digit { display:inline-block; margin:0 !important; }
-/* Match the rank-to-label gap to the ordinary word spacing in "ИЗ 10 ИГРОКОВ". */
-body[data-page="leaderboard"] .showcase-counter > span:not(.showcase-counter-rank) {
-  margin-left: 0 !important;
-}
-</style>
-
-<style id="place-rank-digit-only-animation">
-/* The bracketed rank keeps # static; each digit owns its own reel so unchanged digits stay still. */
-body[data-page="leaderboard"] .showcase-place .place-rank-prefix,
-body[data-page="leaderboard"] .showcase-place .place-rank-digit {
-  display: inline-block; vertical-align: middle; overflow: hidden;
-}
-body[data-page="leaderboard"] .showcase-place .place-rank-digit {
-  width: .62em; min-width: .62em; text-align: center;
-}
-body[data-page="leaderboard"] .showcase-place .place-rank-digit > .kinetic {
-  display: block; position: relative; width: 100%; height: 1em; overflow: hidden;
-}
-body[data-page="leaderboard"] .showcase-place .place-rank-digit .kinetic-line {
-  display: block; width: 100%; height: 1em; line-height: 1; margin: 0; padding: 0;
-}
-body[data-page="leaderboard"] .showcase-place .place-rank-digit .kinetic-line.out {
-  position: absolute; left: 0; top: 0;
-}
-</style>
-
-<style id="compact-bracketed-rank-final-fix">
-/* Keep the animated bracketed rank compact and at bracket-sized typography. */
-body[data-page="leaderboard"] .showcase-place .place-number {
-  display: inline-flex !important; align-items: center !important; gap: 0 !important;
-  margin: 0 !important; padding: 0 !important; white-space: nowrap !important;
-  font-size: inherit !important; letter-spacing: 0 !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-prefix,
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit {
-  display: inline-block !important; flex: 0 0 auto !important;
-  font-size: 1em !important; line-height: 1em !important;
-  letter-spacing: 0 !important; margin: 0 !important; padding: 0 !important;
-  vertical-align: middle !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-prefix {
-  width: auto !important; min-width: 0 !important;
-  margin-right: .10em !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit {
-  width: .56em !important; min-width: .56em !important;
-  text-align: center !important; overflow: hidden !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit > .kinetic {
-  width: 100% !important; height: 1em !important; overflow: hidden !important;
-}
-body[data-page="leaderboard"] .showcase-place .place-number .place-rank-digit .kinetic-line {
-  width: 100% !important; height: 1em !important; line-height: 1em !important;
-  margin: 0 !important; padding: 0 !important; letter-spacing: 0 !important;
-}
-</style>
-
-
-<style id="large-rank-reel-clipping-fix">
-/* Keep outgoing and incoming large rank digits inside their own fixed-height window. */
-body[data-page="leaderboard"] .showcase-rank .rank-hash,
-body[data-page="leaderboard"] .showcase-rank .rank-number {
-  overflow: hidden !important;
-  position: relative !important;
-  vertical-align: top !important;
-}
-body[data-page="leaderboard"] .showcase-rank .rank-hash > .kinetic,
-body[data-page="leaderboard"] .showcase-rank .rank-number > .kinetic {
-  display: block !important;
-  position: relative !important;
-  width: 100% !important;
-  height: .8em !important;
-  overflow: hidden !important;
-  line-height: .8 !important;
-}
-body[data-page="leaderboard"] .showcase-rank .rank-hash .kinetic-line,
-body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line {
-  display: block !important;
-  width: 100% !important;
-  height: .8em !important;
-  line-height: .8 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  white-space: nowrap !important;
-}
-body[data-page="leaderboard"] .showcase-rank .rank-hash .kinetic-line.out,
-body[data-page="leaderboard"] .showcase-rank .rank-number .kinetic-line.out {
-  position: absolute !important;
-  left: 0 !important;
-  top: 0 !important;
-}
-</style>
-
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body data-page="leaderboard" data-rank="1">
-<div id="bg" aria-hidden="true"><div id="particle-canvas"></div></div><script src="assets/particle-background.js" defer></script>
 
+<!-- Background from main.html -->
+<div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
 
-<header class="showcase-header" id="topnav" aria-label="NethPot"></header>
+<div class="showcase-shell" id="lbLayout">
+  <div class="scroll-hint">ПРОКРУТИТЕ ТОП 10 ↓</div>
+  <a class="showcase-brand" href="main.html" aria-label="NethPot — главная">NETHPOT</a>
+  <div class="showcase-links">
+    <a href="https://discord.gg/6v5P5zPe8g" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+  </div>
 
-<main id="top">
-<section class="hero">
-  <div class="htext">
-    <span class="glass pill" id="dec">NethPot лидерборд - СНГ</span>
-    <h1 class="glass plate" data-words>Самый известный лидерборд лучших NethPot игроков в СНГ</h1>
-    <p class="glass plate lead" data-words>В лидерборде играют больше 300+ человек, каждый имеет тир выше HT3. Входят игроки из таких тирлистов как: CIS, MyTiers.</p>
-    <div class="btns">
-      <a class="btn primary" href="index.html">← Back to Home</a>
-      <a class="btn glass" href="#features" data-scroll>Learn More</a>
+  <div class="showcase-info" id="showcaseInfo">
+    <div class="showcase-region">+ OVERALL / TOP 10</div>
+    <div class="showcase-place">
+      <span class="place-bracket">[</span>
+      <span class="place-number">
+        <span class="place-rank-prefix">#</span><span class="place-rank-digit" id="placeTens">0</span><span class="place-rank-digit" id="placeOnes">1</span>
+      </span>
+      <span class="place-bracket">]</span>
+      <span class="place-title" id="placeTitle">ЧЕМПИОН</span>
     </div>
+    <h1 class="showcase-nick" id="lbSkinTitle">vetakua</h1>
+    <a class="namemc-link" id="namemcLink" href="https://namemc.com/profile/vetakua.1" target="_blank" rel="noopener noreferrer">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+      <span class="scramble-text">NAMEMC PROFILE ↗</span>
+    </a>
   </div>
 
-  <div class="card-col" id="card">
-    <div class="stage alex-stage" id="alexStage" aria-label="Алекс из Minecraft. Перетаскивай мышью, чтобы повернуть персонажа; двигай мышь, чтобы направлять голову.">
-      <div class="alex-glow"></div>
-      <div class="mc-scene">
-        <canvas id="skinviewCanvas" class="skinview-canvas" aria-label="3D модель скина Алекс"></canvas>
-        <div class="mc-nametag" id="mcNametag"><span id="mcTier">LT5</span><span id="mcTagNick">Player</span></div>
-        <div class="mc-player" id="mcPlayer" aria-label="Алекс из Minecraft">
-          <div class="mc-part mc-head" data-part="head"></div>
-          <div class="mc-part mc-torso" data-part="torso"></div>
-          <div class="mc-part mc-arm mc-arm-left" data-part="armL"></div>
-          <div class="mc-part mc-arm mc-arm-right" data-part="armR"></div>
-          <div class="mc-part mc-leg mc-leg-left" data-part="legL"></div>
-          <div class="mc-part mc-leg mc-leg-right" data-part="legR"></div>
-        </div>
-      </div>
-      <div class="mc-shadow"></div>
+  <div class="showcase-player">
+    <div class="showcase-rank" id="lbSkinRank" aria-hidden="true">
+      <span class="rank-digit" id="rankTens">0</span><span class="rank-digit" id="rankOnes">1</span>
     </div>
-    <div class="glass ctrl player-controls">
-      <label class="clabel" for="playerNick">Персонализируй игрока</label>
-      <div class="player-form">
-        <div class="field player-name-field"><input id="playerNick" type="text" maxlength="16" placeholder="Введите ник Minecraft" autocomplete="off" spellcheck="false"><span class="cnt" id="playerCnt">0/16</span></div>
-        <div class="tier-picker-wrap">
-          <button class="btn glass trophy-btn" id="tierPicker" aria-label="Выбрать тир" aria-expanded="false" aria-controls="tierMenu" title="Выбрать тир">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg>
-            
-          </button>
-          <div class="tier-menu glass" id="tierMenu" hidden role="listbox" aria-label="Выбери тир"></div>
-        </div>
-      </div>
-      <p class="mc-help">Ник и тир сразу отображаются над персонажем.</p>
+    <div class="floor-ring" aria-hidden="true"></div>
+    <div class="showcase-player-stage" id="showcasePlayerStage">
+      <canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока (перетащите для вращения)"></canvas>
     </div>
+    <div class="skin-inspector-status" id="lbSkinStatus" role="status" aria-live="polite"></div>
   </div>
-</section>
 
+  <aside class="showcase-roster" aria-label="Топ 10 игроков">
+    <ol class="lb" id="lb"></ol>
+  </aside>
 
-<section id="features" class="sec"><div class="wrap">
-  <div class="center"><h2 class="glass plate" data-r>Присоединяйтесь к списку лучших игроков</h2></div>
-  <div class="glass feat" data-r>
-    <div><div class="fi"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></div><h3>Лучшая поддержка</h3><p>Быстро отвечаем на вопросы и помогаем с любыми проблемами.</p></div>
-    <div><div class="fi"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Большое коммьюнити</h3><p>Более 300 игроков со всего СНГ в одном месте.</p></div>
-    <div><div class="fi"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h3>Только лучшие игроки</h3><p>В лидерборд попадают только игроки с тиром выше HT3.</p></div>
+  <a class="back-home-bottom" href="main.html"><span class="esc-key">ESC</span> <span class="scramble-text">НА ГЛАВНУЮ</span></a>
+  <div class="showcase-counter">
+    <span class="showcase-counter-rank">
+      <span class="showcase-counter-digits">
+        <span class="showcase-counter-digit" id="counterTens">0</span><span class="showcase-counter-digit" id="counterOnes">1</span>
+      </span>
+      <span style="color:rgba(232,242,255,.45);font-weight:500"> / 10</span>
+    </span>
+    <span class="scramble-text">SCROLL</span>
   </div>
-</div></section>
+  <div class="showcase-updated"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
+</div>
 
-<section id="tiers" class="sec" style="padding-top:0"><div class="wrap">
-  <div class="glass tiers" data-r>
-    <h2 style="text-align:center">Тиры, которые можно встретить в лидерборде:</h2>
-    <div id="tierlist"></div>
-  </div>
-</div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="glass cta center" data-r>
-    <h2>Готов попасть в топ?</h2>
-    <p>Получи тир выше LT3 и займи своё место среди лучших игроков СНГ.</p>
-    <div class="btns"><a class="btn glass" href="https://discord.gg/6v5P5zPe8gt" target="_blank" rel="noopener noreferrer"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.1.246.199.373.293a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .031-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>Discord</a></div>
-  </div>
-</div></section>
-
-<section id="leaderboard" class="sec nethpot-showcase" style="padding:0"><div class="showcase-shell">
-  <div class="showcase-brand">NETHPOT</div>
-  <div class="showcase-links"><a href="https://discord.gg/6v5P5zPe8g" target="_blank" rel="noopener noreferrer">DISCORD ↗</a></div>
-  
-  <div class="showcase-glow" aria-hidden="true"></div>
-  <div class="showcase-layout" id="lbLayout">
-    <button type="button" id="closeSkinInspector" hidden aria-label="Закрыть игрока"></button><div id="lbSkinNametag" hidden></div>
-    <div class="showcase-info" id="showcaseInfo">
-      <div class="showcase-region" id="showcaseRegion">✦ OVERALL / TOP 10</div>
-      <div class="showcase-place" id="showcasePlace"><span class="place-bracket">[</span><span class="place-number" id="selectedPlaceNumber"><span class="place-rank-prefix">#</span><span class="place-rank-digit" id="selectedPlaceTens">0</span><span class="place-rank-digit" id="selectedPlaceOnes">1</span></span><span class="place-bracket">]</span><span class="place-title" id="selectedPlaceTitle">ЧЕМПИОН</span></div>
-      <h1 class="showcase-nick" id="lbSkinTitle">vetakua</h1>
-      <div class="showcase-profile-grid" id="showcaseProfileGrid" aria-label="Позиция игрока в рейтинге"><div><span>GL</span><strong id="rankGL">#01</strong></div><div><span>EU</span><strong id="rankEU">—</strong></div><div><span>NA</span><strong id="rankNA">—</strong></div><div><span>AS</span><strong id="rankAS">—</strong></div></div>
-      <a class="namemc-link" id="namemcLink" href="https://namemc.com/profile/vetakua.1" target="_blank" rel="noopener noreferrer">NameMC профиль <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="showcase-player" id="skinInspector" aria-hidden="false">
-      <div class="showcase-rank" id="lbSkinRank" aria-hidden="true"><span class="rank-hash" id="lbSkinRankTens">0</span><span class="rank-number" id="lbSkinRankNum">1</span></div>
-      <div class="showcase-player-stage" id="showcasePlayerStage"><canvas id="lbSkinCanvas" aria-label="3D-скин выбранного игрока"></canvas></div>
-      <div class="skin-inspector-status" id="lbSkinStatus" role="status" aria-live="polite"></div>
-    </div>
-    <aside class="showcase-roster" aria-label="Топ 10 игроков"><div class="roster-indicator" id="rosterIndicator" aria-hidden="true"></div><ol class="lb" id="lb"></ol></aside>
-  </div>
-  <div class="showcase-counter" id="showcaseCounter"><span class="showcase-counter-rank" id="showcaseCounterRank"><span class="counter-rank-hash" aria-hidden="true">#</span><span class="counter-rank-digits" id="showcaseCounterDigits"><span class="counter-rank-digit" id="showcaseCounterTens"></span><span class="counter-rank-digit" id="showcaseCounterOnes">1</span></span></span> <span>ИЗ 10 ИГРОКОВ</span></div>
-  <div class="showcase-updated" id="updText">ОБНОВЛЕНО <span id="updVal">23.10.2026</span></div>
-  <div class="showcase-footer-left"><a class="back-home-bottom" href="index.html">← НА ГЛАВНУЮ</a></div>
-</div></section>
-</main>
-
-<footer>
-  <div class="glass ft">
-    <a class="mono" href="#top" data-scroll style="font-weight:600;font-size:1.1rem">NethPot СНГ</a>
-    <nav class="fl" aria-label="Навигация">
-      <a href="#top" data-scroll>Главная</a><a href="#learn" data-scroll>О нас</a><a href="leaderboard.html">Лидерборд</a><a href="#card" data-scroll>Карточка игрока</a>
-    </nav>
-    <span class="cp">© 2026 NethPot СНГ • При поддержке CIS, MyTiers и ATiers</span>
-  </div>
-</footer>
-
+<!-- Instant cache + background API refresh -->
 <script>
-// Мгновенно, без сети: берём последний успешно закэшированный ответ
-// админ-базы из localStorage (если его ещё не было — ниже сработает
-// обычный запасной список, зашитый в код). Страница рендерится сразу,
-// независимо от того, доступна база в этот момент или нет.
 window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
-</script>
-<script>
-// В фоне, не блокируя страницу, пробуем обновить кэш свежими данными
-// из админки. Таймаут — чтобы зависшая/недоступная база никогда не
-// висела дольше нескольких секунд и не мешала ничему другому.
 (()=>{
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);
   fetch('/api/players',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
@@ -1044,887 +512,540 @@ window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null'
   }).catch(()=>{}).finally(()=>clearTimeout(timer));
 })();
 </script>
+
+<!-- WebGL Rays Background from main.html -->
 <script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mk=(g,v,f,loc)=>{const s=(t,c)=>{const o=g.createShader(t);g.shaderSource(o,c);g.compileShader(o);return o};const p=g.createProgram();g.attachShader(p,s(g.VERTEX_SHADER,v));g.attachShader(p,s(g.FRAGMENT_SHADER,f));loc.forEach((n,i)=>g.bindAttribLocation(p,i,n));g.linkProgram(p);return p};
-const PR='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
+"use strict";
+const PIXEL_BUDGET=2.4e6, TAU=Math.PI*2;
+const ORIGINS={"top-right":{flipX:0,flipY:0,side:0},"top-left":{flipX:1,flipY:0,side:0},"bottom-right":{flipX:0,flipY:1,side:0},"bottom-left":{flipX:1,flipY:1,side:0},right:{flipX:0,flipY:0,side:1},left:{flipX:1,flipY:0,side:1}};
+const VERTEX=`#version 300 es
+const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+void main() {
+  gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0);
+}`;
+const FRAGMENT=`#version 300 es
+precision highp float;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+uniform float uBlend;
+uniform float uIntensity;
+uniform float uSpread;
+uniform float uDensity;
+uniform float uSharpness;
+uniform float uFalloff;
+uniform float uGlow;
+uniform float uSaturation;
+uniform float uDust;
+uniform float uOpacity;
+uniform float uReveal;
+uniform float uLight;
+uniform vec3 uFrame;
+uniform float uAim;
+uniform vec3 uFocus;
+uniform float uSway;
+out vec4 fragColor;
 
-/* ---------- content ---------- */
-$('#tierlist').innerHTML=[['HT1','High Tier 1','Элита СНГ — сильнейшие NethPot игроки.'],['LT1','Low Tier 1','Игроки топового уровня, борющиеся за первое место.'],['HT2','High Tier 2','Опытные игроки с отличной механикой.'],['LT2','Low Tier 2','Сильные игроки, стабильно показывающие результат.']].map(t=>`<div class="tier"><div><span class="t">${t[0]}</span><b>${t[1]}</b></div><p>${t[2]}</p></div>`).join('');
-/* ================================================================
-   РУЧНОЕ РЕДАКТИРОВАНИЕ ИГРОКОВ — меняй ники только в этих списках.
-   Важно: ник должен быть настоящим Minecraft username (до 16 символов).
-   Скин и NameMC-ссылка автоматически используют этот ник.
-   Если у игрока отдельный UUID или нестандартная ссылка NameMC,
-   укажи его в PLAYER_UUIDS / PLAYER_NAMEMC_SLUGS ниже.
-   ================================================================ */
-const OVERALL_PL = (window.__NP&&window.__NP.overall)||[
-  'vetakua', 'LEONID_CHOPPER', 'skwilqq', '192Tenzo', 'kolufan',
-  'HoliganUgur', 'Mailru_group', 'JENYA_KOTENKO', 'CanadianWarriors', '2w7lowwy'
-];
-const LT3_PL = (window.__NP&&window.__NP.lt3)||[
-  'Player1', 'Player2', 'Player3', 'Player4', 'Player5',
-  'Player6', 'Player7', 'Player8', 'Player9', 'Player10'
-];
-let PL=OVERALL_PL.slice();
-const updVal=$('#updVal');if(updVal&&window.__NP&&window.__NP.updated&&window.__NP.updated.overall)updVal.textContent=window.__NP.updated.overall;
-// UUID нужен только если сервис скинов не находит игрока по нику.
-const PLAYER_UUIDS={'192Tenzo':'1ee49df6-2e55-46b0-9fde-ebfb77a066da'};
-// Необязательно: точный slug NameMC для игроков, у которых он отличается от ника.
-// Пример: const PLAYER_NAMEMC_SLUGS = {'nickname':'nickname.1'};
-const PLAYER_NAMEMC_SLUGS = {};
-const STEVE_UUID='8667ba71-b85a-4004-af54-457a9734eed7';
-const crafatarBust=(uuid)=>{const cleanUuid=String(uuid||'').replace(/-/g,'');return `https://crafatar.com/renders/bust/${cleanUuid}?scale=4&default=MHF_Steve&v=${Date.now()}`;};
-$('#lb').innerHTML=PL.map((n,i)=>{const uuid=PLAYER_UUIDS[n]||'char';const profile=PLAYER_NAMEMC_SLUGS[n]||`${n}.1`;return `<li class="player-row ${i<3?'top g'+(i+1):''}" style="--i:${i}" data-nick="${n}" data-display-nick="${n}" data-profile="${profile}" data-uuid="${uuid}" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="rk">#${i+1}</span><div class="av avatar-container" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" loading="lazy" decoding="async"></div><span class="nm">${n}</span></li>`}).join('');
-
-// Надёжная загрузка аватарок: пробуем несколько сервисов и резервный UUID Стива.
-// Если точный UUID неизвестен — сначала пробуем Minotar по нику напрямую:
-// он сам ищет скин на своей стороне, без обращения к api.mojang.com из
-// браузера (значит, не упирается ни в CORS, ни в блокировку api.mojang.com
-// у некоторых провайдеров).
-function initPlayerAvatars(scope=document){
-  const rows = [];
-  if (scope.matches?.('.player-row')) rows.push(scope);
-  rows.push(...scope.querySelectorAll('.player-row'));
-
-  rows.forEach(row=>{
-    const img=row.querySelector('.avatar-container img, .av img');
-    if(!img) return;
-
-    const nick=(row.dataset.nick || row.getAttribute('data-nick') || '').trim();
-    const rawUuid=(row.getAttribute('data-uuid')||'').trim();
-    const isValidUuid=rawUuid && !['char','default','unknown'].includes(rawUuid.toLowerCase()) &&
-      /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(rawUuid);
-    const cleanUuid=(isValidUuid ? rawUuid : STEVE_UUID).replace(/-/g,'').toLowerCase();
-    const steveUuid=STEVE_UUID.replace(/-/g,'').toLowerCase();
-
-    // Visage обычно возвращает именно бюст; далее — Crafatar, затем голова Minotar.
-    const sourcesFor=id=>[
-      `https://visage.surgeplay.com/bust/64/${id}`,
-      `https://crafatar.com/renders/bust/${id}?scale=4&default=MHF_Steve`,
-      `https://minotar.net/helm/${id}/64.png`
-    ];
-    let sources;
-    if(isValidUuid){
-      sources=sourcesFor(cleanUuid);
-    }else if(nick){
-      // UUID не задан вручную — сперва пробуем Minotar по нику, и только
-      // потом общий запасной вариант (скин Стива).
-      sources=[`https://minotar.net/helm/${encodeURIComponent(nick)}/64.png`].concat(sourcesFor(steveUuid));
-    }else{
-      sources=sourcesFor(steveUuid);
-    }
-    let sourceIndex=0;
-
-    // Каждый повторный запуск сбрасывает цепочку источников и обработчик старой загрузки.
-    img.onerror=null;
-    img.dataset.avatarUuid=cleanUuid;
-    img.alt=`Аватар ${nick}`.trim();
-    img.referrerPolicy='no-referrer';
-    img.onerror=()=>{
-      sourceIndex++;
-      if(sourceIndex<sources.length){
-        img.src=sources[sourceIndex];
-      }else{
-        // Последний резерв: прозрачный пиксель, чтобы не оставлять иконку битой картинки.
-        img.onerror=null;
-        img.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
-      }
-    };
-    img.src=sources[sourceIndex];
-  });
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
 }
-initPlayerAvatars();
-$$('[data-words]').forEach(el=>{const w=el.textContent.trim().split(/\s+/);el.textContent='';w.forEach((t,i)=>{const s=document.createElement('span');s.className='w';s.style.animationDelay=(.15+i*.035)+'s';s.textContent=t;el.append(s,' ')})});
-(()=>{const el=$('#dec'),T=el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*';if(RM)return;let i=0;const id=setInterval(()=>{el.textContent=[...T].map((c,j)=>j<i||c===' '?c:ch[Math.random()*ch.length|0]).join('');if(++i>T.length){clearInterval(id);el.textContent=T}},55)})();
-const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
-$$('[data-r]').forEach(e=>ro.observe(e));
-
-
-/* ---------- animated scroll ---------- */
-let anim=0;
-function go(el){if(!el)return;const y0=scrollY,max=document.documentElement.scrollHeight-innerHeight,y1=Math.min(max,Math.max(0,el.getBoundingClientRect().top+y0-(el.id==='top'?0:84)));
- const done=()=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
- if(RM){scrollTo(0,y1);done();return}
- const dist=Math.abs(y1-y0),dur=Math.min(2800,Math.max(900,500+dist*.55)),t0=performance.now(),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;cancelAnimationFrame(anim);
- const tick=n=>{const k=Math.min(1,(n-t0)/dur);scrollTo(0,y0+(y1-y0)*ez(k));if(k<1)anim=requestAnimationFrame(tick);else done()};anim=requestAnimationFrame(tick)}
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(anim),{passive:true}));
-$$('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go($(a.getAttribute('href')))}));
-const topnav=$('#topnav');let navTick=0;const navScroll=()=>{if(navTick)return;navTick=requestAnimationFrame(()=>{navTick=0;topnav.classList.toggle('scrolled',scrollY>34)})};addEventListener('scroll',navScroll,{passive:true});navScroll();
-
-/* ---------- glass glare follows cursor ---------- */
-const vis=new Set(),gio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));
-$$('.glass').forEach(e=>gio.observe(e));
-let graf=0,gp=[0,0];
-addEventListener('pointermove',e=>{gp=[e.clientX,e.clientY];if(graf)return;graf=requestAnimationFrame(()=>{graf=0;const[x,y]=gp;vis.forEach(el=>{const r=el.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);el.style.setProperty('--gx',(x-r.left)+'px');el.style.setProperty('--gy',(y-r.top)+'px');el.style.setProperty('--ga',Math.max(0,1-Math.hypot(dx,dy)/420).toFixed(2))})})},{passive:true});
-
-/* ---------- live background (dither waves, reacts to cursor) ---------- */
-let bgDraw=null;
-
-/* ---------- loop ---------- */
-const loop=now=>{requestAnimationFrame(loop);if(document.hidden)return;bgDraw&&bgDraw(now)};requestAnimationFrame(loop);
-
-})();
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = p - i;
+  vec2 w = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), w.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), w.x), w.y);
+}
+float shafts(float u, float t, float seed, float aa) {
+  float sway = (0.4 * sin(t * 0.31 + seed) + 0.24 * sin(t * 0.17 + seed * 2.3)) * uSway;
+  float n = 0.7 * noise(vec2(u + sway + seed, t * 0.3)) + 0.3 * noise(vec2(u * 2.4 + sway * 1.5 + seed * 1.7, t * 0.45 + 3.0));
+  float width = mix(0.5, 0.1, uSharpness);
+  float s = mix(smoothstep(0.5 - width, 0.5 + width, n), 0.5, aa);
+  return mix(0.05, 1.0, s);
+}
+void main() {
+  float aspect = uResolution.x / uResolution.y;
+  vec2 q = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+  if (uFrame.x > 0.5) q.x = -q.x;
+  if (uFrame.y > 0.5) q.y = -q.y;
+  vec2 source = uFrame.z > 0.5 ? vec2(aspect * 0.5 + 0.42, 0.3) : vec2(aspect * 0.5 + 0.1, 0.62);
+  float heading = (uFrame.z > 0.5 ? 3.42 : -2.48) + uAim + 0.035 * sin(uTime * 0.21) * uSway;
+  vec2 v = q - source;
+  float r = length(v);
+  float angle = mod(atan(v.y, v.x) - heading + 3.14159265, 6.28318531) - 3.14159265;
+  float t = uTime;
+  float u = angle * uDensity;
+  float aa = smoothstep(0.12, 0.45, fwidth(u));
+  float offset = uSpread * 0.22;
+  float fanA = exp(-pow((angle + offset) / uSpread, 2.0) * 1.4);
+  float fanB = exp(-pow((angle - offset) / (uSpread * 1.15), 2.0) * 1.4);
+  float focus = 1.0 + uFocus.z * exp(-pow((angle - uFocus.x) / uFocus.y, 2.0));
+  float lightA = fanA * shafts(u, t, 0.0, aa) * focus;
+  float lightB = fanB * shafts(u * 0.83, t * 0.6, 17.0, aa) * focus;
+  float reach = 1.0 / (1.0 + pow(r / 0.4, uFalloff));
+  vec3 glowColor = mix(uColorA, uColorB, uBlend);
+  vec3 light = (uColorA * lightA * (1.0 - uBlend) + uColorB * lightB * uBlend) * 2.0 * reach;
+  light += glowColor * uGlow * exp(-pow(r / 0.4, 2.0));
+  light *= uIntensity * (1.0 - smoothstep(uReveal * 2.6 - 0.45, uReveal * 2.6, r)) * smoothstep(0.0, 0.35, uReveal);
+  float gray = dot(light, vec3(0.2126, 0.7152, 0.0722));
+  light = max(mix(vec3(gray), light, uSaturation), 0.0);
+  float peak = max(light.r, max(light.g, light.b));
+  float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
+  float mapped = 1.0 - exp(-peak);
+  vec3 tone = light * (mapped / max(peak, 1e-4));
+  tone = mix(tone, vec3(mapped), smoothstep(0.7, 1.0, mapped) * 0.55);
+  vec3 shown = clamp(tone * uOpacity, 0.0, 1.0);
+  float alpha = max(shown.r, max(shown.g, shown.b));
+  vec3 color = clamp(shown * alpha + grain, 0.0, 1.0);
+  fragColor = vec4(min(color, vec3(alpha)), alpha);
+}`;
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+const wrapAngle=a=>((((a+Math.PI)%TAU)+TAU)%TAU)-Math.PI;
+function parseColor(value){const t=String(value||"").trim(),h=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t);if(h){const f=h[1].length===3?h[1].replace(/./g,d=>d+d):h[1];return[0,2,4].map(i=>parseInt(f.slice(i,i+2),16)/255)}return[1,1,1]}
+const geometryFor=(frame,aspect)=>({source:frame.side?[aspect*.5+.42,.3]:[aspect*.5+.1,.62],heading:frame.side?3.42:-2.48});
+function compile(gl,type,source){const sh=gl.createShader(type);if(!sh)return null;gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null}return sh}
+function link(gl){const v=compile(gl,gl.VERTEX_SHADER,VERTEX),f=compile(gl,gl.FRAGMENT_SHADER,FRAGMENT),p=v&&f?gl.createProgram():null;if(!v||!f||!p){if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);return null}gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl.deleteProgram(p);return null}const uniforms={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const info=gl.getActiveUniform(p,i);if(info)uniforms[info.name]=gl.getUniformLocation(p,info.name)}return{program:p,uniforms}}
+function initSideRays(){
+  const container=document.getElementById("side-rays"),canvas=document.getElementById("rays-canvas");
+  const gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
+  if(!gl){container.style.background="radial-gradient(ellipse at 80% 10%,rgba(255,196,107,.22),transparent 35%),radial-gradient(ellipse at 100% 60%,rgba(150,200,255,.2),transparent 40%),#080d18";return}
+  const shader=link(gl);if(!shader)return;
+  const settings={colorA:parseColor("#FFC46B"),colorB:parseColor("#96c8ff"),blend:.6,frame:ORIGINS["top-right"],speed:1,intensity:1.5,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.6,glow:1.2,saturation:1,dust:0,followMouse:true,mouseInfluence:.5,opacity:1,maxRatio:2};
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,vao=gl.createVertexArray(),size={width:1,height:1},pointer={x:0,y:0,inside:false},aim={value:0,velocity:0},focus={angle:0,strength:0};
+  let time=Math.random()*100,reveal=reduced?1:0,raf=0,last=0,visible=true,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
+  function applyResize(){const rect=container.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,settings.maxRatio,Math.sqrt(PIXEL_BUDGET/(w*h))),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}size.width=w;size.height=h}
+  function resize(){resizePending=true;wake()}
+  function pointerAngle(){let x=(pointer.x-size.width/2)/size.height,y=(size.height/2-pointer.y)/size.height;if(settings.frame.flipX)x=-x;if(settings.frame.flipY)y=-y;const g=geometryFor(settings.frame,size.width/size.height);return wrapAngle(Math.atan2(y-g.source[1],x-g.source[0])-g.heading-settings.tilt)}
+  function frame(now){raf=0;if(resizePending){resizePending=false;applyResize()}if(lost)return;const dt=clamp((now-last)/1000||0,0,.05);last=Math.max(last,now);time+=dt*settings.speed*(reduced?.3:1);if(reveal<1)reveal=Math.min(1,reveal+dt/1.6);
+  const tracking=settings.followMouse&&pointer.inside&&!reduced,pointed=tracking?pointerAngle():0,target=tracking?clamp(pointed,-settings.spread,settings.spread)*settings.mouseInfluence:0,focusTarget=tracking?settings.mouseInfluence:0,ease=1-Math.exp(-dt*6);
+  if(tracking)focus.angle+=(clamp(pointed-aim.value,-settings.spread*1.5,settings.spread*1.5)-focus.angle)*ease;
+  focus.strength+=(focusTarget-focus.strength)*ease;const stiffness=18,damping=2*Math.sqrt(stiffness);aim.velocity+=((target-aim.value)*stiffness-aim.velocity*damping)*dt;aim.value+=aim.velocity*dt;
+  gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(shader.program);gl.bindVertexArray(vao);const u=shader.uniforms;
+  gl.uniform2f(u.uResolution,canvas.width,canvas.height);gl.uniform1f(u.uTime,time);gl.uniform3f(u.uColorA,...settings.colorA);gl.uniform3f(u.uColorB,...settings.colorB);gl.uniform1f(u.uBlend,settings.blend);gl.uniform1f(u.uIntensity,settings.intensity);gl.uniform1f(u.uSpread,settings.spread);gl.uniform1f(u.uDensity,settings.density);gl.uniform1f(u.uSharpness,settings.sharpness);gl.uniform1f(u.uFalloff,settings.falloff);gl.uniform1f(u.uGlow,settings.glow);gl.uniform1f(u.uSaturation,settings.saturation);gl.uniform1f(u.uDust,settings.dust);gl.uniform1f(u.uOpacity,settings.opacity);gl.uniform1f(u.uReveal,1-Math.pow(1-reveal,3));gl.uniform1f(u.uLight,0);gl.uniform3f(u.uFrame,settings.frame.flipX,settings.frame.flipY,settings.frame.side);gl.uniform1f(u.uAim,settings.tilt+aim.value);gl.uniform3f(u.uFocus,focus.angle,Math.max(.06,settings.spread*.25),focus.strength*1.4);gl.uniform1f(u.uSway,reduced?0:1);gl.drawArrays(gl.TRIANGLES,0,3);
+  if((settings.speed>0&&!reduced)||reveal<1)raf=requestAnimationFrame(frame)}
+  function wake(){if(raf||lost||!visible||!pageVisible)return;last=performance.now();raf=requestAnimationFrame(frame)}
+  window.addEventListener("pointermove",e=>{const r=container.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.inside=true;wake()},{passive:true});
+  document.documentElement.addEventListener("pointerleave",()=>{pointer.inside=false;wake()});
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0});
+  new ResizeObserver(()=>resize()).observe(container);
+  document.addEventListener("visibilitychange",()=>{pageVisible=document.visibilityState!=="hidden";wake()});
+  window.addEventListener("resize",resize);
+  resize();wake();
+}
+initSideRays();
 </script>
 
-<script>
-(()=> {
- const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
- const tiers=[['LT5','#655b79'],['HT5','#655b79'],['LT4','#655b79'],['HT4','#655b79'],['LT3','#b36830'],['HT3','#dd8849'],['LT2','#888d95'],['HT2','#a4b3c7'],['LT1','#d5b355'],['HT1','#ffff4a']];
- let chosen='LT5', yaw=-18, headX=0, headY=0, dragging=false, startX=0, startYaw=0;
- const stage=$('#alexStage'), player=$('#mcPlayer'), menu=$('#tierMenu'), picker=$('#tierPicker'), input=$('#playerNick');
- function texture(part,face){
-  const c=document.createElement('canvas');c.width=16;c.height=16;const x=c.getContext('2d');
-  const C={
-   skin:'#c7a17b',skinHi:'#d7b18a',skinShade:'#a77f5e',
-   hair:'#98602e',hairHi:'#b17b3f',hairDark:'#704521',
-   shirt:'#466d43',shirtHi:'#587c4d',shirtDark:'#354f32',shirtEdge:'#293e2a',
-   pants:'#493426',pantsHi:'#5b402c',pantsDark:'#38291f',
-   boot:'#414341',bootHi:'#515351',bootDark:'#303230',
-   eye:'#8cae76',eyeDark:'#5b8051',white:'#e4dfd0',mouth:'#9c715b'
-  };
-  const fill=(color,x0,y0,w,h)=>{x.fillStyle=color;x.fillRect(x0,y0,w,h)};
-  const isArm=part.startsWith('arm'),isLeg=part.startsWith('leg');
-  fill(part==='head'?C.skin:part==='torso'||isArm?C.shirt:C.pants,0,0,16,16);
-  if(part==='head'){
-   if(face==='front'){
-    // Alex's orange hair cap and long hair framing the face.
-    fill(C.hair,0,0,16,4);fill(C.hairHi,2,0,4,1);fill(C.hairHi,10,1,3,1);
-    fill(C.hairDark,0,3,16,1);fill(C.hair,0,4,2,11);fill(C.hairHi,1,5,1,4);
-    fill(C.hair,14,4,2,11);fill(C.hairDark,14,10,2,3);
-    fill(C.skinHi,2,4,12,10);fill(C.skinShade,2,13,12,1);
-    // eyes and nose, pixel-for-pixel on the front face
-    fill(C.white,3,7,3,2);fill(C.white,10,7,3,2);
-    fill(C.eye,4,7,2,2);fill(C.eye,11,7,2,2);
-    fill(C.eyeDark,5,8,1,1);fill(C.eyeDark,12,8,1,1);
-    fill(C.skinShade,7,9,2,2);fill(C.skin,7,9,1,1);
-    fill(C.mouth,6,12,4,1);fill(C.skinShade,7,13,2,1);
-    fill(C.hair,0,14,3,2);fill(C.hair,13,14,3,2);
-   }else if(face==='top'){
-    fill(C.hair,0,0,16,16);fill(C.hairHi,1,2,3,3);fill(C.hairHi,7,1,4,2);
-    fill(C.hairDark,0,13,16,3);fill(C.hairHi,11,5,3,2);
-   }else if(face==='right'||face==='left'){
-    fill(C.hair,0,0,16,6);fill(C.hairHi,2,1,3,2);fill(C.hairDark,0,5,16,1);
-    fill(C.skinHi,0,6,16,7);fill(C.skinShade,0,13,16,2);
-    fill(C.hair,0,6,3,10);fill(C.hairHi,1,8,1,4);fill(C.hairDark,13,6,3,10);
-   }else{
-    fill(C.hair,0,0,16,16);fill(C.hairHi,2,2,4,3);fill(C.hairDark,0,12,16,4);
-   }
-  }else if(part==='torso'){
-   if(face==='front'){
-    fill(C.skinHi,5,0,6,2);fill(C.shirtHi,0,2,16,3);fill(C.shirt,0,5,16,10);
-    fill(C.shirtDark,0,5,2,11);fill(C.shirtDark,14,5,2,11);
-    // seams and the darker belt at the waist
-    fill(C.shirtHi,3,6,2,5);fill(C.shirtDark,8,6,1,7);fill(C.shirtHi,10,7,2,4);
-    fill(C.shirtEdge,0,14,16,2);fill(C.pantsDark,0,15,16,1);
-   }else if(face==='top'){
-    fill(C.skinHi,5,4,6,8);fill(C.shirtHi,0,0,16,3);fill(C.shirtDark,0,3,16,2);fill(C.shirt,0,5,16,11);
-   }else if(face==='bottom'){fill(C.shirtDark,0,0,16,16);fill(C.pantsDark,0,13,16,3)}
-   else{fill(C.shirtDark,0,0,16,16);fill(C.shirtHi,3,3,2,5);fill(C.shirtEdge,13,0,3,16)}
-  }else if(isArm){
-   if(face==='front'){
-    // Short green sleeves, then Alex's bare forearms and hands.
-    fill(C.shirtHi,0,0,16,2);fill(C.shirt,0,2,16,3);fill(C.shirtDark,0,4,16,1);
-    fill(C.skinHi,1,5,14,10);fill(C.skin,2,6,12,7);fill(C.skinShade,1,14,14,2);
-    fill(C.skinHi,3,7,2,5);fill(C.skinShade,12,10,2,4);
-   }else if(face==='top'){
-    fill(C.shirtHi,0,0,16,5);fill(C.shirt,0,5,16,11);fill(C.shirtDark,0,4,16,1);
-   }else if(face==='bottom'){fill(C.skinShade,0,0,16,16)}
-   else{fill(C.shirtDark,0,0,16,5);fill(C.skin,0,5,16,10);fill(C.skinShade,0,14,16,2)}
-  }else if(isLeg){
-   if(face==='front'){
-    fill(C.pantsHi,0,0,16,3);fill(C.pants,0,3,16,8);fill(C.pantsDark,0,10,16,2);
-    fill(C.pantsHi,2,4,4,4);fill(C.pantsDark,7,3,2,7);
-    fill(C.boot,0,12,16,4);fill(C.bootHi,1,12,14,2);fill(C.bootDark,0,15,16,1);
-    fill(C.bootHi,3,13,4,1);fill(C.bootDark,9,14,5,1);
-   }else if(face==='top'){
-    fill(C.pantsDark,0,0,16,16);fill(C.pants,2,2,12,12);fill(C.pantsHi,3,3,4,3);
-   }else if(face==='bottom'){fill(C.bootDark,0,0,16,16)}
-   else{fill(C.pantsDark,0,0,16,11);fill(C.boot,0,11,16,5);fill(C.bootHi,2,12,8,2)}
-  }
-  if(face==='back'){x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,0,16,16)}
-  return c.toDataURL();
- }
- function cube(el,part,w,h,d){
-  el.innerHTML='';el.style.width=w+'px';el.style.height=h+'px';
-  const faces=[['front',w,h,`translate(-50%,-50%) translateZ(${d/2}px)`],['back',w,h,`translate(-50%,-50%) rotateY(180deg) translateZ(${d/2}px)`],['right',d,h,`translate(-50%,-50%) rotateY(90deg) translateZ(${w/2}px)`],['left',d,h,`translate(-50%,-50%) rotateY(-90deg) translateZ(${w/2}px)`],['top',w,d,`translate(-50%,-50%) rotateX(90deg) translateZ(${h/2}px)`],['bottom',w,d,`translate(-50%,-50%) rotateX(-90deg) translateZ(${h/2}px)`]];
-  for(const [f,fw,fh,tr] of faces){const node=document.createElement('div');node.className='mc-cube-face face-'+f;node.style.width=fw+'px';node.style.height=fh+'px';node.style.transform=tr;node.style.backgroundImage=`url("${texture(part,f)}")`;el.appendChild(node)}
- }
- const dims={head:[56,56,56],torso:[56,84,28],armL:[21,84,28],armR:[21,84,28],legL:[28,84,28],legR:[28,84,28]};
- $$('[data-part]').forEach(el=>cube(el,el.dataset.part,...dims[el.dataset.part]));
- for(const [name,color] of tiers){const b=document.createElement('button');b.type='button';b.className='tier-option';b.setAttribute('role','option');b.dataset.tier=name;b.style.setProperty('--tier-color',color);b.innerHTML=`<span>${name}</span><span class="tier-dot"></span>`;b.addEventListener('click',()=>{chosen=name;setTier();menu.hidden=true;picker.setAttribute('aria-expanded','false')});menu.appendChild(b)}
- function setTier(){const t=tiers.find(t=>t[0]===chosen)||tiers[0];$('#mcTier').textContent=t[0];$('#mcNametag').style.setProperty('--tier-color',t[1]);$('#mcTier').style.color=t[1];$$('.tier-option').forEach(b=>b.classList.toggle('selected',b.dataset.tier===chosen))}
- function setNick(v){const clean=(v||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16);$('#mcTagNick').textContent=clean||'Player';$('#playerCnt').textContent=(v||'').length+'/16'}
- input.addEventListener('input',()=>setNick(input.value));
- picker.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden;picker.setAttribute('aria-expanded',String(!menu.hidden))});
- document.addEventListener('pointerdown',e=>{if(!e.target.closest('.tier-picker-wrap')){menu.hidden=true;picker.setAttribute('aria-expanded','false')}});
- stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.39;headY=Math.max(-30,Math.min(30,(e.clientX-cx)/r.width*54));headX=Math.max(-14,Math.min(14,(cy-e.clientY)/r.height*28));player.style.setProperty('--head-y',headY+'deg');player.style.setProperty('--head-x',headX+'deg')});
- // The body is fixed in place; only the head follows the pointer.
- stage.addEventListener('pointerleave',()=>{headX=0;headY=0;player.style.setProperty('--head-y','0deg');player.style.setProperty('--head-x','0deg')});
- setNick('');setTier();
-})();
-</script>
-
-
+<!-- 3D SkinViewer (Minotar textures) + Fixed Kinetic Text Reel + API -->
 <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.2.0/bundles/skinview3d.bundle.js"></script>
 <script>
 (() => {
-  const canvas = document.getElementById("skinviewCanvas");
-  const stage = document.getElementById("alexStage");
-  if (!canvas || !stage) return;
-
-  const skinUrl = "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.20.4/assets/minecraft/textures/entity/player/slim/alex.png";
-  let viewer;
-  try {
-    if (!window.skinview3d || !window.skinview3d.SkinViewer) throw new Error("Библиотека skinview3d не загрузилась");
-    viewer = new skinview3d.SkinViewer({
-      canvas,
-      width: Math.max(1, stage.clientWidth),
-      height: Math.max(1, stage.clientHeight),
-      skin: skinUrl
-    });
-    viewer.fov = 38;
-    viewer.zoom = 0.82;
-    viewer.animation = null;
-    viewer.controls.enableRotate = false;
-    viewer.controls.enableZoom = false;
-    viewer.controls.enablePan = false;
-    viewer.playerObject.rotation.y = 0;
-    const head = viewer.playerObject.skin.head;
-    head.innerLayer.visible = true;
-    head.outerLayer.visible = true;
-
-    // Resolve the current Java profile first. Do not accept generic Steve/Alex
-    // images from skin aggregators as a successful result: that hid real failures.
-    const nickInput = document.getElementById("playerNick");
-    let skinRequestId = 0;
-    let skinDebounce = null;
-    let skinStatus = document.getElementById("skinStatus");
-    if (!skinStatus && nickInput) {
-      skinStatus = document.createElement("div");
-      skinStatus.id = "skinStatus";
-      skinStatus.style.cssText = "font-size:12px;line-height:1.4;margin-top:8px;color:var(--muted,#9aa0aa);min-height:16px";
-      const form = nickInput.closest(".player-form");
-      if (form && form.parentNode) form.parentNode.insertBefore(skinStatus, form.nextSibling);
-    }
-    const setSkinStatus = (message, color) => {
-      if (skinStatus) {
-        skinStatus.textContent = message;
-        skinStatus.style.color = color || "var(--muted,#9aa0aa)";
-      }
-    };
-    if (nickInput) {
-      const loadSkinForNick = async () => {
-        const nick = nickInput.value.trim();
-        if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
-          setSkinStatus(nick ? "Ник должен содержать 3–16 латинских букв, цифр или _" : "Введите ник Minecraft Java Edition", "#f0b35a");
-          return;
-        }
-        const requestId = ++skinRequestId;
-        setSkinStatus(`Загружаем скин ${nick}…`);
-
-        // Visage is used by UUID where we have a supplied mapping; Minotar's
-        // direct PNG endpoint is the fallback for arbitrary Java usernames.
-        const knownUuids = {
-          "192tenzo": "1ee49df6-2e55-46b0-9fde-ebfb77a066da"
-        };
-        const sources = [];
-        const knownUuid = knownUuids[nick.toLowerCase()];
-        if (knownUuid) {
-          sources.push({ url: `https://visage.surgeplay.com/skin/512/${knownUuid}?v=${Date.now()}`, label: "Visage" });
-        }
-        sources.push({ url: `https://minotar.net/skin/${encodeURIComponent(nick)}?v=${Date.now()}`, label: "Minotar" });
-
-        let lastError = null;
-        for (const source of sources) {
-          if (requestId !== skinRequestId) return;
-          try {
-            // skinview3d loads the PNG as a texture; no JSON API or CORS proxy
-            // is involved in this path.
-            await viewer.loadSkin(source.url);
-            if (requestId !== skinRequestId) return;
-            canvas.style.display = "block";
-            const fallback = document.getElementById("mcPlayer");
-            if (fallback) fallback.style.display = "none";
-            setSkinStatus("", "#69e69b");
-            console.info(`Skin image loaded for ${nick} via ${source.label}`, source.url);
-            return;
-          } catch (err) {
-            lastError = err;
-            console.warn(`Не удалось загрузить скин через ${source.label}:`, err);
-          }
-        }
-        if (requestId !== skinRequestId) return;
-        console.error(`Не удалось загрузить скин ${nick}:`, lastError);
-        setSkinStatus("Не удалось загрузить текстуру. Проверьте F12 → Console: сервис может быть недоступен или блокировать запросы.", "#ff7777");
-      };
-      nickInput.addEventListener("input", () => {
-        clearTimeout(skinDebounce);
-        skinDebounce = setTimeout(loadSkinForNick, 650);
-      });
-      nickInput.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-          clearTimeout(skinDebounce);
-          loadSkinForNick();
-        }
-      });
-      if (nickInput.value.trim()) setTimeout(loadSkinForNick, 800);
-    }
-
-    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-    window.addEventListener("mousemove", e => {
-      const r = canvas.getBoundingClientRect();
-      const nx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
-      const ny = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
-      targetY = nx * 0.52;
-      targetX = ny * 0.32;
-    }, { passive: true });
-
-    function animateHead() {
-      currentX += (targetX - currentX) * 0.045;
-      currentY += (targetY - currentY) * 0.045;
-      head.rotation.y = currentY;
-      head.rotation.x = currentX;
-      requestAnimationFrame(animateHead);
-    }
-    animateHead();
-
-    const resize = () => {
-      const w = Math.max(1, stage.clientWidth);
-      const h = Math.max(1, stage.clientHeight);
-      if (typeof viewer.setSize === "function") viewer.setSize(w, h);
-      else { viewer.width = w; viewer.height = h; }
-    };
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
-    else window.addEventListener("resize", resize);
-  } catch (err) {
-    console.error("Не удалось запустить skinview3d:", err);
-    canvas.style.display = "none";
-    const fallback = document.getElementById("mcPlayer");
-    if (fallback) fallback.style.display = "block";
+  const $ = s => document.querySelector(s);
+  const OVERALL_PL = (window.__NP && window.__NP.overall) || [
+    'vetakua', 'LEONID_CHOPPER', 'skwilqq', '192Tenzo', 'kolufan',
+    'HoliganUgur', 'Mailru_group', 'JENYA_KOTENKO', 'CanadianWarriors', '2w7lowwy'
+  ];
+  const updVal = $('#updVal');
+  if (updVal && window.__NP && window.__NP.updated && window.__NP.updated.overall) {
+    updVal.textContent = window.__NP.updated.overall;
   }
-})();
-</script>
 
+  const list = $('#lb');
+  const canvas = $('#lbSkinCanvas');
+  const title = $('#lbSkinTitle');
+  const status = $('#lbSkinStatus');
+  const profileLink = $('#namemcLink');
+  const playerStage = $('#showcasePlayerStage');
+  const placeTensEl = $('#placeTens');
+  const placeOnesEl = $('#placeOnes');
+  const placeTitleEl = $('#placeTitle');
+  const rankTensEl = $('#rankTens');
+  const rankOnesEl = $('#rankOnes');
+  const counterTensEl = $('#counterTens');
+  const counterOnesEl = $('#counterOnes');
 
-<script>
-(() => {
-  const layout = document.getElementById('lbLayout');
-  const list = document.getElementById('lb');
-  const panel = document.getElementById('skinInspector');
-  const closeBtn = document.getElementById('closeSkinInspector');
-  const canvas = document.getElementById('lbSkinCanvas');
-  const title = document.getElementById('lbSkinTitle');
-  const nametag = document.getElementById('lbSkinNametag');
-  const status = document.getElementById('lbSkinStatus');
-  const rankDisplay = document.getElementById('lbSkinRank');
-  const infoPanel = document.getElementById('showcaseInfo');
-  const placeLabel = document.getElementById('showcasePlace');
-  const profileLink = document.getElementById('namemcLink');
-  const counter = document.getElementById('showcaseCounter');
-  const playerStage = document.getElementById('showcasePlayerStage');
-  if (!layout || !list || !panel || !canvas || !window.skinview3d?.SkinViewer) return;
+  list.innerHTML = OVERALL_PL.map((n, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return `<li class="player-row" data-nick="${n}" data-display-nick="${n}" data-profile="${n}.1" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="nm">${n}</span><span class="rk">${num}</span></li>`;
+  }).join('');
 
-  let inspectorViewer = null;
-  let selectedNick = '';
-  let prevPlayerIndex = -1;
-  let loadToken = 0;
-  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  const roster = list.closest('.showcase-roster');
-  const rosterIndicator = document.getElementById('rosterIndicator');
-  let indicatorMoveToken = 0;
-  let indicatorFallbackTimer = 0;
-  function moveRosterIndicator(row) {
-    if (!roster || !rosterIndicator || !row) return;
-    const token = ++indicatorMoveToken;
-    if (indicatorFallbackTimer) clearTimeout(indicatorFallbackTimer);
-    // Keep every roster label neutral while the marker is travelling.
-    list.querySelectorAll('.selected-player').forEach(el => el.classList.remove('selected-player'));
-    roster.classList.add('has-selection');
-    const rw = roster.clientWidth, tw = list.offsetWidth;
-    const cx = row.offsetLeft + row.offsetWidth / 2;
-    let shift = rw / 2 - cx;
-    shift = tw <= rw ? (rw - tw) / 2 : Math.max(rw - tw, Math.min(0, shift));
-    list.style.transform = `translateX(${shift}px)`;
-    const bw = Math.min(34, row.offsetWidth * 0.5);
-    rosterIndicator.style.width = bw + 'px';
-    const x = cx + shift - bw / 2;
-    const activateWhenArrived = () => {
-      if (token !== indicatorMoveToken || !selectedNick || (row.dataset.nick || '').toLowerCase() !== selectedNick.toLowerCase()) return;
-      list.querySelectorAll('.selected-player').forEach(el => el.classList.remove('selected-player'));
-      row.classList.add('selected-player');
-    };
-    const onEnd = (event) => {
-      if (event && event.propertyName !== 'transform') return;
-      rosterIndicator.removeEventListener('transitionend', onEnd);
-      if (indicatorFallbackTimer) clearTimeout(indicatorFallbackTimer);
-      activateWhenArrived();
-    };
-    rosterIndicator.addEventListener('transitionend', onEnd);
-    rosterIndicator.style.transform = `translateX(${x}px)`;
-    // Covers first selection and reduced-motion / unchanged-position cases.
-    indicatorFallbackTimer = setTimeout(() => {
-      rosterIndicator.removeEventListener('transitionend', onEnd);
-      activateWhenArrived();
-    }, 540);
+  if (!window.skinview3d?.SkinViewer) {
+    status.textContent = '3D-просмотрщик временно недоступен';
+    return;
   }
-  function fitPlayerNick() {
-    if (!title || !infoPanel) return;
-    // Recalculate for every selected nickname using the actual visible title slot,
-    // not the wider parent panel. This prevents the final glyphs being clipped.
-    title.style.fontSize = '';
-    const base = parseFloat(getComputedStyle(title).fontSize) || 64;
-    title.style.fontSize = `${base}px`;
-    const line = title.querySelector('.kinetic-line.in');
-    const available = Math.max(40, title.clientWidth - 6); // small safety margin
-    const measured = line ? Math.max(line.scrollWidth, line.getBoundingClientRect().width) : title.scrollWidth;
-    if (measured > available && measured > 0) {
-      title.style.fontSize = `${Math.max(16, base * (available / measured) * 0.99)}px`;
-    }
-  }
-  const knownUuids = { '192tenzo': '1ee49df6-2e55-46b0-9fde-ebfb77a066da' };
 
-  // Стабильные URL без Date.now(): браузер может переиспользовать HTTP-кеш.
-  // Cache Storage дополнительно сохраняет текстуры между посещениями на HTTPS.
+  // Preload & cache Minotar skin textures
   const SKIN_CACHE_NAME = 'nethpot-skin-textures-v1';
   const skinSourcePromises = new Map();
-  const skinObjectUrls = new Set();
-  const validUuid = value => !!value && !['char','default','unknown'].includes(String(value).toLowerCase()) &&
-    /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(String(value));
-  const skinUrlsForRow = row => {
-    const nick = (row?.dataset?.nick || '').trim();
-    const rowUuid = (row?.dataset?.uuid || '').trim();
-    const uuid = validUuid(rowUuid) ? rowUuid : knownUuids[nick.toLowerCase()];
-    const urls = [];
-    if (uuid) urls.push(`https://visage.surgeplay.com/skin/512/${uuid}`);
-    urls.push(`https://minotar.net/skin/${encodeURIComponent(nick)}`);
-    return [...new Set(urls)];
-  };
+  const minotarSkinUrl = nick => `https://minotar.net/skin/${encodeURIComponent(nick)}`;
   const getCachedSkinSource = url => {
     if (skinSourcePromises.has(url)) return skinSourcePromises.get(url);
-    const promise = (async () => {
-      // Cache Storage работает на HTTPS/localhost и переживает перезагрузку страницы.
+    const p = (async () => {
       if ('caches' in window) {
         try {
           const cache = await caches.open(SKIN_CACHE_NAME);
-          let response = await cache.match(url);
-          if (!response) {
+          let res = await cache.match(url);
+          if (!res) {
             const fetched = await fetch(url, { mode: 'cors', cache: 'force-cache' });
             if (fetched.ok && fetched.type !== 'opaque') {
               await cache.put(url, fetched.clone());
-              response = fetched;
+              res = fetched;
             }
           }
-          if (response) {
-            const blob = await response.blob();
-            const objectUrl = URL.createObjectURL(blob);
-            skinObjectUrls.add(objectUrl);
-            return objectUrl;
-          }
-        } catch (error) {
-          // Некоторые CDN не разрешают fetch/CORS. Тогда используем стабильный URL;
-          // обычный кеш браузера всё равно может его переиспользовать.
-        }
+          if (res) return URL.createObjectURL(await res.blob());
+        } catch (_) {}
       }
       return url;
     })();
-    skinSourcePromises.set(url, promise);
-    return promise;
+    skinSourcePromises.set(url, p);
+    return p;
   };
-  const preloadRowSkin = row => {
-    skinUrlsForRow(row).forEach(url => {
-      // Сразу начинаем загрузку при входе на страницу, не дожидаясь клика.
-      const image = new Image();
-      image.decoding = 'async';
-      image.src = url;
-      getCachedSkinSource(url).catch(() => {});
-    });
+  OVERALL_PL.forEach(n => {
+    const url = minotarSkinUrl(n);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+    getCachedSkinSource(url).catch(() => {});
+  });
+
+  // Fixed kinetic reel helpers
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const escText = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const charsHtml = text => [...String(text)].map((ch, i) => `<span class="char" style="--i:${i}">${ch === ' ' ? '&nbsp;' : escText(ch)}</span>`).join('');
+  const visibleText = el => (el?.querySelector('.sr-only')?.textContent ?? el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const seedReel = (el, text) => {
+    if (!el) return;
+    el.innerHTML = `<span class="kinetic" style="--way:1"><span class="sr-only">${escText(text)}</span><span class="kinetic-line in is-seed" aria-hidden="true">${charsHtml(text)}</span></span>`;
+  };
+  const setReel = (el, nextText, way, animate) => {
+    if (!el) return;
+    const next = String(nextText ?? '');
+    if (!animate || reducedMotion) { seedReel(el, next); return; }
+    if (visibleText(el) === next.replace(/\s+/g, ' ').trim() && el.querySelector('.kinetic')) return;
+    let kinetic = el.querySelector(':scope > .kinetic');
+    if (!kinetic) { seedReel(el, visibleText(el) || next); kinetic = el.querySelector(':scope > .kinetic'); }
+    kinetic.style.setProperty('--way', String(way));
+    const sr = kinetic.querySelector('.sr-only');
+    if (sr) sr.textContent = next;
+    kinetic.querySelectorAll('.kinetic-line.out').forEach(n => n.remove());
+    const oldLine = kinetic.querySelector('.kinetic-line.in');
+    if (oldLine) {
+      oldLine.classList.remove('in', 'is-seed');
+      oldLine.classList.add('out');
+      const n = oldLine.querySelectorAll('.char').length;
+      setTimeout(() => oldLine.remove(), 280 + n * 8);
+    }
+    const line = document.createElement('span');
+    line.className = 'kinetic-line in';
+    line.setAttribute('aria-hidden', 'true');
+    line.innerHTML = charsHtml(next);
+    kinetic.append(line);
   };
 
-  try {
-    inspectorViewer = new skinview3d.SkinViewer({
-      canvas,
-      width: 380,
-      height: 330
-    });
-    inspectorViewer.fov = 38;
-    inspectorViewer.zoom = 0.92;
-    inspectorViewer.animation = null;
-    inspectorViewer.controls.enableRotate = false;
-    inspectorViewer.controls.enableZoom = false;
-    inspectorViewer.controls.enablePan = false;
-    inspectorViewer.playerObject.rotation.y = 0;
-    inspectorViewer.playerObject.rotation.x = 0;
-    const head = inspectorViewer.playerObject.skin.head;
-    head.innerLayer.visible = true;
-    head.outerLayer.visible = true;
+  function fitPlayerNick() {
+    if (!title) return;
+    title.style.fontSize = '';
+    const base = parseFloat(getComputedStyle(title).fontSize) || 56;
+    const line = title.querySelector('.kinetic-line.in');
+    const available = Math.max(40, title.clientWidth - 6);
+    const measured = line ? Math.max(line.scrollWidth, line.getBoundingClientRect().width) : title.scrollWidth;
+    if (measured > available && measured > 0) {
+      title.style.fontSize = `${Math.max(16, base * (available / measured) * 0.98)}px`;
+    }
+  }
 
-    // Кастомные эмоции управляют руками/корпусом; курсор вращает всю модель.
-    let activeEmote = 'idle';
-    let emoteStartedAt = performance.now();
-    const neutralRotations = () => {
-      const skin = inspectorViewer?.playerObject?.skin;
-      if (!skin) return;
-      ['rightArm', 'leftArm', 'body'].forEach(key => {
-        if (skin[key]) skin[key].rotation.set(0, 0, 0);
-      });
-    };
-    const playRandomEmote = () => {
-      const choices = ['waving', 'victory', 'battle'];
-      activeEmote = choices[Math.floor(Math.random() * choices.length)];
-      emoteStartedAt = performance.now();
-      neutralRotations();
-    };
-    const updateEmote = (time) => {
-      const skin = inspectorViewer?.playerObject?.skin;
-      if (!skin) return;
-      const right = skin.rightArm, left = skin.leftArm, body = skin.body, headPart = skin.head;
-      const t = (time - emoteStartedAt) / 1000;
-      const wave = Math.sin(t * 5.2);
-      const sway = Math.sin(t * 2.7) * 0.12;
-      if (right && left) {
-        if (activeEmote === 'waving') {
-          right.rotation.x = -0.25 + Math.sin(t * 3) * 0.08;
-          right.rotation.y = 0;
-          right.rotation.z = -2.65 + wave * 0.32;
-          left.rotation.set(0, 0, 0);
-          if (body) body.rotation.set(0, 0, 0);
-        } else if (activeEmote === 'victory') {
-          right.rotation.set(-0.12 + sway * 0.2, 0, -2.75 + sway);
-          left.rotation.set(-0.12 - sway * 0.2, 0, 2.75 - sway);
-          if (body) body.rotation.set(Math.sin(t * 2.2) * 0.035, 0, Math.sin(t * 1.8) * 0.025);
-        } else if (activeEmote === 'battle') {
-          right.rotation.set(-0.85 + Math.sin(t * 2.1) * 0.035, 0.08, -0.42);
-          left.rotation.set(-0.55, -0.08, 0.72 + Math.sin(t * 1.8) * 0.025);
-          if (body) body.rotation.set(-0.16, 0, Math.sin(t * 1.5) * 0.025);
-        }
-      }
-      // Не перезаписываем mouse-follow: лишь добавляем небольшой боевой наклон.
-      if (headPart) headPart.rotation.x = activeEmote === 'battle' ? -0.10 : 0;
-    };
+  // 3D SkinViewer: intro spin & rise, slow levitation, 20 deg torso angle, head faces cursor, spring-back drag
+  const viewer = new skinview3d.SkinViewer({
+    canvas,
+    width: Math.max(1, playerStage.clientWidth),
+    height: Math.max(1, playerStage.clientHeight)
+  });
+  viewer.fov = 38;
+  viewer.zoom = 0.88;
+  viewer.animation = null;
+  viewer.controls.enableRotate = false;
+  viewer.controls.enableZoom = false;
+  viewer.controls.enablePan = false;
+  viewer.playerObject.skin.head.innerLayer.visible = true;
+  viewer.playerObject.skin.head.outerLayer.visible = true;
 
-    const resizeInspector = () => {
-      if (!inspectorViewer) return;
-      const stage = canvas.parentElement;
-      const w = Math.max(1, stage.clientWidth);
-      const h = Math.max(1, stage.clientHeight);
-      if (typeof inspectorViewer.setSize === 'function') inspectorViewer.setSize(w, h);
-      else { inspectorViewer.width = w; inspectorViewer.height = h; }
-    };
-    if ('ResizeObserver' in window) new ResizeObserver(() => { resizeInspector(); fitPlayerNick(); const selected = list.querySelector('.selected-player'); if (selected) moveRosterIndicator(selected); }).observe(canvas.parentElement);
-    else window.addEventListener('resize', () => { resizeInspector(); fitPlayerNick(); const selected = list.querySelector('.selected-player'); if (selected) moveRosterIndicator(selected); });
+  const DEG20 = (20 * Math.PI) / 180;
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  let targetBaseYaw = DEG20, currentBaseYaw = DEG20;
+  let isDragging = false, dragStartX = 0, dragStartYaw = 0, dragYaw = 0;
+  let introSpin = 0;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-    const closePanel = () => {
-      ++loadToken;
-      selectedNick = '';
-      if (inspectorViewer) { inspectorViewer.animation = null; try { inspectorViewer.animations?.removeAll?.(); } catch (_) {} activeEmote = 'idle'; neutralRotations(); }
-      layout.classList.remove('show-inspector');
-      panel.setAttribute('aria-hidden', 'true');
-      list.querySelectorAll('.selected-player').forEach(row => row.classList.remove('selected-player'));
-      roster?.classList.remove('has-selection');
-      status.textContent = '';
-    };
+  playerStage.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartYaw = dragYaw;
+    playerStage.classList.add('dragging');
+    playerStage.setPointerCapture?.(e.pointerId);
+  });
+  window.addEventListener('pointermove', e => {
+    if (isDragging) {
+      dragYaw = dragStartYaw + (e.clientX - dragStartX) * 0.01;
+    }
+    const rx = e.clientX / Math.max(1, window.innerWidth);
+    const nx = (rx - 0.5) * 2;
+    const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    targetY = clamp(nx, -1, 1) * (Math.PI / 4);
+    targetX = clamp(ny, -1, 1) * (Math.PI / 12);
+    const tLeft = clamp((rx - 0.08) / 0.16, 0, 1);
+    targetBaseYaw = tLeft * DEG20;
+  }, { passive: true });
+  const endDrag = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    playerStage.classList.remove('dragging');
+  };
+  window.addEventListener('pointerup', endDrag, { passive: true });
+  window.addEventListener('pointercancel', endDrag, { passive: true });
 
-    const placeNumEl = document.getElementById('selectedPlaceNumber');
-    const placeTensEl = document.getElementById('selectedPlaceTens');
-    const placeOnesEl = document.getElementById('selectedPlaceOnes');
-    const placeTitleEl = document.getElementById('selectedPlaceTitle');
-    const rankTensEl = document.getElementById('lbSkinRankTens');
-    const rankNumEl = document.getElementById('lbSkinRankNum');
-    const counterRankEl = document.getElementById('showcaseCounterDigits');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const escText = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const charsHtml = (text) => [...String(text)].map((ch, i) => `<span class="char" style="--i:${i}">${ch === ' ' ? '&nbsp;' : escText(ch)}</span>`).join('');
-    const visibleText = (el) => (el?.querySelector('.sr-only')?.textContent ?? el?.textContent ?? '').replace(/\s+/g, ' ').trim();
-    const seedReel = (el, text) => {
-      if (!el) return;
-      el.innerHTML = `<span class="kinetic" style="--way:1"><span class="sr-only">${escText(text)}</span><span class="kinetic-line in is-seed" aria-hidden="true">${charsHtml(text)}</span></span>`;
-    };
-    const setReel = (el, nextText, way, animate) => {
-      if (!el) return;
-      const next = String(nextText ?? '');
-      if (!animate || reducedMotion) { seedReel(el, next); return; }
-      if (visibleText(el) === next.replace(/\s+/g, ' ').trim() && el.querySelector('.kinetic')) return;
-      let kinetic = el.querySelector(':scope > .kinetic');
-      if (!kinetic) {
-        seedReel(el, visibleText(el) || next);
-        kinetic = el.querySelector(':scope > .kinetic');
-      }
-      kinetic.style.setProperty('--way', String(way));
-      const sr = kinetic.querySelector('.sr-only');
-      if (sr) sr.textContent = next;
-      kinetic.querySelectorAll('.kinetic-line.out').forEach(node => node.remove());
-      const oldLine = kinetic.querySelector('.kinetic-line.in');
-      if (oldLine) {
-        oldLine.classList.remove('in', 'is-seed');
-        oldLine.classList.add('out');
-        const n = oldLine.querySelectorAll('.char').length;
-        setTimeout(() => oldLine.remove(), 280 + n * 9);
-      }
-      const line = document.createElement('span');
-      line.className = 'kinetic-line in';
-      line.setAttribute('aria-hidden', 'true');
-      line.innerHTML = charsHtml(next);
-      kinetic.append(line);
-    };
-    const captureSkinFrame = () => {
-      try {
-        const snap = document.createElement('canvas');
-        snap.className = 'skin-snap';
-        snap.width = canvas.width;
-        snap.height = canvas.height;
-        snap.getContext('2d').drawImage(canvas, 0, 0);
-        return snap;
-      } catch (_) {
-        return null;
-      }
-    };
-    const parkSkin = (way, animate) => {
-      if (!playerStage || !canvas) return;
-      playerStage.querySelectorAll('.skin-snap').forEach(node => node.remove());
-      if (!animate || reducedMotion) {
-        canvas.style.transition = 'none';
-        canvas.style.transform = 'translate3d(0,0,0)';
-        return;
-      }
-      const snap = captureSkinFrame();
-      if (snap) playerStage.appendChild(snap);
-      const inFrom = way > 0 ? '118%' : '-118%';
+  const animateLoop = () => {
+    currentX += (targetX - currentX) * 0.055;
+    currentY += (targetY - currentY) * 0.055;
+    currentBaseYaw += (targetBaseYaw - currentBaseYaw) * 0.06;
+    if (!isDragging && dragYaw !== 0) {
+      dragYaw += (0 - dragYaw) * 0.08;
+      if (Math.abs(dragYaw) < 0.001) dragYaw = 0;
+    }
+    if (introSpin !== 0) {
+      introSpin *= 0.92;
+      if (Math.abs(introSpin) < 0.001) introSpin = 0;
+    }
+    if (viewer?.playerObject?.skin?.head) {
+      viewer.playerObject.skin.head.rotation.x = currentX;
+      viewer.playerObject.skin.head.rotation.y = currentY - currentBaseYaw;
+    }
+    if (viewer?.playerObject) {
+      viewer.playerObject.rotation.x = currentX * 0.08;
+      viewer.playerObject.rotation.y = currentBaseYaw + dragYaw + introSpin + currentY * 0.08;
+      viewer.playerObject.position.y = reducedMotion ? 0 : Math.sin(performance.now() * 0.0011) * 0.55;
+    }
+    requestAnimationFrame(animateLoop);
+  };
+  animateLoop();
+
+  const resizeViewer = () => {
+    viewer.setSize(Math.max(1, playerStage.clientWidth), Math.max(1, playerStage.clientHeight));
+    fitPlayerNick();
+  };
+  new ResizeObserver(resizeViewer).observe(playerStage);
+
+  const captureSkinFrame = () => {
+    try {
+      const snap = document.createElement('canvas');
+      snap.className = 'skin-snap';
+      snap.width = canvas.width;
+      snap.height = canvas.height;
+      snap.getContext('2d').drawImage(canvas, 0, 0);
+      return snap;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  let selectedNick = '';
+  let prevIndex = -1;
+  let loadToken = 0;
+
+  async function selectPlayer(row) {
+    const nick = (row?.dataset?.nick || '').trim();
+    if (!nick || nick.toLowerCase() === selectedNick.toLowerCase()) return;
+
+    selectedNick = nick;
+    const token = ++loadToken;
+    status.textContent = '';
+
+    const rows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const newIdx = rows.indexOf(row);
+    const rankValue = newIdx + 1;
+    const isFirst = prevIndex < 0;
+    const way = isFirst ? 1 : (newIdx >= prevIndex ? 1 : -1);
+    prevIndex = newIdx;
+
+    rows.forEach(r => r.classList.toggle('selected-player', r === row));
+    document.body.dataset.rank = String(rankValue);
+
+    playerStage.querySelectorAll('.skin-snap').forEach(n => n.remove());
+    let snap = null;
+    if (isFirst && !reducedMotion) {
       canvas.style.transition = 'none';
-      canvas.style.transform = `translate3d(0,${inFrom},0)`;
-    };
-    const playSkinReel = (way, animate) => {
-      if (!playerStage || !canvas) return;
-      if (!animate || reducedMotion) {
-        canvas.style.transition = 'none';
-        canvas.style.transform = 'translate3d(0,0,0)';
-        playerStage.querySelectorAll('.skin-snap').forEach(node => node.remove());
-        return;
+      canvas.style.opacity = '0';
+      canvas.style.transform = 'translate3d(0,48px,0) scale(0.9)';
+    } else if (!isFirst && !reducedMotion) {
+      snap = captureSkinFrame();
+      if (snap) playerStage.appendChild(snap);
+      canvas.style.transition = 'none';
+      canvas.style.transform = `translate3d(0,${way > 0 ? '115%' : '-115%'},0)`;
+    }
+
+    const rankDigits = String(rankValue).padStart(2, '0');
+    const placeTitle = rankValue === 1 ? 'ЧЕМПИОН' : rankValue === 2 ? 'ИДУЩИЙ ВЫШЕ' : rankValue === 3 ? 'ТРЕТЬЕ МЕСТО' : '';
+
+    setReel(title, nick, way, !isFirst);
+    requestAnimationFrame(() => requestAnimationFrame(fitPlayerNick));
+    setReel(placeTensEl, rankDigits[0], way, !isFirst);
+    setReel(placeOnesEl, rankDigits[1], way, !isFirst);
+    setReel(placeTitleEl, placeTitle, way, !isFirst);
+    setReel(rankTensEl, rankDigits[0], way, !isFirst);
+    setReel(rankOnesEl, rankDigits[1], way, !isFirst);
+    setReel(counterTensEl, rankDigits[0], way, !isFirst);
+    setReel(counterOnesEl, rankDigits[1], way, !isFirst);
+
+    profileLink.href = `https://namemc.com/profile/${encodeURIComponent(row.dataset.profile || `${nick}.1`)}`;
+    profileLink.setAttribute('aria-label', `Открыть профиль ${nick} на NameMC`);
+
+    let loaded = false;
+    const url = minotarSkinUrl(nick);
+    try {
+      const src = await getCachedSkinSource(url);
+      if (token !== loadToken) return;
+      await viewer.loadSkin(src);
+      loaded = true;
+    } catch (_) {
+      try {
+        await viewer.loadSkin(url);
+        loaded = true;
+      } catch (__) {
+        try {
+          await viewer.loadSkin('https://minotar.net/skin/Steve');
+          loaded = true;
+        } catch (___) {}
       }
-      const outY = way > 0 ? '-118%' : '118%';
-      const snap = playerStage.querySelector('.skin-snap');
+    }
+
+    if (token !== loadToken) return;
+    if (!loaded) status.textContent = 'Не удалось загрузить текстуру скина';
+
+    if (isFirst && !reducedMotion) {
+      introSpin = Math.PI * 0.75;
       requestAnimationFrame(() => {
-        canvas.style.transition = 'transform .78s cubic-bezier(.16,1,.3,1)';
+        canvas.style.transition = 'opacity .85s ease, transform .95s cubic-bezier(.16,1,.3,1)';
+        canvas.style.opacity = '1';
+        canvas.style.transform = 'translate3d(0,0,0) scale(1)';
+      });
+    } else if (!isFirst && !reducedMotion) {
+      requestAnimationFrame(() => {
+        canvas.style.transition = 'transform .65s cubic-bezier(.16,1,.3,1)';
         canvas.style.transform = 'translate3d(0,0,0)';
         if (snap) {
-          snap.style.transition = 'transform .52s cubic-bezier(.55,0,1,.45)';
-          snap.style.transform = `translate3d(0,${outY},0)`;
-          setTimeout(() => snap.remove(), 640);
+          snap.style.transition = 'transform .45s cubic-bezier(.55,0,1,.45)';
+          snap.style.transform = `translate3d(0,${way > 0 ? '-115%' : '115%'},0)`;
+          setTimeout(() => snap.remove(), 520);
         }
       });
-    };
-
-    const openPlayer = async (row) => {
-      const rowKey = (row.dataset.nick || '').trim();
-      const nick = (row.dataset.displayNick || rowKey).trim();
-      if (!rowKey || !nick) return;
-
-      if (selectedNick.toLowerCase() === rowKey.toLowerCase() && layout.classList.contains('show-inspector')) {
-        return;
-      }
-
-      selectedNick = rowKey;
-      const token = ++loadToken;
-      status.textContent = '';
-
-      const rankText = row.querySelector('.rk')?.textContent || String(Array.from(list.querySelectorAll('li[data-nick]')).indexOf(row) + 1);
-      const rankValue = Number.parseInt(rankText.replace(/[^0-9]/g, ''), 10) || 1;
-      const rankString = String(rankValue);
-      const isFirst = prevPlayerIndex < 0;
-      const newIdx = rankValue - 1;
-      const way = isFirst ? 1 : (newIdx >= prevPlayerIndex ? 1 : -1);
-      prevPlayerIndex = newIdx;
-      layout.style.setProperty('--dir', String(way));
-      layout.style.setProperty('--way', String(way));
-
-      parkSkin(way, !isFirst);
-
-      if (inspectorViewer) {
-        inspectorViewer.animation = null;
-        try { inspectorViewer.animations?.removeAll?.(); } catch (err) { console.debug('Очистка анимаций пропущена:', err); }
-      }
-      activeEmote = 'idle';
-      if (isFirst) neutralRotations();
-
-      const placeTitle = rankValue === 1 ? 'ЧЕМПИОН' : rankValue === 2 ? 'ИДУЩИЙ ВЫШЕ' : rankValue === 3 ? 'ТРЕТЬЕ МЕСТО' : '';
-      document.body.dataset.rank = String(rankValue);
-      setReel(title, nick, way, !isFirst);
-      // The kinetic line is created asynchronously in the same frame; fit it
-      // after layout so long nicknames never lose their final characters.
-      requestAnimationFrame(() => requestAnimationFrame(fitPlayerNick));
-      const rankDigits = String(rankValue).padStart(2, '0');
-      // Keep the hash fixed and animate only digits whose values actually change.
-      setReel(placeTensEl, rankDigits[0], way, !isFirst);
-      setReel(placeOnesEl, rankDigits[1], way, !isFirst);
-      setReel(placeTitleEl, placeTitle, way, !isFirst);
-      setReel(rankTensEl, rankDigits[0], way, !isFirst);
-      setReel(rankNumEl, rankDigits[1], way, !isFirst);
-      // Keep the lower counter's hash static. When the rank changes digit count
-      // (10 -> 9 or 9 -> 10), replace the counter immediately so the old tens
-      // digit cannot linger briefly as a misleading '#1'. Same-width changes
-      // retain the existing digit-roll animation.
-      // Keep the counter's # static and animate its digit places independently.
-      // The tens reel is blank for ranks 1–9, so 10 -> 9 rolls both places
-      // out/in together instead of briefly leaving a misleading "#1" on screen.
-      const counterTensEl = document.getElementById('showcaseCounterTens');
-      const counterOnesEl = document.getElementById('showcaseCounterOnes');
-      const counterTens = rankValue >= 10 ? rankDigits[0] : '';
-      const counterOnes = rankDigits[1];
-      setReel(counterTensEl, counterTens, way, !isFirst);
-      setReel(counterOnesEl, counterOnes, way, !isFirst);
-      const gl = document.getElementById('rankGL');
-      if (gl) gl.textContent = `#${String(rankValue).padStart(2, '0')}`;
-      ['rankEU','rankNA','rankAS'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
-      moveRosterIndicator(row);
-      if (profileLink) { const profileSlug = row.dataset.profile || PLAYER_NAMEMC_SLUGS[nick] || `${nick}.1`; profileLink.href = `https://namemc.com/profile/${encodeURIComponent(profileSlug)}`; profileLink.setAttribute('aria-label', `Открыть профиль ${nick} на NameMC`); }
-
-      const sources = skinUrlsForRow(row);
-      // Источники заранее прогреваются при загрузке страницы; здесь берём
-      // сохранённый Blob URL, если Cache Storage доступен, иначе стабильный URL.
-      let loaded = false;
-      let lastError = null;
-      for (const url of sources) {
-        if (token !== loadToken) return;
-        try {
-          const cachedSource = await getCachedSkinSource(url);
-          if (token !== loadToken) return;
-          await inspectorViewer.loadSkin(cachedSource);
-          if (token !== loadToken) return;
-          loaded = true;
-          break;
-        } catch (err) {
-          lastError = err;
-          // Если кешированный Blob не поддержался загрузчиком, пробуем исходный URL.
-          if (token !== loadToken) return;
-          try {
-            await inspectorViewer.loadSkin(url);
-            if (token !== loadToken) return;
-            loaded = true;
-            break;
-          } catch (fallbackError) {
-            lastError = fallbackError;
-          }
-        }
-      }
-
-      if (token !== loadToken) return;
-      if (!loaded) {
-        status.textContent = 'Не удалось загрузить текстуру';
-        console.warn(`Не удалось загрузить скин игрока ${nick}:`, lastError);
-        // Не показываем предыдущую/повреждённую модель после неудачи.
-        return;
-      }
-
-      if (isFirst) neutralRotations();
-      playRandomEmote();
-      resizeInspector();
-      layout.classList.add('show-inspector');
-      panel.setAttribute('aria-hidden', 'false');
-      playSkinReel(way, !isFirst);
-      requestAnimationFrame(() => requestAnimationFrame(resizeInspector));
-    };
-
-    // Предзагрузка всех скинов сразу при открытии страницы, до первого клика.
-    list.querySelectorAll('li[data-nick]').forEach(preloadRowSkin);
-
-    list.addEventListener('click', e => {
-      const row = e.target.closest('li[data-nick]');
-      if (row && list.contains(row)) openPlayer(row);
-    });
-    const boardTabs = document.querySelectorAll('.showcase-tabs [data-board]');
-    const boardRegion = document.getElementById('showcaseRegion');
-    boardTabs.forEach(tab => tab.addEventListener('click', () => {
-      const mode = tab.dataset.board;
-      const nextPlayers = mode === 'lt3' ? LT3_PL : OVERALL_PL;
-      boardTabs.forEach(button => button.classList.toggle('active', button === tab));
-      PL = nextPlayers.slice();
-      if (boardRegion) boardRegion.textContent = mode === 'lt3' ? '✦ LT3+ / TOP 10' : '✦ OVERALL / TOP 10';
-      closePanel();
-      prevPlayerIndex = -1;
-      list.style.transform = '';
-      roster?.classList.remove('has-selection');
-      list.innerHTML = PL.map((nick, i) => {
-        const displayNick = nick;
-        const rowNick = nick;
-        const uuid = PLAYER_UUIDS[nick] || 'char';
-        const profile = PLAYER_NAMEMC_SLUGS[nick] || `${nick}.1`;
-        return `<li class="player-row ${i < 3 ? 'top g' + (i + 1) : ''}" style="--i:${i}" data-nick="${rowNick}" data-display-nick="${displayNick}" data-profile="${profile}" data-uuid="${uuid}" role="button" tabindex="0" aria-label="Открыть скин игрока ${displayNick}"><span class="rk">#${i + 1}</span><div class="av avatar-container" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" loading="lazy" decoding="async"></div><span class="nm">${displayNick}</span></li>`;
-      }).join('');
-      initPlayerAvatars(list);
-      const first = list.querySelector('li[data-nick]');
-      if (first) setTimeout(() => openPlayer(first), 80);
-    }));
-
-    // Mouse wheel browses the leaderboard while the 3D inspector is open.
-    // Down = next player; up = previous player. The selected row remains visibly highlighted.
-    let wheelLocked = false;
-    let wheelUnlockTimer = null;
-    window.addEventListener('wheel', e => {
-      if (!layout.classList.contains('show-inspector') || !selectedNick || e.ctrlKey || e.metaKey) return;
-      const target = e.target;
-      if (target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-      const rows = Array.from(list.querySelectorAll('li[data-nick]'));
-      if (rows.length < 2) return;
-      const current = rows.findIndex(row => (row.dataset.nick || '').toLowerCase() === selectedNick.toLowerCase());
-      if (current < 0 || Math.abs(e.deltaY) < 8 || wheelLocked) return;
-      e.preventDefault();
-      const next = Math.max(0, Math.min(rows.length - 1, current + (e.deltaY > 0 ? 1 : -1)));
-      if (next === current) return;
-      wheelLocked = true;
-      if (wheelUnlockTimer) clearTimeout(wheelUnlockTimer);
-      openPlayer(rows[next]);
-      wheelUnlockTimer = setTimeout(() => { wheelLocked = false; }, 620);
-    }, { passive: false });
-    window.addEventListener('keydown', e => {
-      if (!selectedNick || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) return;
-      const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
-      if (!step) return;
-      const rows = Array.from(list.querySelectorAll('li[data-nick]'));
-      const cur = rows.findIndex(r => (r.dataset.nick || '').toLowerCase() === selectedNick.toLowerCase());
-      const nxt = Math.max(0, Math.min(rows.length - 1, cur + step));
-      if (cur < 0 || nxt === cur) return;
-      e.preventDefault();
-      openPlayer(rows[nxt]);
-    });
-    list.addEventListener('keydown', e => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-nick]')) {
-        e.preventDefault();
-        openPlayer(e.target);
-      }
-    });
-    closeBtn.addEventListener('click', closePanel);
-    const stage = canvas.parentElement;
-    // Track the pointer across the entire viewport; rotate the complete player, never just the head.
-    window.addEventListener('mousemove', e => {
-      const nx = (e.clientX / Math.max(1, window.innerWidth) - .5) * 2;
-      const ny = (e.clientY / Math.max(1, window.innerHeight) - .5) * 2;
-      targetY = clamp(nx, -1, 1) * (Math.PI / 4);
-      targetX = clamp(ny, -1, 1) * (Math.PI / 12);
-    }, { passive: true });
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.055;
-      currentY += (targetY - currentY) * 0.055;
-      if (inspectorViewer?.playerObject) {
-        inspectorViewer.playerObject.rotation.x = currentX;
-        inspectorViewer.playerObject.rotation.y = currentY;
-      }
-      updateEmote(performance.now());
-      requestAnimationFrame(animate);
-    };
-    animate();
-    // Open the first entry on initial visit so the showcase starts with a full-size player.
-    setTimeout(() => { const first = list.querySelector('li[data-nick]'); if (first && !selectedNick) openPlayer(first); }, 450);
-  } catch (err) {
-    console.error('Не удалось инициализировать 3D-просмотрщик лидерборда:', err);
-    status.textContent = '3D-просмотрщик временно недоступен';
+    } else {
+      canvas.style.transition = 'none';
+      canvas.style.opacity = '1';
+      canvas.style.transform = 'translate3d(0,0,0)';
+      if (snap) snap.remove();
+    }
   }
+
+  list.addEventListener('click', e => {
+    const row = e.target.closest('li[data-nick]');
+    if (row) selectPlayer(row);
+  });
+  list.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-nick]')) {
+      e.preventDefault();
+      selectPlayer(e.target);
+    }
+  });
+
+  let wheelLock = false;
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < 8 || wheelLock) return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    e.preventDefault();
+    const rows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const next = Math.max(0, Math.min(rows.length - 1, prevIndex + (e.deltaY > 0 ? 1 : -1)));
+    if (next === prevIndex) return;
+    wheelLock = true;
+    selectPlayer(rows[next]);
+    setTimeout(() => { wheelLock = false; }, 450);
+  }, { passive: false });
+
+  window.addEventListener('keydown', e => {
+    if (e.target.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape') {
+      window.location.href = 'main.html';
+      return;
+    }
+    const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const rows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const next = Math.max(0, Math.min(rows.length - 1, prevIndex + step));
+    if (next !== prevIndex) selectPlayer(rows[next]);
+  });
+
+  const first = list.querySelector('li[data-nick]');
+  if (first) selectPlayer(first);
 })();
 </script>
 
+<!-- 2s Scramble intro animation (from main.html) -->
+<script>
+(function(){
+  "use strict";
+  var CYRILLIC="АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩ0123456789/—";
+  var LATIN="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_";
+  function mixHash(a,b){
+    var h=Math.imul(a+1,0x9e3779b1)^Math.imul(b+1,0x85ebca77);
+    h=Math.imul(h^(h>>>15),0xc2b2ae3d);
+    return (h^(h>>>16))>>>0;
+  }
+  function decodeFrame(target,progress,step,direction,glyphSet){
+    if(progress>=1) return target;
+    var chars=Array.from(target),len=chars.length,mid=(len-1)/2;
+    return chars.map(function(ch,idx){
+      if(ch===" ") return " ";
+      var norm = direction==="center"
+        ? Math.abs(idx-mid)/Math.max(mid,1)
+        : idx/Math.max(len-1,1);
+      var lockAt=0.36+norm*0.62;
+      if(progress>=lockAt) return ch;
+      var revealAt=norm*0.24;
+      if(progress<revealAt) return "\u00A0";
+      return glyphSet[mixHash(idx,step)%glyphSet.length] || ch;
+    }).join("");
+  }
+  function run(el,duration,direction){
+    if(!el) return;
+    var target=el.textContent;
+    el.setAttribute("aria-label",target);
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=target;return;}
+    var glyphSet=/[А-Яа-яЁё]/.test(target)?CYRILLIC:LATIN;
+    var start=performance.now(),lastStep=-1;
+    function tick(now){
+      var elapsed=now-start;
+      var progress=Math.min(1,Math.max(0,elapsed/duration));
+      var step=Math.floor(elapsed/42);
+      if(progress>=1){el.textContent=target;return;}
+      if(step!==lastStep){lastStep=step;el.textContent=decodeFrame(target,progress,step,direction,glyphSet);}
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function start(){
+    run(document.querySelector(".scroll-hint"),2000,"ltr");
+    run(document.querySelector(".showcase-brand"),2000,"center");
+    run(document.querySelector(".showcase-links a"),2000,"ltr");
+    run(document.querySelector(".showcase-region"),2000,"ltr");
+    run(document.getElementById("updVal"),2000,"ltr");
+    document.querySelectorAll(".scramble-text").forEach(function(el){ run(el,2000,"ltr"); });
+    document.querySelectorAll(".showcase-roster .lb li .nm").forEach(function(el){ run(el,2000,"ltr"); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start);
+  else start();
+})();
+</script>
 <script src="/admin.js" defer></script>
 </body>
 </html>
