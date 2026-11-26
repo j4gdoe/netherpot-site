@@ -449,7 +449,7 @@ body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]
 
 <div class="showcase-shell" id="lbLayout">
   <div class="scroll-hint">ПРОКРУТИТЕ ТОП 10 ↓</div>
-  <a class="showcase-brand" href="main.html" aria-label="NethPot — главная">NETHPOT</a>
+  <a class="showcase-brand" href="index.html" aria-label="NethPot — главная">NETHPOT</a>
   <div class="showcase-links">
     <a href="https://discord.gg/6v5P5zPe8g" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
   </div>
@@ -489,7 +489,7 @@ body[data-rank="7"],body[data-rank="8"],body[data-rank="9"],body[data-rank="10"]
     <ol class="lb" id="lb"></ol>
   </aside>
 
-  <a class="back-home-bottom" href="main.html"><span class="esc-key">ESC</span> <span class="scramble-text">НА ГЛАВНУЮ</span></a>
+  <a class="back-home-bottom" href="index.html"><span class="esc-key">ESC</span> <span class="scramble-text">НА ГЛАВНУЮ</span></a>
   <div class="showcase-counter">
     <span class="showcase-counter-rank">
       <span class="showcase-counter-digits">
@@ -974,7 +974,7 @@ initSideRays();
   window.addEventListener('keydown', e => {
     if (e.target.closest?.('input, textarea, select')) return;
     if (e.key === 'Escape') {
-      window.location.href = 'main.html';
+      window.location.href = 'index.html';
       return;
     }
     const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
