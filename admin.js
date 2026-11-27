@@ -17,13 +17,11 @@
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 
-/* === iOS Liquid Glass Dialog === */
+/* === iOS Transparent Liquid Glass Dialog === */
 .np-ov{
   position:fixed;inset:0;z-index:100000;
   display:flex;align-items:center;justify-content:center;padding:20px;
-  background:radial-gradient(circle at 50% 42%,rgba(16,22,36,.38),rgba(4,6,12,.72));
-  backdrop-filter:blur(14px) saturate(140%);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(0,0,0,.32);
   opacity:0;
   transition:opacity .24s cubic-bezier(.22,1,.36,1);
 }
@@ -39,14 +37,14 @@
   overflow:hidden;
   color:#fff;
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
-  background:linear-gradient(155deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.06) 46%,rgba(255,255,255,.11) 100%);
-  backdrop-filter:blur(44px) saturate(210%) contrast(108%) brightness(1.06);
-  -webkit-backdrop-filter:blur(44px) saturate(210%) contrast(108%) brightness(1.06);
+  background:linear-gradient(155deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.015) 50%,rgba(255,255,255,.04) 100%);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
   box-shadow:
-    0 30px 72px rgba(0,0,0,.62),
-    0 8px 22px rgba(0,0,0,.34),
-    inset 0 1px .5px rgba(255,255,255,.45),
-    inset 0 -1px 1px rgba(255,255,255,.10);
+    0 24px 60px rgba(0,0,0,.48),
+    0 6px 18px rgba(0,0,0,.25),
+    inset 0 1px .5px rgba(255,255,255,.30),
+    inset 0 -1px 1px rgba(255,255,255,.08);
   transform:scale(.92) translateY(10px);
   opacity:0;
   transition:transform .34s cubic-bezier(.22,1.25,.36,1),opacity .24s ease;
@@ -54,20 +52,13 @@
 .np-ov.np-open .np-box{transform:scale(1) translateY(0);opacity:1}
 .np-ov.np-closing .np-box{transform:scale(.94) translateY(6px);opacity:0;transition:transform .18s ease,opacity .18s ease}
 
-/* Преломляющая стеклянная кромка по периметру */
+/* Тонкая преломляющая кромка прозрачного стекла */
 .np-box::before{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:linear-gradient(142deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.32) 100%);
+  background:linear-gradient(142deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,.03) 64%,rgba(255,255,255,.26) 100%);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
   mask-composite:exclude;
-  pointer-events:none;
-}
-/* Верхний жидкий блик стекла */
-.np-box::after{
-  content:"";position:absolute;left:12%;right:12%;top:0;height:44%;
-  border-radius:50%;
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 72%);
   pointer-events:none;
 }
 
@@ -85,7 +76,6 @@
   margin:0 0 16px;
   font-size:17px;font-weight:600;line-height:1.28;letter-spacing:-.02em;
   text-align:center;color:rgba(255,255,255,.96);
-  text-shadow:0 1px 10px rgba(0,0,0,.25);
 }
 
 .np-field{position:relative;z-index:1}
@@ -94,8 +84,8 @@
   height:44px;padding:0 15px;
   border-radius:15px;
   border:1px solid rgba(255,255,255,.15);
-  background:rgba(8,10,16,.28);
-  box-shadow:inset 0 1.5px 4px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07);
+  background:rgba(0,0,0,.18);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.06);
   color:#fff;caret-color:#fff;
   font:500 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
   letter-spacing:.01em;
@@ -104,15 +94,15 @@
   -webkit-tap-highlight-color:transparent;
   transition:none;
 }
-.np-box input::placeholder{color:rgba(255,255,255,.36)}
+.np-box input::placeholder{color:rgba(255,255,255,.38)}
 .np-box input:focus,
 .np-box input:focus-visible,
 .np-box input:active,
 .np-box input:hover{
   outline:none !important;
   border-color:rgba(255,255,255,.15);
-  background:rgba(8,10,16,.28);
-  box-shadow:inset 0 1.5px 4px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07);
+  background:rgba(0,0,0,.18);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.06);
 }
 .np-box input::selection{background:rgba(255,255,255,.16);color:#fff}
 
@@ -141,22 +131,22 @@
 
 .np-row button[type=button]{
   border:1px solid rgba(255,255,255,.18);
-  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.07) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 100%);
   color:rgba(255,255,255,.92);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 14px rgba(0,0,0,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.18);
 }
 .np-row button[type=button]:hover{
-  background:linear-gradient(180deg,rgba(255,255,255,.21) 0%,rgba(255,255,255,.11) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.06) 100%);
 }
 
 .np-row button[type=submit]{
   border:1px solid rgba(135,200,255,.48);
-  background:linear-gradient(180deg,rgba(36,148,255,.94) 0%,rgba(0,122,255,.94) 100%);
+  background:linear-gradient(180deg,rgba(36,148,255,.90) 0%,rgba(0,122,255,.90) 100%);
   color:#fff;
   box-shadow:
-    inset 0 1px .5px rgba(255,255,255,.48),
+    inset 0 1px .5px rgba(255,255,255,.45),
     inset 0 -1px 1px rgba(0,65,165,.35),
-    0 8px 22px rgba(0,122,255,.38);
+    0 8px 22px rgba(0,122,255,.35);
 }
 .np-row button[type=submit]:hover{filter:brightness(1.07)}`;
   document.head.appendChild(st);
