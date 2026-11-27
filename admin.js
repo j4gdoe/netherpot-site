@@ -16,36 +16,206 @@
 #npBtn:hover{color:#fff;opacity:1}
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
-.np-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
-.np-box{width:100%;max-width:340px;background:#101014;color:#fafafa;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px;font-family:system-ui,sans-serif}
-.np-box h3{margin:0 0 12px;font-size:15px}
-.np-box input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#06060a;color:#fff;font:500 15px ui-monospace,Menlo,Consolas,monospace}
-.np-err{min-height:18px;margin:8px 0 0;color:#ff8a8a;font-size:12px}
-.np-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.np-row button{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:13px}
-.np-row button[type=submit]{background:#fff;color:#000;border-color:#fff}`;
+
+/* === iOS Liquid Glass Dialog === */
+.np-ov{
+  position:fixed;inset:0;z-index:100000;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 42%,rgba(16,22,36,.38),rgba(4,6,12,.72));
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  opacity:0;
+  transition:opacity .24s cubic-bezier(.22,1,.36,1);
+}
+.np-ov.np-open{opacity:1}
+.np-ov.np-closing{opacity:0;pointer-events:none}
+
+.np-box{
+  position:relative;
+  width:100%;max-width:348px;
+  padding:24px 20px 20px;
+  border-radius:30px;
+  box-sizing:border-box;
+  overflow:hidden;
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  background:linear-gradient(155deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.06) 46%,rgba(255,255,255,.11) 100%);
+  backdrop-filter:blur(44px) saturate(210%) contrast(108%) brightness(1.06);
+  -webkit-backdrop-filter:blur(44px) saturate(210%) contrast(108%) brightness(1.06);
+  box-shadow:
+    0 30px 72px rgba(0,0,0,.62),
+    0 8px 22px rgba(0,0,0,.34),
+    inset 0 1px .5px rgba(255,255,255,.45),
+    inset 0 -1px 1px rgba(255,255,255,.10);
+  transform:scale(.92) translateY(10px);
+  opacity:0;
+  transition:transform .34s cubic-bezier(.22,1.25,.36,1),opacity .24s ease;
+}
+.np-ov.np-open .np-box{transform:scale(1) translateY(0);opacity:1}
+.np-ov.np-closing .np-box{transform:scale(.94) translateY(6px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+
+/* Преломляющая стеклянная кромка по периметру */
+.np-box::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(142deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.32) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+/* Верхний жидкий блик стекла */
+.np-box::after{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:44%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 72%);
+  pointer-events:none;
+}
+
+.np-box.np-shake{animation:npShake .36s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes npShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}
+}
+
+.np-box h3{
+  position:relative;z-index:1;
+  margin:0 0 16px;
+  font-size:17px;font-weight:600;line-height:1.28;letter-spacing:-.02em;
+  text-align:center;color:rgba(255,255,255,.96);
+  text-shadow:0 1px 10px rgba(0,0,0,.25);
+}
+
+.np-field{position:relative;z-index:1}
+.np-box input{
+  width:100%;box-sizing:border-box;
+  height:44px;padding:0 15px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(8,10,16,.28);
+  box-shadow:inset 0 1.5px 4px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07);
+  color:#fff;caret-color:#fff;
+  font:500 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  letter-spacing:.01em;
+  outline:none !important;
+  -webkit-appearance:none;appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:none;
+}
+.np-box input::placeholder{color:rgba(255,255,255,.36)}
+.np-box input:focus,
+.np-box input:focus-visible,
+.np-box input:active,
+.np-box input:hover{
+  outline:none !important;
+  border-color:rgba(255,255,255,.15);
+  background:rgba(8,10,16,.28);
+  box-shadow:inset 0 1.5px 4px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.07);
+}
+.np-box input::selection{background:rgba(255,255,255,.16);color:#fff}
+
+.np-err{
+  position:relative;z-index:1;
+  min-height:18px;margin:9px 2px 0;
+  color:#ff8b85;font-size:12.5px;font-weight:500;line-height:1.35;text-align:center;
+}
+
+.np-row{
+  position:relative;z-index:1;
+  display:flex;gap:10px;margin-top:14px;
+}
+.np-row button{
+  flex:1;height:43px;padding:0 16px;
+  border-radius:999px;
+  font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease,background .18s ease,opacity .18s ease;
+}
+.np-row button:active{transform:scale(.96)}
+.np-row button:disabled{opacity:.65;cursor:default;transform:none}
+
+.np-row button[type=button]{
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.07) 100%);
+  color:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 14px rgba(0,0,0,.20);
+}
+.np-row button[type=button]:hover{
+  background:linear-gradient(180deg,rgba(255,255,255,.21) 0%,rgba(255,255,255,.11) 100%);
+}
+
+.np-row button[type=submit]{
+  border:1px solid rgba(135,200,255,.48);
+  background:linear-gradient(180deg,rgba(36,148,255,.94) 0%,rgba(0,122,255,.94) 100%);
+  color:#fff;
+  box-shadow:
+    inset 0 1px .5px rgba(255,255,255,.48),
+    inset 0 -1px 1px rgba(0,65,165,.35),
+    0 8px 22px rgba(0,122,255,.38);
+}
+.np-row button[type=submit]:hover{filter:brightness(1.07)}`;
   document.head.appendChild(st);
 
   // Диалог: onSubmit(value) -> строка с ошибкой (остаёмся в окне) или falsy (закрыть)
   function dialog({ title, type = 'text', value = '', max, onSubmit }) {
     const ov = document.createElement('div');
     ov.className = 'np-ov';
-    ov.innerHTML = '<form class="np-box"><h3></h3><input autocomplete="off" spellcheck="false"><div class="np-err"></div><div class="np-row"><button type="button">Отмена</button><button type="submit">OK</button></div></form>';
+    ov.innerHTML = '<form class="np-box"><h3></h3><div class="np-field"><input autocomplete="off" spellcheck="false"></div><div class="np-err"></div><div class="np-row"><button type="button">Отмена</button><button type="submit">OK</button></div></form>';
     $('h3', ov).textContent = title;
-    const inp = $('input', ov), err = $('.np-err', ov), form = $('form', ov);
+    const box = $('.np-box', ov), inp = $('input', ov), err = $('.np-err', ov), form = $('form', ov);
+    const cancelBtn = $('button[type=button]', ov), okBtn = $('button[type=submit]', ov);
     inp.type = type; inp.value = value; if (max) inp.maxLength = max;
-    const close = () => ov.remove();
-    $('button[type=button]', ov).onclick = close;
-    ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-    ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); e.stopPropagation(); });
+    inp.placeholder = type === 'password' ? 'Введите пароль' : '';
+
+    let closed = false, busy = false;
+    const close = () => {
+      if (closed) return;
+      closed = true;
+      ov.classList.remove('np-open');
+      ov.classList.add('np-closing');
+      setTimeout(() => ov.remove(), 190);
+    };
+
+    cancelBtn.onclick = close;
+    ov.addEventListener('mousedown', e => { if (e.target === ov && !busy) close(); });
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape' && !busy) close(); e.stopPropagation(); });
+
     form.onsubmit = async e => {
       e.preventDefault();
+      if (busy || closed) return;
+      busy = true;
+      okBtn.disabled = true;
+      cancelBtn.disabled = true;
       err.textContent = '';
-      const msg = await onSubmit(inp.value.trim());
-      if (msg) err.textContent = msg; else close();
+      box.classList.remove('np-shake');
+      try {
+        const msg = await onSubmit(inp.value.trim());
+        if (msg) {
+          err.textContent = msg;
+          void box.offsetWidth;
+          box.classList.add('np-shake');
+          inp.focus();
+        } else {
+          close();
+        }
+      } finally {
+        busy = false;
+        if (!closed) {
+          okBtn.disabled = false;
+          cancelBtn.disabled = false;
+        }
+      }
     };
+
     document.body.appendChild(ov);
-    inp.focus(); inp.select();
+    requestAnimationFrame(() => ov.classList.add('np-open'));
+    inp.focus();
+    if (value) inp.select();
   }
 
   const btn = document.createElement('button');
