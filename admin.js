@@ -75,14 +75,14 @@
 
 .np-field{position:relative;z-index:1;display:flex;align-items:stretch;gap:8px}
 .np-box input{flex:1 1 auto;min-width:0;box-sizing:border-box;padding:12px 14px;border-radius:15px;color:#fff;
-  font:500 15px ui-monospace,Menlo,Consolas,monospace;outline:none;
+  font:500 15px ui-monospace,Menlo,Consolas,monospace;
   border:1px solid rgba(255,255,255,.22);
   background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
   box-shadow:inset 0 1px 1px rgba(255,255,255,.25),inset 0 0 0 1px rgba(0,0,0,.1);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  transition:border-color .2s,box-shadow .2s}
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .np-box input::placeholder{color:rgba(255,255,255,.45)}
-.np-box input:focus{border-color:rgba(130,185,255,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 0 0 3px rgba(110,170,255,.22)}
+.np-box input:focus,.np-box input:focus-visible,.np-box input:active{outline:none;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),inset 0 0 0 1px rgba(0,0,0,.1)}
+.np-box input::selection{background:rgba(255,255,255,.18)}
 
 .np-eye{all:unset;flex:none;width:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   border-radius:15px;cursor:pointer;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);
@@ -119,7 +119,7 @@
     const ov = document.createElement('div');
     ov.className = 'np-ov';
     const isPw = type === 'password';
-    ov.innerHTML = `<form class="np-box"><h3></h3><div class="np-field"><input autocomplete="off" spellcheck="false">${isPw ? `<button type="button" class="np-eye">${EYE_OPEN}</button>` : ''}</div><div class="np-err"></div><div class="np-row"><button type="button">Отмена</button><button type="submit">OK</button></div></form>`;
+    ov.innerHTML = `<form class="np-box"><h3></h3><div class="np-field"><input autocomplete="off" spellcheck="false">${isPw ? `<button type="button" class="np-eye">${EYE_OPEN}</button>` : ''}</div><div class="np-err"></div><div class="np-row"><button type="button" class="np-cancel">Отмена</button><button type="submit">OK</button></div></form>`;
     $('h3', ov).textContent = title;
     const inp = $('input', ov), err = $('.np-err', ov), form = $('form', ov);
     inp.type = isPw ? 'password' : type; inp.value = value; if (max) inp.maxLength = max;
@@ -134,7 +134,7 @@
       };
     }
     const close = () => ov.remove();
-    $('button[type=button]', ov).onclick = close;
+    $('.np-cancel', ov).onclick = close;
     ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
     ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); e.stopPropagation(); });
     form.onsubmit = async e => {
@@ -144,7 +144,7 @@
       if (msg) err.textContent = msg; else close();
     };
     document.body.appendChild(ov);
-    inp.focus(); inp.select();
+    inp.focus();
   }
 
   const btn = document.createElement('button');
