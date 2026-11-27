@@ -12,40 +12,69 @@
 
   const st = document.createElement('style');
   st.textContent = `
-#npBtn{all:unset;position:fixed;left:12px;bottom:12px;z-index:99999;font:600 .62rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85;transition:color .2s,opacity .2s}
-#npBtn:hover{color:#fff;opacity:1}
+@keyframes npDrift{0%,100%{background-position:0% 50%,100% 20%,50% 90%}33%{background-position:40% 70%,60% 40%,20% 30%}66%{background-position:80% 20%,20% 80%,70% 60%}}
+@keyframes npShine{0%,100%{transform:translateX(-120%) rotate(8deg)}50%{transform:translateX(120%) rotate(8deg)}}
+
+#npBtn{all:unset;position:fixed;left:14px;bottom:14px;z-index:99999;display:flex;align-items:center;gap:0;
+  isolation:isolate;cursor:pointer;border-radius:999px;overflow:hidden;
+  padding:9px 18px;
+  background:
+    radial-gradient(60% 140% at 0% 50%,rgba(130,190,255,.5),transparent 70%),
+    radial-gradient(60% 140% at 100% 50%,rgba(160,120,255,.45),transparent 70%),
+    radial-gradient(100% 160% at 50% 120%,rgba(255,255,255,.25),transparent 70%),
+    rgba(20,24,34,.35);
+  background-size:180% 180%,180% 180%,180% 180%,100% 100%;
+  animation:npDrift 9s ease-in-out infinite;
+  box-shadow:
+    0 8px 28px rgba(0,0,0,.35),
+    inset 0 1px 1px rgba(255,255,255,.65),
+    inset 0 -1px 2px rgba(255,255,255,.08),
+    inset 0 0 0 1px rgba(255,255,255,.18);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s,padding .25s}
+#npBtn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);
+  mix-blend-mode:overlay;animation:npShine 5s ease-in-out infinite}
+#npBtn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 1px rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.28)}
+#npBtn:active{transform:translateY(0) scale(.97)}
+.np-label{position:relative;z-index:1;font:700 .64rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.11em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 
-.np-ov{position:fixed;inset:0;z-index:100000;background:rgba(5,8,16,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:npFade .18s ease}
+.np-ov{position:fixed;inset:0;z-index:100000;background:rgba(5,8,16,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:npFade .18s ease}
 @keyframes npFade{from{opacity:0}to{opacity:1}}
 
-.np-box{position:relative;width:100%;max-width:340px;padding:22px 20px;border-radius:26px;font-family:system-ui,-apple-system,sans-serif;color:#fff;isolation:isolate;overflow:hidden;
+.np-box{position:relative;width:100%;max-width:340px;padding:26px 22px 22px;border-radius:28px;font-family:system-ui,-apple-system,sans-serif;color:#fff;isolation:isolate;overflow:hidden;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%,rgba(255,255,255,.08) 100%);
+    radial-gradient(90% 60% at 15% 0%,rgba(140,190,255,.28),transparent 60%),
+    radial-gradient(80% 60% at 100% 10%,rgba(180,140,255,.24),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08) 100%);
+  background-size:160% 160%,160% 160%,100% 100%;
+  animation:npPop .25s cubic-bezier(.2,.9,.3,1.2),npDrift 10s ease-in-out infinite;
   box-shadow:
-    0 20px 60px rgba(0,0,0,.45),
+    0 24px 70px rgba(0,0,0,.5),
     inset 0 1px 1px rgba(255,255,255,.55),
     inset 0 -1px 1px rgba(255,255,255,.08),
     inset 0 0 0 1px rgba(255,255,255,.12);
-  backdrop-filter:blur(22px) saturate(180%);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);
-  animation:npPop .22s cubic-bezier(.2,.9,.3,1.2)}
+  backdrop-filter:blur(26px) saturate(190%);
+  -webkit-backdrop-filter:blur(26px) saturate(190%)}
 @keyframes npPop{from{opacity:0;transform:scale(.92) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
-.np-box::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(140,190,255,.15) 30%,rgba(255,255,255,.05) 55%,rgba(120,170,255,.35) 100%);
+.np-box::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(140,190,255,.15) 30%,rgba(255,255,255,.05) 55%,rgba(170,140,255,.4) 100%);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude}
-.np-box::after{content:'';position:absolute;top:-40%;left:-20%;width:140%;height:90%;pointer-events:none;
-  background:radial-gradient(60% 60% at 30% 20%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),
-             radial-gradient(50% 50% at 85% 10%,rgba(120,190,255,.3),rgba(120,190,255,0) 65%);
-  filter:blur(2px);mix-blend-mode:screen}
+.np-box::after{content:'';position:absolute;top:-45%;left:-25%;width:150%;height:95%;pointer-events:none;z-index:0;
+  background:radial-gradient(55% 55% at 25% 15%,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),
+             radial-gradient(45% 45% at 88% 8%,rgba(150,190,255,.32),rgba(150,190,255,0) 65%);
+  filter:blur(3px);mix-blend-mode:screen}
 
-.np-box h3{position:relative;z-index:1;margin:0 0 14px;font-size:16px;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.np-box h3{position:relative;z-index:1;margin:0 0 16px;font-size:17px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 
-.np-field{position:relative;z-index:1;display:flex;align-items:center}
-.np-box input{width:100%;box-sizing:border-box;padding:12px 44px 12px 14px;border-radius:14px;color:#fff;
+.np-field{position:relative;z-index:1;display:flex;align-items:stretch;gap:8px}
+.np-box input{flex:1 1 auto;min-width:0;box-sizing:border-box;padding:12px 14px;border-radius:15px;color:#fff;
   font:500 15px ui-monospace,Menlo,Consolas,monospace;outline:none;
   border:1px solid rgba(255,255,255,.22);
   background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
@@ -55,14 +84,16 @@
 .np-box input::placeholder{color:rgba(255,255,255,.45)}
 .np-box input:focus{border-color:rgba(130,185,255,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 0 0 3px rgba(110,170,255,.22)}
 
-.np-eye{all:unset;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;
-  display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;color:rgba(255,255,255,.75);
+.np-eye{all:unset;flex:none;width:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  border-radius:15px;cursor:pointer;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.25);
   transition:background .2s,color .2s}
-.np-eye:hover{background:rgba(255,255,255,.12);color:#fff}
-.np-eye svg{width:18px;height:18px;display:block}
+.np-eye:hover{background:rgba(255,255,255,.18);color:#fff}
+.np-eye svg{width:18px;height:18px;display:block;flex:none}
 
 .np-err{position:relative;z-index:1;min-height:16px;margin:9px 2px 0;color:#ffb0b0;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.np-row{position:relative;z-index:1;display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.np-row{position:relative;z-index:1;display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 
 .np-row button{padding:9px 18px;border-radius:13px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.01em;
   color:#fff;border:1px solid rgba(255,255,255,.22);
@@ -76,7 +107,8 @@
 .np-row button[type=submit]{color:#fff;border-color:rgba(130,185,255,.55);
   background:linear-gradient(135deg,rgba(90,160,255,.85),rgba(40,110,230,.75) 55%,rgba(70,140,255,.8));
   box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -6px 14px rgba(20,70,180,.35),0 6px 18px rgba(30,100,220,.4)}
-.np-row button[type=submit]:hover{background:linear-gradient(135deg,rgba(110,175,255,.9),rgba(50,120,235,.8) 55%,rgba(85,155,255,.85))}`;
+.np-row button[type=submit]:hover{background:linear-gradient(135deg,rgba(110,175,255,.9),rgba(50,120,235,.8) 55%,rgba(85,155,255,.85))}
+@media (prefers-reduced-motion:reduce){#npBtn,.np-box,#npBtn::before{animation:none}}`;
   document.head.appendChild(st);
 
   const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -117,6 +149,9 @@
 
   const btn = document.createElement('button');
   btn.id = 'npBtn'; btn.type = 'button';
+  const btnLabel = document.createElement('span');
+  btnLabel.className = 'np-label';
+  btn.appendChild(btnLabel);
   document.body.appendChild(btn);
 
   function decorate() {
@@ -217,7 +252,7 @@
     });
   }
 
-  function sync() { btn.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
+  function sync() { btnLabel.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
   // Если на странице есть подпись "MADE BY VIVIENN" — кнопка становится
