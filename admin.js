@@ -17,66 +17,64 @@
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 
-.np-ov{position:fixed;inset:0;z-index:100000;background:rgba(5,8,16,.25);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:16px;animation:npFade .18s ease}
+.np-ov{position:fixed;inset:0;z-index:100000;background:rgba(5,8,16,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:npFade .18s ease}
 @keyframes npFade{from{opacity:0}to{opacity:1}}
 
 .np-box{position:relative;width:100%;max-width:340px;padding:22px 20px;border-radius:26px;font-family:system-ui,-apple-system,sans-serif;color:#fff;isolation:isolate;overflow:hidden;
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.015) 45%,rgba(255,255,255,.04) 100%);
+  background:rgba(255,255,255,.04);
   box-shadow:
     0 20px 60px rgba(0,0,0,.35),
     inset 0 1px 1px rgba(255,255,255,.35),
-    inset 0 -1px 1px rgba(255,255,255,.05),
     inset 0 0 0 1px rgba(255,255,255,.08);
-  backdrop-filter:blur(14px) saturate(160%);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
   animation:npPop .22s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes npPop{from{opacity:0;transform:scale(.92) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
 .np-box::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(140,190,255,.12) 30%,rgba(255,255,255,.03) 55%,rgba(120,170,255,.25) 100%);
+  background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(140,190,255,.08) 30%,rgba(255,255,255,.02) 55%,rgba(120,170,255,.2) 100%);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude}
 .np-box::after{content:'';position:absolute;top:-40%;left:-20%;width:140%;height:90%;pointer-events:none;
   background:radial-gradient(60% 60% at 30% 20%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),
-             radial-gradient(50% 50% at 85% 10%,rgba(120,190,255,.18),rgba(120,190,255,0) 65%);
+             radial-gradient(50% 50% at 85% 10%,rgba(120,190,255,.16),rgba(120,190,255,0) 65%);
   filter:blur(2px);mix-blend-mode:screen}
 
-.np-box h3{position:relative;z-index:1;margin:0 0 14px;font-size:16px;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.np-box h3{position:relative;z-index:1;margin:0 0 14px;font-size:16px;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 
 .np-field{position:relative;z-index:1;display:flex;align-items:center}
 .np-box input{width:100%;box-sizing:border-box;padding:12px 44px 12px 14px;border-radius:14px;color:#fff;
   font:500 15px ui-monospace,Menlo,Consolas,monospace;outline:none;
   border:1px solid rgba(255,255,255,.16);
-  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.08);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.03);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.15),inset 0 0 0 1px rgba(0,0,0,.08);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   transition:border-color .2s,box-shadow .2s}
-.np-box input::placeholder{color:rgba(255,255,255,.45)}
-.np-box input:focus{border-color:rgba(130,185,255,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 0 0 3px rgba(110,170,255,.22)}
+.np-box input::placeholder{color:rgba(255,255,255,.4)}
+.np-box input:focus{border-color:rgba(70,140,255,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 0 0 3px rgba(70,140,255,.25)}
 
 .np-eye{all:unset;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;
   display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;color:rgba(255,255,255,.75);
   transition:background .2s,color .2s}
-.np-eye:hover{background:rgba(255,255,255,.12);color:#fff}
+.np-eye:hover{background:rgba(255,255,255,.1);color:#fff}
 .np-eye svg{width:18px;height:18px;display:block}
 
-.np-err{position:relative;z-index:1;min-height:16px;margin:9px 2px 0;color:#ffb0b0;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.np-err{position:relative;z-index:1;min-height:16px;margin:9px 2px 0;color:#ffb0b0;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .np-row{position:relative;z-index:1;display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
 
 .np-row button{padding:9px 18px;border-radius:13px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.01em;
   color:#fff;border:1px solid rgba(255,255,255,.16);
-  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.22);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.03);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:transform .15s,box-shadow .15s,background .15s}
-.np-row button:hover{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.np-row button:hover{background:rgba(255,255,255,.08)}
 .np-row button:active{transform:scale(.96)}
 
-.np-row button[type=submit]{color:#fff;border-color:rgba(60,140,255,.6);
-  background:linear-gradient(135deg,rgba(40,130,255,.9),rgba(10,90,235,.85) 55%,rgba(50,120,255,.9));
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -6px 14px rgba(10,60,190,.4),0 6px 20px rgba(20,100,230,.5)}
-.np-row button[type=submit]:hover{background:linear-gradient(135deg,rgba(60,145,255,.95),rgba(20,100,245,.9) 55%,rgba(70,135,255,.95))}`;
+.np-row button[type=submit]{color:#fff;border-color:rgba(60,130,255,.6);
+  background:linear-gradient(135deg,rgba(40,120,255,.55),rgba(10,80,220,.5) 55%,rgba(30,110,255,.55));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -6px 14px rgba(10,60,180,.25),0 6px 18px rgba(20,90,220,.35)}
+.np-row button[type=submit]:hover{background:linear-gradient(135deg,rgba(60,140,255,.65),rgba(20,95,235,.6) 55%,rgba(45,125,255,.65))}`;
   document.head.appendChild(st);
 
   const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -232,8 +230,7 @@
     btn.style.display = 'inline';
     btn.style.marginLeft = '18px';
   }
-  // placeNear() отключён: кнопка теперь зафиксирована по координатам X=211, Y=896
-  // placeNear();
+  placeNear();
 
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
