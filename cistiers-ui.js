@@ -1,12 +1,12 @@
 (() => {
-  const CACHE_KEY = 'np_cistiers_netherite_v1';
+  const CACHE_KEY = 'np_cistiers_netherite_v3';
   const CACHE_TTL = 5 * 60 * 1000;
   const TIER_THEME = {
     1: { color: '#f2c84b', rgb: '242,200,75' },
     2: { color: '#a9d4ff', rgb: '169,212,255' },
-    3: { color: '#d99a6b', rgb: '217,154,107' },
-    4: { color: '#c8d2e1', rgb: '200,210,225' },
-    5: { color: '#8f9eb3', rgb: '143,158,179' }
+    3: { color: '#e09868', rgb: '224,152,104' },
+    4: { color: '#8fb3d9', rgb: '143,179,217' },
+    5: { color: '#9aa4b2', rgb: '154,164,178' }
   };
 
   let tiersByLower = Object.create(null);
@@ -25,8 +25,8 @@
   }
 
   function getSelectedNick() {
-    const selectedRow = document.querySelector('#lb li.selected-player[data-nick]');
-    if (selectedRow) return selectedRow.dataset.nick.trim();
+    const row = document.querySelector('#lb li.selected-player[data-nick]');
+    if (row) return row.dataset.nick.trim();
     const sr = document.querySelector('#lbSkinTitle .sr-only');
     return (sr?.textContent || document.querySelector('#lbSkinTitle')?.textContent || '').trim();
   }
@@ -34,15 +34,11 @@
   function renderSelected(explicitNick) {
     const link = document.getElementById('cistierLink');
     const badge = document.getElementById('cistierBadge');
-    const peakEl = document.getElementById('cistierPeak');
     if (!link || !badge) return;
 
     const nick = (explicitNick || getSelectedNick()).trim();
     const info = nick ? tiersByLower[nick.toLowerCase()] : null;
-    if (!nick || !info || !info.label) {
-      link.hidden = true;
-      return;
-    }
+    if (!nick || !info || !info.label) { link.hidden = true; return; }
 
     link.hidden = false;
     link.href = `https://cistiers.com/player/${encodeURIComponent(info.nick || nick)}`;
@@ -51,25 +47,13 @@
       : `CISTiers Netherite: ${info.label}`;
     link.setAttribute('aria-label', `Профиль ${nick} на CISTiers — тир ${info.label}`);
     applyTheme(link, info.tierGroup);
-
     badge.textContent = info.label;
-    if (peakEl) {
-      if (info.peakLabel && info.peakLabel !== info.label) {
-        peakEl.textContent = `· PEAK ${info.peakLabel}`;
-        peakEl.hidden = false;
-      } else {
-        peakEl.textContent = '';
-        peakEl.hidden = true;
-      }
-    }
   }
 
   async function syncNetheriteTiers(force = false) {
-    const nicks = Array.from(document.querySelectorAll('#lb li[data-nick]'))
-      .map(el => (el.dataset.nick || '').trim())
-      .filter(Boolean);
+    document.querySelectorAll('#lb .ct').forEach(el => el.remove());
+    const nicks = Array.from(document.querySelectorAll('#lb li[data-nick]')).map(el => (el.dataset.nick || '').trim()).filter(Boolean);
     if (!nicks.length) return;
-
     renderSelected();
 
     const key = nicks.map(n => n.toLowerCase()).join(',');
