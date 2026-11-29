@@ -1,5 +1,5 @@
 (() => {
-  const CACHE_KEY = 'np_cistiers_netherite_v3';
+  const CACHE_KEY = 'np_cistiers_netherite_v4';
   const CACHE_TTL = 5 * 60 * 1000;
   const TIER_THEME = {
     1: { color: '#f2c84b', rgb: '242,200,75' },
@@ -11,14 +11,17 @@
 
   let tiersByLower = Object.create(null);
   let lastQueriedKey = '';
+  let loadedOnce = false;
 
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && Date.now() - cached.ts < CACHE_TTL && cached.players) tiersByLower = cached.players;
+    if (cached && Date.now() - cached.ts < CACHE_TTL && cached.players) {
+      tiersByLower = cached.players;
+      loadedOnce = true;
+    }
   } catch (_) {}
 
   function applyTheme(el, group) {
-    if (!el) return;
     const t = TIER_THEME[group] || TIER_THEME[4];
     el.style.setProperty('--tier-color', t.color);
     el.style.setProperty('--tier-rgb', t.rgb);
@@ -37,17 +40,31 @@
     if (!link || !badge) return;
 
     const nick = (explicitNick || getSelectedNick()).trim();
-    const info = nick ? tiersByLower[nick.toLowerCase()] : null;
-    if (!nick || !info || !info.label) { link.hidden = true; return; }
+    if (!nick) return;
+
+    const key = nick.toLowerCase();
+    const hasEntry = Object.prototype.hasOwnProperty.call(tiersByLower, key);
+    const info = hasEntry ? tiersByLower[key] : null;
 
     link.hidden = false;
-    link.href = `https://cistiers.com/player/${encodeURIComponent(info.nick || nick)}`;
-    link.title = info.peakLabel && info.peakLabel !== info.label
-      ? `CISTiers Netherite: ${info.label} (Пик: ${info.peakLabel})`
-      : `CISTiers Netherite: ${info.label}`;
-    link.setAttribute('aria-label', `Профиль ${nick} на CISTiers — тир ${info.label}`);
-    applyTheme(link, info.tierGroup);
-    badge.textContent = info.label;
+    link.href = `https://cistiers.com/player/${encodeURIComponent(info?.nick || nick)}`;
+
+    if (info && info.label) {
+      link.classList.remove('is-empty');
+      applyTheme(link, info.tierGroup);
+      badge.textContent = info.label;
+      link.title = info.peakLabel && info.peakLabel !== info.label
+        ? `CISTiers Netherite: ${info.label} (Пик: ${info.peakLabel})`
+        : `CISTiers Netherite: ${info.label}`;
+      link.setAttribute('aria-label', `Профиль ${nick} на CISTiers — тир ${info.label}`);
+    } else {
+      link.classList.add('is-empty');
+      link.style.setProperty('--tier-color', '#7d8796');
+      link.style.setProperty('--tier-rgb', '125,135,150');
+      badge.textContent = loadedOnce || hasEntry ? 'пусто' : '...';
+      link.title = `Открыть профиль ${nick} на CISTiers`;
+      link.setAttribute('aria-label', `Профиль ${nick} на CISTiers — тир отсутствует`);
+    }
   }
 
   async function syncNetheriteTiers(force = false) {
@@ -66,9 +83,13 @@
       const data = await res.json();
       if (!data?.ok || !data.players) return;
       tiersByLower = { ...tiersByLower, ...data.players };
+      loadedOnce = true;
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), players: tiersByLower })); } catch (_) {}
       renderSelected();
-    } catch (_) {}
+    } catch (_) {
+      loadedOnce = true;
+      renderSelected();
+    }
   }
 
   window.addEventListener('np:select', e => renderSelected(e.detail?.nick));
