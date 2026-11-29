@@ -48,26 +48,18 @@
   }
 
   function renderSource(s, nick) {
-    const link = document.getElementById(s.linkId);
-    const badge = document.getElementById(s.badgeId);
+    const link = document.getElementById(s.linkId), badge = document.getElementById(s.badgeId);
     if (!link || !badge || !nick) return;
-
-    const key = nick.toLowerCase();
-    const hasEntry = Object.prototype.hasOwnProperty.call(s.map, key);
-    const info = hasEntry ? s.map[key] : null;
-
+    const key = nick.toLowerCase(), hasEntry = Object.prototype.hasOwnProperty.call(s.map, key), info = hasEntry ? s.map[key] : null;
     link.hidden = false;
     link.href = s.profileUrl(info?.nick || nick);
-
     if (info && info.label) {
       const t = TIER_THEME[info.tierGroup] || TIER_THEME[4];
       link.classList.remove('is-empty');
       link.style.setProperty('--tier-color', t.color);
       link.style.setProperty('--tier-rgb', t.rgb);
       badge.textContent = info.label;
-      link.title = info.peakLabel && info.peakLabel !== info.label
-        ? `${s.titlePrefix}: ${info.label} (Пик: ${info.peakLabel})`
-        : `${s.titlePrefix}: ${info.label}`;
+      link.title = info.peakLabel && info.peakLabel !== info.label ? `${s.titlePrefix}: ${info.label} (Пик: ${info.peakLabel})` : `${s.titlePrefix}: ${info.label}`;
       link.setAttribute('aria-label', `${s.titlePrefix} ${nick}: ${info.label}`);
     } else {
       link.classList.add('is-empty');
@@ -95,14 +87,10 @@
       if (!res.ok) throw 0;
       const data = await res.json();
       if (!data?.ok || !data.players) throw 0;
-      s.map = { ...s.map, ...data.players };
-      s.loaded = true;
+      s.map = { ...s.map, ...data.players }; s.loaded = true;
       try { localStorage.setItem(s.cacheKey, JSON.stringify({ ts: Date.now(), players: s.map })); } catch (_) {}
       renderSelected();
-    } catch (_) {
-      s.loaded = true;
-      renderSelected();
-    }
+    } catch (_) { s.loaded = true; renderSelected(); }
   }
 
   function syncAll(force = false) {
