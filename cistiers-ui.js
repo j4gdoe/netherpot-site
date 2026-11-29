@@ -31,55 +31,45 @@
     return (sr?.textContent || document.querySelector('#lbSkinTitle')?.textContent || '').trim();
   }
 
-  function renderRoster() {
-    document.querySelectorAll('#lb li[data-nick]').forEach(row => {
-      const nick = (row.dataset.nick || '').trim().toLowerCase();
-      const info = tiersByLower[nick] || null;
-      let slot = row.querySelector('.ct');
-      if (!slot) {
-        slot = document.createElement('span');
-        slot.className = 'ct';
-        const rk = row.querySelector('.rk');
-        if (rk) row.insertBefore(slot, rk);
-        else row.appendChild(slot);
-      }
-      if (info && info.label) {
-        slot.textContent = info.label;
-        slot.hidden = false;
-        applyTheme(slot, info.tierGroup);
-        slot.title = info.peakLabel ? `Netherite: ${info.label} (Пик: ${info.peakLabel})` : `Netherite: ${info.label}`;
-      } else {
-        slot.textContent = '';
-        slot.hidden = true;
-      }
-    });
-  }
-
   function renderSelected(explicitNick) {
     const link = document.getElementById('cistierLink');
     const badge = document.getElementById('cistierBadge');
-    const meta = document.getElementById('cistierMeta');
-    if (!link || !badge || !meta) return;
+    const peakEl = document.getElementById('cistierPeak');
+    if (!link || !badge) return;
 
     const nick = (explicitNick || getSelectedNick()).trim();
     const info = nick ? tiersByLower[nick.toLowerCase()] : null;
-    if (!nick || !info || !info.label) { link.hidden = true; return; }
+    if (!nick || !info || !info.label) {
+      link.hidden = true;
+      return;
+    }
 
     link.hidden = false;
     link.href = `https://cistiers.com/player/${encodeURIComponent(info.nick || nick)}`;
-    link.setAttribute('aria-label', `Профиль ${nick} на CISTiers (${info.label})`);
+    link.title = info.peakLabel && info.peakLabel !== info.label
+      ? `CISTiers Netherite: ${info.label} (Пик: ${info.peakLabel})`
+      : `CISTiers Netherite: ${info.label}`;
+    link.setAttribute('aria-label', `Профиль ${nick} на CISTiers — тир ${info.label}`);
     applyTheme(link, info.tierGroup);
 
     badge.textContent = info.label;
-    if (info.peakLabel && info.peakLabel !== info.label) meta.textContent = `PEAK ${info.peakLabel} · NETHERITE ↗`;
-    else if (info.retired) meta.textContent = 'RETIRED · NETHERITE ↗';
-    else meta.textContent = 'CISTIERS · NETHERITE ↗';
+    if (peakEl) {
+      if (info.peakLabel && info.peakLabel !== info.label) {
+        peakEl.textContent = `· PEAK ${info.peakLabel}`;
+        peakEl.hidden = false;
+      } else {
+        peakEl.textContent = '';
+        peakEl.hidden = true;
+      }
+    }
   }
 
   async function syncNetheriteTiers(force = false) {
-    const nicks = Array.from(document.querySelectorAll('#lb li[data-nick]')).map(el => (el.dataset.nick || '').trim()).filter(Boolean);
+    const nicks = Array.from(document.querySelectorAll('#lb li[data-nick]'))
+      .map(el => (el.dataset.nick || '').trim())
+      .filter(Boolean);
     if (!nicks.length) return;
-    renderRoster();
+
     renderSelected();
 
     const key = nicks.map(n => n.toLowerCase()).join(',');
@@ -93,7 +83,6 @@
       if (!data?.ok || !data.players) return;
       tiersByLower = { ...tiersByLower, ...data.players };
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), players: tiersByLower })); } catch (_) {}
-      renderRoster();
       renderSelected();
     } catch (_) {}
   }
