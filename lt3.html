@@ -57,14 +57,13 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 .profile-divider{width:100%;height:1px;background:rgba(255,255,255,.07);margin:22px 0}
 .profile-nav{display:flex;align-items:center;gap:14px}
 .nav-link{position:relative;display:inline-flex;align-items:center;gap:7px;padding-bottom:4px;font:500 14px/1 var(--sans);color:#A1A1AA;transition:color .2s ease;white-space:nowrap}
-.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--link-accent,currentColor);transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .nav-link:hover{color:#FFFFFF}
 .nav-link:hover::after{transform:scaleX(1)}
 .nav-link[hidden]{display:none}
 .nav-link svg{width:16px;height:16px;flex-shrink:0;opacity:.85;transition:opacity .2s ease}
 #cistierLink svg{width:18px;height:18px}
-#mytierLink .mytier-logo{width:18px;height:18px;border-radius:3px;object-fit:contain;flex-shrink:0;display:block;background:#000000;border:1px solid rgba(255,255,255,0.16);opacity:.92;transition:opacity .2s ease}
-#mytierLink:hover .mytier-logo{opacity:1}
+#mytierLink svg{width:16px;height:16px}
 #namemcLink::after{display:none}
 #namemcLink svg{width:18px;height:18px;border-radius:3px;opacity:.92;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease}
 #namemcLink:hover svg{transform:translateY(-2.5px)}
@@ -158,7 +157,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
       </a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a class="nav-link cistier-link is-empty" id="mytierLink" href="https://mytiers.ru/?player=whyletmodia" target="_blank" rel="noopener noreferrer" aria-label="MyTiers" title="MyTiers">
-        <img class="mytier-logo" src="mytiers-logo.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/mytiers-logo.png';}" alt="" width="18" height="18" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span class="cistier-tier" id="mytierBadge"></span>
       </a>
       <a class="nav-link namemc-right" id="namemcLink" href="https://namemc.com/profile/whyletmodia.1" target="_blank" rel="noopener noreferrer">
@@ -502,21 +501,6 @@ initSideRays();
 (function(){
   "use strict";
   var CYRILLIC="АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩ0123456789/—",LATIN="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_",DIGITS="0123456789#";
-  var TIER_COLORS={HT1:"#E8BA3A",LT1:"#D5B355",HT2:"#C4D3E7",LT2:"#A0A7B2",HT3:"#F89F5A",LT3:"#C67B42",HT4:"#B1749A",LT4:"#7E7296",HT5:"#8F82A8",LT5:"#7E7296"};
-  function tierColor(txt){
-    var s=String(txt||"").toUpperCase().trim();
-    if(!s)return "";
-    if(/\bR[- ]?(HT|LT)[1-5]\b|RETIRED|\bRET\b/.test(s))return "#A2D6FF";
-    var m=s.match(/(HT|LT)\s*([1-5])/);
-    if(m)return TIER_COLORS[m[1]+m[2]]||"";
-    return "";
-  }
-  function applyTierColor(el,txt){
-    var col=tierColor(txt);
-    el.style.color=col||"";
-    var lnk=el.closest&&el.closest(".nav-link");
-    if(lnk){if(col)lnk.style.setProperty("--link-accent",col);else lnk.style.removeProperty("--link-accent");}
-  }
   function mixHash(a,b){var h=Math.imul(a+1,0x9e3779b1)^Math.imul(b+1,0x85ebca77);h=Math.imul(h^(h>>>15),0xc2b2ae3d);return(h^(h>>>16))>>>0;}
   function pickGlyphs(target){if(/[А-Яа-яЁё]/.test(target))return CYRILLIC;if(/^[0-9#\s]+$/.test(target))return DIGITS;return LATIN;}
   function decodeFrame(target,progress,step,direction,glyphSet,normOverride){
@@ -584,14 +568,13 @@ initSideRays();
     var el=document.getElementById(id);
     if(!el)return;
     el._expectedText=el.textContent;
-    if(el.textContent.trim()){applyTierColor(el,el.textContent);run(el,900,"ltr");}
+    if(el.textContent.trim())run(el,900,"ltr");
     new MutationObserver(function(){
       var cur=el.textContent;
       if(cur===el._expectedText)return;
       cancelAnimationFrame(el._raf||0);
-      if(!cur.trim()){el._expectedText=cur;applyTierColor(el,"");return;}
+      if(!cur.trim()){el._expectedText=cur;return;}
       el._expectedText=cur;
-      applyTierColor(el,cur);
       run(el,900,"ltr");
     }).observe(el,{childList:true,characterData:true,subtree:true});
   }
