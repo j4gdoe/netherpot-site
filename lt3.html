@@ -77,9 +77,11 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 .showcase-roster{position:absolute;z-index:8;right:3.8%;top:50%;transform:translateY(-50%);width:190px;pointer-events:none}
 .showcase-roster .lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .showcase-roster .lb li{display:inline-flex;align-items:center;justify-content:flex-end;width:fit-content;gap:0;padding:6px 0;pointer-events:none;transition:transform .22s ease}
+.showcase-roster .lb li>*,.showcase-roster button,.showcase-roster input{pointer-events:auto}
+.showcase-roster button{cursor:pointer}
 .showcase-roster .lb li .nm{font:500 12px var(--mono);color:rgba(250,250,250,.38);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;transition:color .22s ease}
 .showcase-roster .lb li .rk{font:500 11px var(--mono);color:rgba(250,250,250,.28);min-width:20px;padding-left:12px;text-align:right;pointer-events:auto;cursor:pointer;transition:color .22s ease}
-.showcase-roster .lb li:hover{transform:translateX(-4px)}
+.showcase-roster .lb li:has(.nm:hover,.rk:hover){transform:translateX(-4px)}
 .showcase-roster .lb li::after{content:"";display:block;width:0;height:1px;margin-left:0;background:var(--accent);transition:width .28s cubic-bezier(.22,1,.36,1),margin-left .28s cubic-bezier(.22,1,.36,1)}
 .showcase-roster .lb li.selected-player .nm,.showcase-roster .lb li.selected-player .rk{color:#FAFAFA;font-weight:600}
 .showcase-roster .lb li.selected-player::after{width:18px;margin-left:12px}
