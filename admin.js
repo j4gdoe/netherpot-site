@@ -1,9 +1,6 @@
 (() => {
   const KEY = 'np_admin_token', $ = (s, r = document) => r.querySelector(s);
   const tok = () => sessionStorage.getItem(KEY) || '';
-  // Определяем раздел по адресу страницы. Без привязки к .html —
-  // в vercel.json включён cleanUrls, так что в адресе расширения нет
-  // (overall.html открывается как /overall).
   const board = () => {
     if (/overall/.test(location.pathname)) return 'overall';
     if (/lt3/.test(location.pathname)) return 'lt3';
@@ -14,10 +11,9 @@
   st.textContent = `
 #npBtn{all:unset;position:fixed;left:12px;bottom:12px;z-index:99999;font:600 .62rem/1 var(--mono,ui-monospace,Menlo,Consolas,monospace);letter-spacing:.09em;text-transform:uppercase;color:#748198;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85;transition:color .2s,opacity .2s}
 #npBtn:hover{color:#fff;opacity:1}
-.np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer;pointer-events:auto}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 
-/* === iOS Transparent Liquid Glass Dialog === */
 .np-ov{
   position:fixed;inset:0;z-index:100000;
   display:flex;align-items:center;justify-content:center;padding:20px;
@@ -52,7 +48,6 @@
 .np-ov.np-open .np-box{transform:scale(1) translateY(0);opacity:1}
 .np-ov.np-closing .np-box{transform:scale(.94) translateY(6px);opacity:0;transition:transform .18s ease,opacity .18s ease}
 
-/* Тонкая преломляющая кромка прозрачного стекла */
 .np-box::before{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
   background:linear-gradient(142deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,.03) 64%,rgba(255,255,255,.26) 100%);
@@ -151,7 +146,6 @@
 .np-row button[type=submit]:hover{filter:brightness(1.07)}`;
   document.head.appendChild(st);
 
-  // Диалог: onSubmit(value) -> строка с ошибкой (остаёмся в окне) или falsy (закрыть)
   function dialog({ title, type = 'text', value = '', max, onSubmit }) {
     const ov = document.createElement('div');
     ov.className = 'np-ov';
@@ -234,10 +228,6 @@
     }
   }
 
-  // Страница читает список игроков из localStorage (см. np_cache в самом
-  // HTML) и обновляет его в фоне с таймаутом, чтобы не виснуть при
-  // недоступной базе. После сохранения правим тот же кэш на лету — иначе
-  // сам админ увидит свежие данные только через одну лишнюю перезагрузку.
   function patchCache(mut) {
     let cache;
     try { cache = JSON.parse(localStorage.getItem('np_cache') || '{}') || {}; } catch (e) { cache = {}; }
@@ -313,10 +303,6 @@
   function sync() { btn.textContent = tok() ? 'EXIT' : 'ADMIN'; decorate(); }
   btn.onclick = () => { if (tok()) { sessionStorage.removeItem(KEY); sync(); } else login(); };
 
-  // Если на странице есть подпись "MADE BY VIVIENN" — кнопка становится
-  // её частью (вставляется внутрь того же блока сразу после текста), чтобы
-  // браузер сам выровнял их по одной строке и одной базовой линии, без
-  // ручного подбора координат.
   function placeNear() {
     const credit = $('.home-credit');
     if (!credit || btn.parentElement === credit) return;

@@ -182,7 +182,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 </div>
 <script>
 window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
-(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);fetch('/api/players',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{}).finally(()=>clearTimeout(timer));})();
+window.__NP_READY=(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);return fetch('/api/players',{cache:'no-store',signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window.__NP=d;try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}return d;}).catch(()=>window.__NP).finally(()=>clearTimeout(timer));})();
 </script>
 <script>
 "use strict";
@@ -250,7 +250,7 @@ function initSideRays(){
 }
 initSideRays();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.2.0/bundles/skinview3d.bundle.js"></script>
+<script src="/skinview3d.bundle.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -407,9 +407,9 @@ initSideRays();
   };
 
   let selectedNick = '', prevIndex = -1, loadToken = 0;
-  async function selectPlayer(row) {
+  async function selectPlayer(row, force = false) {
     const nick = (row?.dataset?.nick || '').trim();
-    if (!nick || nick.toLowerCase() === selectedNick.toLowerCase()) return;
+    if (!nick || (!force && nick.toLowerCase() === selectedNick.toLowerCase())) return;
     selectedNick = nick;
     window.dispatchEvent(new CustomEvent('np:select', { detail: { nick } }));
     const token = ++loadToken; status.textContent = '';
@@ -495,6 +495,42 @@ initSideRays();
     const next = Math.max(0, Math.min(rows.length - 1, prevIndex + step));
     if (next !== prevIndex) selectPlayer(rows[next]);
   });
+
+  function syncRosterFromApi(data) {
+    const fresh = data && Array.isArray(data.lt3) ? data.lt3 : null;
+    const freshUpd = data && data.updated && data.updated.lt3;
+    if (updVal && freshUpd) {
+      cancelAnimationFrame(updVal._raf || 0);
+      updVal._expectedText = freshUpd;
+      updVal.textContent = freshUpd;
+    }
+    if (!fresh || !fresh.length) return;
+    const rows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const changed = fresh.length !== rows.length || fresh.some((n, i) => rows[i]?.dataset?.nick !== n);
+    if (!changed) return;
+    const activeIdx = Math.max(0, prevIndex);
+    if (rows.length === fresh.length) {
+      fresh.forEach((n, i) => {
+        const row = rows[i];
+        row.dataset.nick = n;
+        row.dataset.displayNick = n;
+        row.dataset.profile = `${n}.1`;
+        row.setAttribute('aria-label', `Открыть скин игрока ${n}`);
+        const nm = row.querySelector('.nm');
+        if (nm) { cancelAnimationFrame(nm._raf || 0); nm._expectedText = n; nm.textContent = n; }
+      });
+    } else {
+      list.innerHTML = fresh.map((n, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        return `<li class="player-row" data-nick="${n}" data-display-nick="${n}" data-profile="${n}.1" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="nm">${n}</span><span class="rk">${num}</span></li>`;
+      }).join('');
+    }
+    fresh.forEach(n => { const url = minotarSkinUrl(n); const img = new Image(); img.decoding = 'async'; img.src = url; getCachedSkinSource(url).catch(() => {}); });
+    const newRows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const targetRow = newRows[Math.min(activeIdx, newRows.length - 1)];
+    if (targetRow) selectPlayer(targetRow, true);
+  }
+  if (window.__NP_READY) window.__NP_READY.then(syncRosterFromApi);
 
   const first = list.querySelector('li[data-nick]');
   if (first) selectPlayer(first);

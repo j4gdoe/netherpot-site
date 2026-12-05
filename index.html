@@ -384,5 +384,8 @@ initSideRays();
   });
 })();
 </script>
+<script>
+fetch('/api/players',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d)try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
+</script>
 </body>
 </html>

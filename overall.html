@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TOP 10 OVERALL — C.I.S</title>
-<meta name="description" content="Лидерборд Top 10 Overall игроков C.I.S.">
+<meta name="description" content="Лидерборд Top 10 OVERALL игроков C.I.S.">
 <meta name="color-scheme" content="dark">
 <script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,9 +77,11 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 .showcase-roster{position:absolute;z-index:8;right:3.8%;top:50%;transform:translateY(-50%);width:190px;pointer-events:none}
 .showcase-roster .lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .showcase-roster .lb li{display:inline-flex;align-items:center;justify-content:flex-end;width:fit-content;gap:0;padding:6px 0;pointer-events:none;transition:transform .22s ease}
+.showcase-roster .lb li>*,.showcase-roster button,.showcase-roster input{pointer-events:auto}
+.showcase-roster button{cursor:pointer}
 .showcase-roster .lb li .nm{font:500 12px var(--mono);color:rgba(250,250,250,.38);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;transition:color .22s ease}
 .showcase-roster .lb li .rk{font:500 11px var(--mono);color:rgba(250,250,250,.28);min-width:20px;padding-left:12px;text-align:right;pointer-events:auto;cursor:pointer;transition:color .22s ease}
-.showcase-roster .lb li:hover{transform:translateX(-4px)}
+.showcase-roster .lb li:has(.nm:hover,.rk:hover){transform:translateX(-4px)}
 .showcase-roster .lb li::after{content:"";display:block;width:0;height:1px;margin-left:0;background:var(--accent);transition:width .28s cubic-bezier(.22,1,.36,1),margin-left .28s cubic-bezier(.22,1,.36,1)}
 .showcase-roster .lb li.selected-player .nm,.showcase-roster .lb li.selected-player .rk{color:#FAFAFA;font-weight:600}
 .showcase-roster .lb li.selected-player::after{width:18px;margin-left:12px}
@@ -180,7 +182,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 </div>
 <script>
 window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
-(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);fetch('/api/players',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{}).finally(()=>clearTimeout(timer));})();
+window.__NP_READY=(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);return fetch('/api/players',{cache:'no-store',signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window.__NP=d;try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}return d;}).catch(()=>window.__NP).finally(()=>clearTimeout(timer));})();
 </script>
 <script>
 "use strict";
@@ -248,7 +250,7 @@ function initSideRays(){
 }
 initSideRays();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.2.0/bundles/skinview3d.bundle.js"></script>
+<script src="/skinview3d.bundle.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -405,9 +407,9 @@ initSideRays();
   };
 
   let selectedNick = '', prevIndex = -1, loadToken = 0;
-  async function selectPlayer(row) {
+  async function selectPlayer(row, force = false) {
     const nick = (row?.dataset?.nick || '').trim();
-    if (!nick || nick.toLowerCase() === selectedNick.toLowerCase()) return;
+    if (!nick || (!force && nick.toLowerCase() === selectedNick.toLowerCase())) return;
     selectedNick = nick;
     window.dispatchEvent(new CustomEvent('np:select', { detail: { nick } }));
     const token = ++loadToken; status.textContent = '';
@@ -493,6 +495,42 @@ initSideRays();
     const next = Math.max(0, Math.min(rows.length - 1, prevIndex + step));
     if (next !== prevIndex) selectPlayer(rows[next]);
   });
+
+  function syncRosterFromApi(data) {
+    const fresh = data && Array.isArray(data.overall) ? data.overall : null;
+    const freshUpd = data && data.updated && data.updated.overall;
+    if (updVal && freshUpd) {
+      cancelAnimationFrame(updVal._raf || 0);
+      updVal._expectedText = freshUpd;
+      updVal.textContent = freshUpd;
+    }
+    if (!fresh || !fresh.length) return;
+    const rows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const changed = fresh.length !== rows.length || fresh.some((n, i) => rows[i]?.dataset?.nick !== n);
+    if (!changed) return;
+    const activeIdx = Math.max(0, prevIndex);
+    if (rows.length === fresh.length) {
+      fresh.forEach((n, i) => {
+        const row = rows[i];
+        row.dataset.nick = n;
+        row.dataset.displayNick = n;
+        row.dataset.profile = `${n}.1`;
+        row.setAttribute('aria-label', `Открыть скин игрока ${n}`);
+        const nm = row.querySelector('.nm');
+        if (nm) { cancelAnimationFrame(nm._raf || 0); nm._expectedText = n; nm.textContent = n; }
+      });
+    } else {
+      list.innerHTML = fresh.map((n, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        return `<li class="player-row" data-nick="${n}" data-display-nick="${n}" data-profile="${n}.1" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="nm">${n}</span><span class="rk">${num}</span></li>`;
+      }).join('');
+    }
+    fresh.forEach(n => { const url = minotarSkinUrl(n); const img = new Image(); img.decoding = 'async'; img.src = url; getCachedSkinSource(url).catch(() => {}); });
+    const newRows = Array.from(list.querySelectorAll('li[data-nick]'));
+    const targetRow = newRows[Math.min(activeIdx, newRows.length - 1)];
+    if (targetRow) selectPlayer(targetRow, true);
+  }
+  if (window.__NP_READY) window.__NP_READY.then(syncRosterFromApi);
 
   const first = list.querySelector('li[data-nick]');
   if (first) selectPlayer(first);
