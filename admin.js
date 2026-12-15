@@ -428,7 +428,7 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   function login() {
     showTopNotification({
       message: 'Авторизация доступна только для стаффа',
-      subtitle: 'Не пытайтесь войти, если вы не часть стаффа',
+      subtitle: 'Обычным игрокам вход закрыт',
       actionLabel: 'Перейти',
       onAction: () => {
         location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
@@ -553,7 +553,7 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   if (authErr) {
     const msgs = {
       denied: { message: 'Авторизация отменена', subtitle: 'Вход через Discord был прерван' },
-      not_admin: { message: 'Доступ запрещен', subtitle: 'Ты не в списке стаффа' },
+      not_admin: { message: 'Доступ запрещен', subtitle: 'Тебя нет в списке стаффа' },
       expired: { message: 'Время входа истекло', subtitle: 'Попробуй авторизоваться заново' },
       invalid_state: { message: 'Ошибка проверки безопасности', subtitle: 'Попробуй авторизоваться заново' },
       config: { message: 'Ошибка конфигурации', subtitle: 'Не настроены переменные окружения Discord OAuth' },
