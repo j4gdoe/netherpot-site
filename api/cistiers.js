@@ -26,7 +26,8 @@ async function getConfig() {
       const kits = Array.isArray(json?.tierlists) ? json.tierlists : [];
       const nk = kits.find(k => String(k?.name || '').toLowerCase() === 'netherite') || null;
       const urls = [...(json?.tiertagger?.dump_with_peaks_urls || []), ...(json?.tiertagger?.dump_urls || []), '/api/dump-with-peaks']
-        .filter(Boolean).map(u => new URL(u, CISTIERS_ORIGIN).toString());
+        .filter(Boolean).map(u => new URL(u, CISTIERS_ORIGIN))
+        .filter(u => u.origin === CISTIERS_ORIGIN).map(String);
       configCache = {
         dumpUrls: [...new Set(urls)],
         refreshMs: Math.max(300, Number(json?.tiertagger?.refresh_interval_seconds) || 300) * 1000,
@@ -64,6 +65,7 @@ async function getIndex() {
   const now = Date.now();
   if (indexCache && (now < indexExpiresAt || now < retryAfterUntil)) return indexCache;
   if (inflightIndex) return inflightIndex;
+  if (now < retryAfterUntil) throw new Error('upstream_backoff');
   inflightIndex = (async () => {
     const cfg = await getConfig();
     for (const url of cfg.dumpUrls) {
@@ -81,6 +83,7 @@ async function getIndex() {
         return indexCache;
       } catch (_) {}
     }
+    retryAfterUntil = Math.max(retryAfterUntil, Date.now() + 30000);
     if (indexCache) return indexCache;
     throw new Error('CISTiers upstream unavailable');
   })();
@@ -88,7 +91,7 @@ async function getIndex() {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS'); res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS'); res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'Method not allowed' });
   try {
@@ -106,6 +109,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, kit: 'netherite', players: filtered.slice(0, limit), total_matched: filtered.length, meta: index.meta });
   } catch (err) {
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(502).json({ ok: false, error: err?.message || 'Failed to fetch CISTiers data' });
+    return res.status(502).json({ ok: false, error: 'Failed to fetch CISTiers data' });
   }
 }

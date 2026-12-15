@@ -19,15 +19,21 @@ async function redis(cmd) {
   } finally { clearTimeout(t); }
 }
 
-const secret = () => process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || '';
-const sign = p => crypto.createHmac('sha256', secret()).update(p).digest('base64url');
+// Ключ подписи: случайный ADMIN_SECRET + пароль. Смена любого из них отзывает все токены,
+// а по перехваченному токену пароль не подобрать.
+function signingKey() {
+  const s = process.env.ADMIN_SECRET || '', pw = process.env.ADMIN_PASSWORD || '';
+  if (s.length < 32 || !pw) return null;
+  return crypto.createHmac('sha256', s).update(pw).digest();
+}
+const sign = p => crypto.createHmac('sha256', signingKey()).update(p).digest('base64url');
 
 function makeToken() {
-  const p = Buffer.from(JSON.stringify({ exp: Date.now() + 12 * 3600e3 })).toString('base64url');
+  const p = Buffer.from(JSON.stringify({ exp: Date.now() + 2 * 3600e3 })).toString('base64url');
   return p + '.' + sign(p);
 }
 function checkToken(t) {
-  if (!secret() || !t) return false;
+  if (!signingKey() || !t) return false;
   const [p, s] = String(t).split('.');
   if (!p || !s) return false;
   const a = Buffer.from(s), b = Buffer.from(sign(p));
@@ -36,7 +42,7 @@ function checkToken(t) {
 }
 
 module.exports = {
-  redis, makeToken, checkToken,
+  redis, makeToken, checkToken, signingKey,
   BOARDS: ['home', 'overall', 'lt3'],
   NICK: /^[A-Za-z0-9_]{3,16}$/,
   UPDATED: /^[A-Za-zА-Яа-яЁё0-9 .,:()\-]{1,40}$/,

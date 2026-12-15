@@ -3,7 +3,7 @@ const USER_AGENT = 'NethPotCIS-Site/1.0';
 const TIER_ORDER = ['ht1', 'lt1', 'ht2', 'lt2', 'ht3', 'lt3', 'ht4', 'lt4', 'ht5', 'lt5'];
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
-let indexCache = null, indexExpiresAt = 0, lastEtag = null, inflight = null;
+let indexCache = null, indexExpiresAt = 0, lastEtag = null, inflight = null, failedUntil = 0;
 
 function buildIndex(playersArr) {
   const orderMap = new Map(TIER_ORDER.map((t, i) => [t, i]));
@@ -57,6 +57,7 @@ async function getIndex() {
   const now = Date.now();
   if (indexCache && now < indexExpiresAt) return indexCache;
   if (inflight) return inflight;
+  if (now < failedUntil) { if (indexCache) return indexCache; throw new Error('upstream_backoff'); }
 
   inflight = (async () => {
     const ctrl = new AbortController();
@@ -82,6 +83,7 @@ async function getIndex() {
       indexExpiresAt = Date.now() + CACHE_TTL_MS;
       return indexCache;
     } catch (err) {
+      failedUntil = Date.now() + 30000;
       if (indexCache) return indexCache;
       throw err;
     } finally {
@@ -93,7 +95,6 @@ async function getIndex() {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -120,6 +121,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, kit: 'netherpot', players: filtered.slice(0, limit), total_matched: filtered.length, meta: index.meta });
   } catch (err) {
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(502).json({ ok: false, error: err?.message || 'Failed to fetch MyTiers data' });
+    return res.status(502).json({ ok: false, error: 'Failed to fetch MyTiers data' });
   }
 }

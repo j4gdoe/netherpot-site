@@ -254,7 +254,8 @@ initSideRays();
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const PL = (window.__NP && window.__NP.lt3) || ['whyletmodia', 'iamprettycatgirl', 'Md_Biswas', 'ceilingxgod', 'iJelis', '9I_CMEPTb', 'Jorik', '1tzParadise', 'apeiraphobia', 'sodiumsulp'];
+  const okNick = n => typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n);
+  const PL = [].concat((window.__NP && window.__NP.lt3) || ['whyletmodia', 'iamprettycatgirl', 'Md_Biswas', 'ceilingxgod', 'iJelis', '9I_CMEPTb', 'Jorik', '1tzParadise', 'apeiraphobia', 'sodiumsulp']).filter(okNick);
   const updVal = $('#updVal');
   if (updVal && window.__NP && window.__NP.updated && window.__NP.updated.lt3) updVal.textContent = window.__NP.updated.lt3;
 
@@ -497,7 +498,7 @@ initSideRays();
   });
 
   function syncRosterFromApi(data) {
-    const fresh = data && Array.isArray(data.lt3) ? data.lt3 : null;
+    const fresh = data && Array.isArray(data.lt3) ? data.lt3.filter(okNick) : null;
     const freshUpd = data && data.updated && data.updated.lt3;
     if (updVal && freshUpd) {
       cancelAnimationFrame(updVal._raf || 0);

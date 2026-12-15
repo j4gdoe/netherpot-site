@@ -1,22 +1,37 @@
 const { redis, checkToken, BOARDS, NICK, UPDATED, KEY } = require('./_lib');
 
+let cache = null, cacheUntil = 0;
+
+// Отдаём только то, что проходит те же проверки, что и при записи
+function clean(d) {
+  const out = {};
+  for (const b of BOARDS) {
+    if (Array.isArray(d && d[b])) out[b] = d[b].filter(n => typeof n === 'string' && NICK.test(n)).slice(0, 30);
+    const u = d && d.updated && d.updated[b];
+    if (typeof u === 'string' && UPDATED.test(u)) (out.updated = out.updated || {})[b] = u;
+  }
+  return out;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'GET') {
-    let data = null;
-    try { const raw = await redis(['GET', KEY]); data = raw ? JSON.parse(raw) : null; } catch (e) {}
-    if (req.query && req.query.js) {
-      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-      return res.status(200).send('window.__NP=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';');
+    // 5 секунд кэша в памяти, чтобы поток запросов не съел квоту Redis
+    if (!cache || Date.now() >= cacheUntil) {
+      try { const raw = await redis(['GET', KEY]); cache = clean(raw ? JSON.parse(raw) : {}); }
+      catch (e) { cache = cache || {}; }
+      cacheUntil = Date.now() + 5000;
     }
-    return res.status(200).json(data || {});
+    return res.status(200).json(cache);
   }
 
   if (req.method === 'POST') {
     const t = (req.headers.authorization || '').replace(/^Bearer /, '');
     if (!checkToken(t)) return res.status(401).json({ error: 'unauthorized' });
-    const { board, players, updated } = req.body || {};
+    let body;
+    try { body = req.body; } catch (e) {}
+    const { board, players, updated } = body || {};
     if (!BOARDS.includes(board)) return res.status(400).json({ error: 'Неверный раздел' });
 
     const hasPlayers = players !== undefined, hasUpdated = updated !== undefined;
@@ -35,6 +50,7 @@ module.exports = async (req, res) => {
       if (hasPlayers) cur[board] = players;
       if (hasUpdated) { cur.updated = cur.updated || {}; cur.updated[board] = updated; }
       await redis(['SET', KEY, JSON.stringify(cur)]);
+      cacheUntil = 0;
       return res.status(200).json({ ok: true });
     } catch (e) {
       return res.status(500).json({ error: 'Хранилище не подключено или недоступно' });
