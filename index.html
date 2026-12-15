@@ -385,7 +385,7 @@ initSideRays();
 })();
 </script>
 <script>
-fetch('/api/players',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d)try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
+fetch('/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
 </script>
 </body>
 </html>
