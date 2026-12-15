@@ -428,7 +428,7 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   function login() {
     showTopNotification({
       message: 'Авторизация доступна только для стаффа',
-      subtitle: 'Обычным игрокам вход закрыт',
+      subtitle: 'Не пытайся войти, если ты не стафф',
       actionLabel: 'Перейти',
       onAction: () => {
         location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
