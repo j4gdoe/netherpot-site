@@ -66,7 +66,7 @@ async function getIndex() {
       const headers = { 'User-Agent': USER_AGENT, 'Accept': 'application/json' };
       if (lastEtag) headers['If-None-Match'] = lastEtag;
 
-      const res = await fetch(MYTIERS_URL, { method: 'GET', headers, signal: ctrl.signal });
+      const res = await fetch(MYTIERS_URL, { method: 'GET', headers, redirect: 'error', signal: ctrl.signal });
       if (res.status === 304 && indexCache) {
         indexExpiresAt = Date.now() + CACHE_TTL_MS;
         return indexCache;
@@ -106,17 +106,20 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=1800');
 
     if (typeof q.nick === 'string' && q.nick.trim()) {
-      return res.status(200).json({ ok: true, kit: 'netherpot', player: index.byLower.get(q.nick.trim().toLowerCase()) || null, meta: index.meta });
+      const n = q.nick.trim().toLowerCase();
+      const player = /^[a-z0-9_]{3,16}$/.test(n) ? (index.byLower.get(n) || null) : null;
+      return res.status(200).json({ ok: true, kit: 'netherpot', player, meta: index.meta });
     }
     if (typeof q.nicks === 'string' && q.nicks.trim()) {
-      const players = {};
-      for (const n of q.nicks.split(',').map(s => s.trim()).filter(Boolean).slice(0, 100)) {
-        players[n.toLowerCase()] = index.byLower.get(n.toLowerCase()) || null;
+      const players = Object.create(null);
+      for (const raw of q.nicks.slice(0, 2000).split(',').slice(0, 100)) {
+        const n = raw.trim().toLowerCase();
+        if (/^[a-z0-9_]{3,16}$/.test(n)) players[n] = index.byLower.get(n) || null;
       }
       return res.status(200).json({ ok: true, kit: 'netherpot', players, meta: index.meta });
     }
     const tf = typeof q.tier === 'string' ? q.tier.trim().toLowerCase() : '';
-    const limit = Math.min(200, Math.max(1, Number(q.limit) || 50));
+    const limit = Math.min(50, Math.max(1, Number(q.limit) || 50));
     const filtered = tf ? index.list.filter(p => p.tier === tf) : index.list;
     return res.status(200).json({ ok: true, kit: 'netherpot', players: filtered.slice(0, limit), total_matched: filtered.length, meta: index.meta });
   } catch (err) {
