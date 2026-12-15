@@ -163,11 +163,6 @@ module.exports = async (req, res) => {
       return redirectErr(res, returnTo, 'not_admin');
     }
 
-    if (user.mfa_enabled !== true) {
-      res.setHeader('Set-Cookie', clearStateCookie);
-      return redirectErr(res, returnTo, 'no_2fa');
-    }
-
     const sessionToken = makeSessionToken(user.id, user.username);
     setAuthCookies(req, res, sessionToken);
     // Дополнительно чистим np_oauth_state вместе с новыми куками
