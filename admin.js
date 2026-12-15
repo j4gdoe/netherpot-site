@@ -554,7 +554,6 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     const msgs = {
       denied: { message: 'Авторизация отменена', subtitle: 'Вход через Discord был прерван' },
       not_admin: { message: 'Доступ запрещен', subtitle: 'Ты не в списке стаффа' },
-      no_2fa: { message: 'Требуется 2FA', subtitle: 'Включи 2FA своего аккаунта Discord' },
       expired: { message: 'Время входа истекло', subtitle: 'Попробуй авторизоваться заново' },
       invalid_state: { message: 'Ошибка проверки безопасности', subtitle: 'Попробуй авторизоваться заново' },
       config: { message: 'Ошибка конфигурации', subtitle: 'Не настроены переменные окружения Discord OAuth' },
