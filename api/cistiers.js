@@ -8,8 +8,14 @@ const dumpEtags = new Map();
 
 async function fetchWithTimeout(url, headers = {}, timeoutMs = 9000) {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try { return await fetch(url, { method: 'GET', headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json', ...headers }, signal: ctrl.signal }); }
-  finally { clearTimeout(timer); }
+  try {
+    return await fetch(url, {
+      method: 'GET',
+      headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json', ...headers },
+      redirect: 'error',
+      signal: ctrl.signal
+    });
+  } finally { clearTimeout(timer); }
 }
 const parseMaxAgeMs = cc => { const m = cc ? String(cc).match(/max-age=(\d+)/i) : null; return m ? Number(m[1]) * 1000 : 0; };
 const parseRetryAfterMs = h => { if (!h) return 60000; const s = Number(h); if (!Number.isNaN(s) && s > 0) return s * 1000; const d = Date.parse(h); return !Number.isNaN(d) ? Math.max(5000, d - Date.now()) : 60000; };
@@ -25,14 +31,17 @@ async function getConfig() {
       if (etag) configEtag = etag;
       const kits = Array.isArray(json?.tierlists) ? json.tierlists : [];
       const nk = kits.find(k => String(k?.name || '').toLowerCase() === 'netherite') || null;
-      const urls = [...(json?.tiertagger?.dump_with_peaks_urls || []), ...(json?.tiertagger?.dump_urls || []), '/api/dump-with-peaks']
-        .filter(Boolean).map(u => new URL(u, CISTIERS_ORIGIN))
+      const dwp = Array.isArray(json?.tiertagger?.dump_with_peaks_urls) ? json.tiertagger.dump_with_peaks_urls : [];
+      const du = Array.isArray(json?.tiertagger?.dump_urls) ? json.tiertagger.dump_urls : [];
+      const urls = [...dwp, ...du, '/api/dump-with-peaks']
+        .filter(u => typeof u === 'string' && u.trim())
+        .map(u => new URL(u, CISTIERS_ORIGIN))
         .filter(u => u.origin === CISTIERS_ORIGIN).map(String);
       configCache = {
         dumpUrls: [...new Set(urls)],
-        refreshMs: Math.max(300, Number(json?.tiertagger?.refresh_interval_seconds) || 300) * 1000,
+        refreshMs: Math.min(3600, Math.max(300, Number(json?.tiertagger?.refresh_interval_seconds) || 300)) * 1000,
         tierOrder: Array.isArray(nk?.tier_order) && nk.tier_order.length ? nk.tier_order.map(t => String(t).toLowerCase()) : DEFAULT_TIER_ORDER,
-        tierPoints: nk?.tier_points || null
+        tierPoints: nk?.tier_points && typeof nk.tier_points === 'object' ? nk.tier_points : null
       };
       configExpiresAt = now + Math.max(3600000, parseMaxAgeMs(res.headers.get('cache-control')));
       return configCache;
@@ -49,7 +58,8 @@ function buildIndex(rawData, meta, cfg) {
     if (!rawTier && !rawPeak) continue;
     const tier = rawTier ? String(rawTier).trim().toLowerCase() : null, peak = rawPeak ? String(rawPeak).trim().toLowerCase() : null;
     const retired = Boolean(tier && tier.startsWith('r')), m = tier ? tier.match(/([1-5])$/) : null;
-    const rec = { nick: rawNick, tier, label: tier ? tier.toUpperCase() : null, retired, tierGroup: m ? Number(m[1]) : null, peak, peakLabel: peak ? peak.toUpperCase() : null, points: tier && cfg.tierPoints?.[tier] != null ? cfg.tierPoints[tier] : null };
+    const pts = tier && cfg.tierPoints && Object.hasOwn(cfg.tierPoints, tier) && cfg.tierPoints[tier] != null ? cfg.tierPoints[tier] : null;
+    const rec = { nick: rawNick, tier, label: tier ? tier.toUpperCase() : null, retired, tierGroup: m ? Number(m[1]) : null, peak, peakLabel: peak ? peak.toUpperCase() : null, points: pts };
     byLower.set(rawNick.toLowerCase(), rec); list.push(rec);
   }
   list.sort((a, b) => {
@@ -98,13 +108,20 @@ export default async function handler(req, res) {
     const q = (req.query && typeof req.query === 'object') ? req.query : Object.fromEntries(new URL(req.url || '/', 'http://localhost').searchParams.entries());
     const index = await getIndex();
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-    if (typeof q.nick === 'string' && q.nick.trim()) return res.status(200).json({ ok: true, kit: 'netherite', player: index.byLower.get(q.nick.trim().toLowerCase()) || null, meta: index.meta });
+    if (typeof q.nick === 'string' && q.nick.trim()) {
+      const n = q.nick.trim().toLowerCase();
+      const player = /^[a-z0-9_]{3,16}$/.test(n) ? (index.byLower.get(n) || null) : null;
+      return res.status(200).json({ ok: true, kit: 'netherite', player, meta: index.meta });
+    }
     if (typeof q.nicks === 'string' && q.nicks.trim()) {
-      const players = {};
-      for (const n of q.nicks.split(',').map(s => s.trim()).filter(Boolean).slice(0, 100)) players[n.toLowerCase()] = index.byLower.get(n.toLowerCase()) || null;
+      const players = Object.create(null);
+      for (const raw of q.nicks.slice(0, 2000).split(',').slice(0, 100)) {
+        const n = raw.trim().toLowerCase();
+        if (/^[a-z0-9_]{3,16}$/.test(n)) players[n] = index.byLower.get(n) || null;
+      }
       return res.status(200).json({ ok: true, kit: 'netherite', players, meta: index.meta });
     }
-    const tf = typeof q.tier === 'string' ? q.tier.trim().toLowerCase() : '', limit = Math.min(200, Math.max(1, Number(q.limit) || 50));
+    const tf = typeof q.tier === 'string' ? q.tier.trim().toLowerCase() : '', limit = Math.min(50, Math.max(1, Number(q.limit) || 50));
     const filtered = tf ? index.list.filter(p => p.tier === tf) : index.list;
     return res.status(200).json({ ok: true, kit: 'netherite', players: filtered.slice(0, limit), total_matched: filtered.length, meta: index.meta });
   } catch (err) {
