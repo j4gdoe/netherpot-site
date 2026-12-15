@@ -14,13 +14,13 @@
   st.textContent = `
 #npBtn{
   position:fixed;top:14px;right:60px;z-index:10;
-  height:34px;padding:0 15px;
-  display:inline-flex;align-items:center;gap:7px;
+  height:32px;padding:0 14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border-radius:999px;
   border:none;
   background:#e3e6ff;
   color:#151722;
-  font:600 13px/1 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font:600 13px/1 "Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   letter-spacing:-.01em;
   text-transform:none;
   cursor:pointer;outline:none;
@@ -34,7 +34,8 @@
   box-shadow:0 8px 24px rgba(227,230,255,.20);
 }
 #npBtn:active{transform:scale(.96)}
-#npBtn svg{flex-shrink:0}
+#npBtn svg{display:block;flex-shrink:0}
+#npBtn span{display:block;line-height:1;padding-bottom:1px}
 #npBtn.np-authed{
   border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.08);
@@ -50,8 +51,8 @@
 }
 html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 @media(max-width:640px){
-  #npBtn{top:11px;right:20px;height:30px;padding:0 12px;gap:6px;font-size:12px}
-  #npBtn svg{width:14px;height:14px}
+  #npBtn{top:11px;right:20px;height:28px;padding:0 12px;gap:6px;font-size:12px}
+  #npBtn svg{width:14px;height:11px}
 }
 
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer;pointer-events:auto}
@@ -65,20 +66,20 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-toast-ov.np-closing{pointer-events:none}
 .np-toast{
   position:fixed;top:14px;left:50%;z-index:100001;
-  width:min(410px,calc(100vw - 24px));
-  padding:16px 16px 10px;
+  width:min(420px,calc(100vw - 24px));
+  padding:18px 18px 16px;
   box-sizing:border-box;
-  border-radius:18px;
+  border-radius:16px;
   background:rgba(14,14,17,.80);
   backdrop-filter:blur(24px) saturate(160%);
   -webkit-backdrop-filter:blur(24px) saturate(160%);
   border:1px solid rgba(255,255,255,.14);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.09),
     0 24px 56px rgba(0,0,0,.78),
     0 6px 20px rgba(0,0,0,.45);
   color:#fafafa;
-  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-family:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   transform:translate3d(-50%,calc(-100% - 32px),0) scale(.95);
   opacity:0;
   transition:transform .44s cubic-bezier(.16,1.14,.3,1),opacity .24s ease;
@@ -93,38 +94,24 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   transition:transform .24s cubic-bezier(.4,0,1,1),opacity .18s ease;
 }
 .np-toast-top{
-  display:flex;align-items:flex-start;gap:12px;
-}
-.np-toast-ico{
-  flex:none;
-  width:38px;height:38px;
-  border-radius:11px;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.10);
-  color:#fafafa;
-}
-.np-toast-ico.is-err{
-  background:rgba(239,68,68,.12);
-  border-color:rgba(239,68,68,.28);
-  color:#fca5a5;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
 }
 .np-toast-body{
-  flex:1;min-width:0;padding-top:1px;
+  flex:1;min-width:0;
 }
 .np-toast-msg{
   margin:0;
-  font-size:15.5px;font-weight:600;line-height:1.32;letter-spacing:-.015em;
+  font-size:16.5px;font-weight:600;line-height:1.32;letter-spacing:-.015em;
   color:#fafafa;
 }
 .np-toast-msg.is-err{color:#fecaca}
 .np-toast-sub{
-  margin:3px 0 0;
-  font-size:12.5px;font-weight:400;line-height:1.35;
+  margin:5px 0 0;
+  font-size:13px;font-weight:400;line-height:1.4;
   color:#a1a1aa;
 }
 .np-toast-x{
-  all:unset;flex:none;margin:-2px -2px 0 0;
+  all:unset;flex:none;margin:-3px -4px 0 0;
   width:26px;height:26px;border-radius:8px;
   display:inline-flex;align-items:center;justify-content:center;
   color:rgba(255,255,255,.45);font-size:14px;line-height:1;
@@ -132,32 +119,17 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 }
 .np-toast-x:hover{color:#fff;background:rgba(255,255,255,.09)}
 .np-toast-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:14px;padding-top:12px;
-  border-top:1px solid rgba(255,255,255,.08);
-}
-.np-toast-tag{
-  display:inline-flex;align-items:center;gap:7px;
-  font:500 10.5px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:.1em;text-transform:uppercase;color:#71717a;
-}
-.np-toast-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:#e3e6ff;
-  box-shadow:0 0 8px rgba(227,230,255,.65);
-}
-.np-toast-dot.is-err{
-  background:#f87171;
-  box-shadow:0 0 8px rgba(248,113,113,.65);
+  display:flex;align-items:center;justify-content:flex-end;
+  margin-top:16px;
 }
 .np-v0-btn{
   display:inline-flex;align-items:center;gap:6px;
-  height:32px;padding:0 14px;
+  height:34px;padding:0 15px;
   border-radius:8px;
   border:1px solid #ffffff;
   background:#ffffff;
   color:#000000;
-  font:600 13px/1 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font:600 13px/1 "Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   letter-spacing:-.01em;
   cursor:pointer;outline:none;
   -webkit-tap-highlight-color:transparent;
@@ -168,11 +140,6 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-v0-btn:disabled{opacity:.65;cursor:default;transform:none}
 .np-v0-arr{display:inline-block;font-size:13px;transition:transform .18s ease}
 .np-v0-btn:hover .np-v0-arr{transform:translate(2px,-2px)}
-.np-toast-grab{
-  width:34px;height:3px;border-radius:999px;
-  margin:10px auto 0;
-  background:rgba(255,255,255,.16);
-}
 
 /* Модалка для редактирования ников/даты */
 .np-ov{
@@ -283,12 +250,10 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-row .np-primary:hover{filter:brightness(1.07)}`;
   document.head.appendChild(st);
 
-  const DISCORD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
-  const SHIELD_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>';
-  const ALERT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  const DISCORD_SVG = '<svg viewBox="0 2.4 24 19.2" width="15" height="12" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
 
   let activeToastClose = null;
-  function showTopNotification({ message, subtitle = '', tag = 'ADMIN ONLY', isError = false, actionLabel, onAction }) {
+  function showTopNotification({ message, subtitle = '', isError = false, actionLabel, onAction }) {
     if (activeToastClose) activeToastClose();
 
     const ov = document.createElement('div');
@@ -296,23 +261,18 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     ov.innerHTML =
       '<div class="np-toast" role="dialog" aria-modal="true">' +
         '<div class="np-toast-top">' +
-          `<div class="np-toast-ico${isError ? ' is-err' : ''}">${isError ? ALERT_SVG : SHIELD_SVG}</div>` +
           '<div class="np-toast-body">' +
             '<p class="np-toast-msg"></p>' +
             '<p class="np-toast-sub"></p>' +
           '</div>' +
           '<button type="button" class="np-toast-x" aria-label="Закрыть">✕</button>' +
         '</div>' +
-        '<div class="np-toast-foot">' +
-          `<span class="np-toast-tag"><span class="np-toast-dot${isError ? ' is-err' : ''}"></span><span class="np-toast-tag-txt"></span></span>` +
-        '</div>' +
-        '<div class="np-toast-grab" aria-hidden="true"></div>' +
+        '<div class="np-toast-foot"></div>' +
       '</div>';
 
     const toast = $('.np-toast', ov);
     const msgEl = $('.np-toast-msg', ov);
     const subEl = $('.np-toast-sub', ov);
-    const tagEl = $('.np-toast-tag-txt', ov);
     const foot = $('.np-toast-foot', ov);
     const closeX = $('.np-toast-x', ov);
 
@@ -320,7 +280,6 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     if (isError) msgEl.classList.add('is-err');
     if (subtitle) subEl.textContent = subtitle;
     else subEl.remove();
-    tagEl.textContent = tag;
 
     let closed = false, busy = false, resetTimer = 0;
 
@@ -464,9 +423,8 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 
   function login() {
     showTopNotification({
-      message: 'Логин доступен только для админов',
-      subtitle: 'Авторизация через Discord',
-      tag: 'ADMIN ONLY',
+      message: 'Авторизация доступна только для стаффа',
+      subtitle: 'Не пытайтесь войти, если вы не стафф',
       actionLabel: 'Перейти',
       onAction: () => {
         location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
@@ -591,7 +549,7 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   if (authErr) {
     const msgs = {
       denied: 'Авторизация в Discord отменена.',
-      not_admin: 'Доступ запрещён: твой Discord ID не в списке админов.',
+      not_admin: 'Доступ запрещён: твой Discord ID не в списке стаффа.',
       no_2fa: 'Включи 2FA в настройках своего аккаунта Discord.',
       expired: 'Время входа истекло, попробуй ещё раз.',
       invalid_state: 'Ошибка проверки безопасности (state). Попробуй ещё раз.',
@@ -602,7 +560,6 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     showTopNotification({
       message: msgs[authErr] || 'Ошибка авторизации',
       subtitle: 'Попробуйте авторизоваться повторно',
-      tag: 'AUTH ERROR',
       isError: true
     });
     params.delete('auth_err');
