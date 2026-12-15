@@ -13,45 +13,51 @@
   const st = document.createElement('style');
   st.textContent = `
 #npBtn{
-  position:fixed;top:12px;right:60px;z-index:10;
-  height:33px;padding:0 14px;
-  display:inline-flex;align-items:center;gap:8px;
+  position:fixed;top:14px;right:60px;z-index:10;
+  height:34px;padding:0 15px;
+  display:inline-flex;align-items:center;gap:7px;
   border-radius:999px;
-  border:1px solid rgba(145,205,255,.54);
-  background:linear-gradient(180deg,rgba(45,155,255,.86) 0%,rgba(0,118,255,.86) 100%);
-  backdrop-filter:blur(14px) saturate(180%);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);
-  box-shadow:
-    inset 0 1px .5px rgba(255,255,255,.55),
-    inset 0 -1px 1px rgba(0,62,165,.38),
-    0 8px 22px rgba(0,122,255,.32);
-  color:#fff;
-  font:600 12px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:.08em;text-transform:uppercase;
+  border:none;
+  background:#e3e6ff;
+  color:#151722;
+  font:600 13px/1 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.01em;
+  text-transform:none;
   cursor:pointer;outline:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
   -webkit-tap-highlight-color:transparent;
-  transition:filter .18s ease,transform .16s cubic-bezier(.22,1,.36,1),opacity .24s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  transition:background .18s ease,transform .16s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,opacity .24s ease,filter .24s ease;
 }
-#npBtn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+#npBtn:hover{
+  background:#ffffff;
+  transform:translateY(-1px);
+  box-shadow:0 8px 24px rgba(227,230,255,.20);
+}
 #npBtn:active{transform:scale(.96)}
-#npBtn svg{flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+#npBtn svg{flex-shrink:0}
 #npBtn.np-authed{
-  border:1px solid rgba(255,255,255,.22);
-  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 100%);
-  box-shadow:inset 0 1px .5px rgba(255,255,255,.28),0 6px 18px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   color:rgba(255,255,255,.92);
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
 }
-#npBtn.np-authed:hover{filter:none;border-color:rgba(255,255,255,.38);color:#fff}
+#npBtn.np-authed:hover{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.32);
+  color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.45);
+}
 html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 @media(max-width:640px){
-  #npBtn{top:11px;right:20px;height:28px;padding:0 11px;gap:6px;font-size:10.5px}
+  #npBtn{top:11px;right:20px;height:30px;padding:0 12px;gap:6px;font-size:12px}
   #npBtn svg{width:14px;height:14px}
 }
 
 .np-edit{order:9;flex:none;margin-left:auto;width:26px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer;pointer-events:auto}
 .np-edit:hover{background:rgba(255,255,255,.25)}
 
-/* v0 уведомление сверху как на телефоне */
+/* Верхнее уведомление в стиле телефона + v0 */
 .np-toast-ov{
   position:fixed;inset:0;z-index:100000;
   background:transparent;
@@ -59,61 +65,94 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-toast-ov.np-closing{pointer-events:none}
 .np-toast{
   position:fixed;top:14px;left:50%;z-index:100001;
-  width:min(390px,calc(100vw - 24px));
-  padding:15px 18px 16px;
+  width:min(410px,calc(100vw - 24px));
+  padding:16px 16px 10px;
   box-sizing:border-box;
-  border-radius:16px;
-  background:#09090b;
-  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+  background:rgba(14,14,17,.80);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.14);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 22px 54px rgba(0,0,0,.85),
-    0 6px 18px rgba(0,0,0,.55);
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 24px 56px rgba(0,0,0,.78),
+    0 6px 20px rgba(0,0,0,.45);
   color:#fafafa;
   font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  transform:translate3d(-50%,calc(-100% - 28px),0) scale(.96);
+  transform:translate3d(-50%,calc(-100% - 32px),0) scale(.95);
   opacity:0;
-  transition:transform .42s cubic-bezier(.16,1.12,.3,1),opacity .24s ease;
+  transition:transform .44s cubic-bezier(.16,1.14,.3,1),opacity .24s ease;
 }
 .np-toast-ov.np-open .np-toast{
   transform:translate3d(-50%,0,0) scale(1);
   opacity:1;
 }
 .np-toast-ov.np-closing .np-toast{
-  transform:translate3d(-50%,calc(-100% - 28px),0) scale(.96);
+  transform:translate3d(-50%,calc(-100% - 32px),0) scale(.95);
   opacity:0;
-  transition:transform .24s cubic-bezier(.4,0,1,1),opacity .2s ease;
+  transition:transform .24s cubic-bezier(.4,0,1,1),opacity .18s ease;
 }
-.np-toast-head{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  min-height:20px;margin-bottom:8px;
+.np-toast-top{
+  display:flex;align-items:flex-start;gap:12px;
 }
-.np-toast-brand{
-  font:600 13px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:.22em;color:#fafafa;
-}
-.np-toast-x{
-  all:unset;position:absolute;right:-4px;top:50%;transform:translateY(-50%);
-  width:24px;height:24px;border-radius:6px;
+.np-toast-ico{
+  flex:none;
+  width:38px;height:38px;
+  border-radius:11px;
   display:inline-flex;align-items:center;justify-content:center;
-  color:rgba(255,255,255,.45);font-size:15px;line-height:1;
-  cursor:pointer;transition:color .16s ease,background .16s ease;
-}
-.np-toast-x:hover{color:#fff;background:rgba(255,255,255,.08)}
-.np-toast-msg{
-  margin:0 0 16px;
-  text-align:center;
-  font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.01em;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
   color:#fafafa;
 }
-.np-toast-msg.is-err{color:#fca5a5}
+.np-toast-ico.is-err{
+  background:rgba(239,68,68,.12);
+  border-color:rgba(239,68,68,.28);
+  color:#fca5a5;
+}
+.np-toast-body{
+  flex:1;min-width:0;padding-top:1px;
+}
+.np-toast-msg{
+  margin:0;
+  font-size:15.5px;font-weight:600;line-height:1.32;letter-spacing:-.015em;
+  color:#fafafa;
+}
+.np-toast-msg.is-err{color:#fecaca}
+.np-toast-sub{
+  margin:3px 0 0;
+  font-size:12.5px;font-weight:400;line-height:1.35;
+  color:#a1a1aa;
+}
+.np-toast-x{
+  all:unset;flex:none;margin:-2px -2px 0 0;
+  width:26px;height:26px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.45);font-size:14px;line-height:1;
+  cursor:pointer;transition:color .16s ease,background .16s ease;
+}
+.np-toast-x:hover{color:#fff;background:rgba(255,255,255,.09)}
 .np-toast-foot{
-  display:flex;justify-content:flex-end;align-items:center;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:14px;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.np-toast-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  font:500 10.5px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.1em;text-transform:uppercase;color:#71717a;
+}
+.np-toast-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#e3e6ff;
+  box-shadow:0 0 8px rgba(227,230,255,.65);
+}
+.np-toast-dot.is-err{
+  background:#f87171;
+  box-shadow:0 0 8px rgba(248,113,113,.65);
 }
 .np-v0-btn{
   display:inline-flex;align-items:center;gap:6px;
-  height:34px;padding:0 14px;
+  height:32px;padding:0 14px;
   border-radius:8px;
   border:1px solid #ffffff;
   background:#ffffff;
@@ -129,6 +168,11 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-v0-btn:disabled{opacity:.65;cursor:default;transform:none}
 .np-v0-arr{display:inline-block;font-size:13px;transition:transform .18s ease}
 .np-v0-btn:hover .np-v0-arr{transform:translate(2px,-2px)}
+.np-toast-grab{
+  width:34px;height:3px;border-radius:999px;
+  margin:10px auto 0;
+  background:rgba(255,255,255,.16);
+}
 
 /* Модалка для редактирования ников/даты */
 .np-ov{
@@ -240,44 +284,67 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   document.head.appendChild(st);
 
   const DISCORD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
+  const SHIELD_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>';
+  const ALERT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
 
   let activeToastClose = null;
-  function showTopNotification({ message, isError = false, actionLabel, onAction }) {
+  function showTopNotification({ message, subtitle = '', tag = 'ADMIN ONLY', isError = false, actionLabel, onAction }) {
     if (activeToastClose) activeToastClose();
 
     const ov = document.createElement('div');
     ov.className = 'np-toast-ov';
     ov.innerHTML =
       '<div class="np-toast" role="dialog" aria-modal="true">' +
-        '<div class="np-toast-head">' +
-          '<span class="np-toast-brand">C.I.S</span>' +
+        '<div class="np-toast-top">' +
+          `<div class="np-toast-ico${isError ? ' is-err' : ''}">${isError ? ALERT_SVG : SHIELD_SVG}</div>` +
+          '<div class="np-toast-body">' +
+            '<p class="np-toast-msg"></p>' +
+            '<p class="np-toast-sub"></p>' +
+          '</div>' +
           '<button type="button" class="np-toast-x" aria-label="Закрыть">✕</button>' +
         '</div>' +
-        '<p class="np-toast-msg"></p>' +
-        '<div class="np-toast-foot"></div>' +
+        '<div class="np-toast-foot">' +
+          `<span class="np-toast-tag"><span class="np-toast-dot${isError ? ' is-err' : ''}"></span><span class="np-toast-tag-txt"></span></span>` +
+        '</div>' +
+        '<div class="np-toast-grab" aria-hidden="true"></div>' +
       '</div>';
 
     const toast = $('.np-toast', ov);
     const msgEl = $('.np-toast-msg', ov);
+    const subEl = $('.np-toast-sub', ov);
+    const tagEl = $('.np-toast-tag-txt', ov);
     const foot = $('.np-toast-foot', ov);
     const closeX = $('.np-toast-x', ov);
 
     msgEl.textContent = message;
     if (isError) msgEl.classList.add('is-err');
+    if (subtitle) subEl.textContent = subtitle;
+    else subEl.remove();
+    tagEl.textContent = tag;
 
-    let closed = false, busy = false;
+    let closed = false, busy = false, resetTimer = 0;
+
     const onKey = e => {
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (!busy) close();
+        close();
       }
     };
+
+    const onPageShow = e => {
+      busy = false;
+      actBtn.disabled = false;
+      if (e.persisted) close();
+    };
+
     const close = () => {
       if (closed) return;
       closed = true;
+      clearTimeout(resetTimer);
       if (activeToastClose === close) activeToastClose = null;
       window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('pageshow', onPageShow);
       ov.classList.remove('np-open');
       ov.classList.add('np-closing');
       setTimeout(() => ov.remove(), 260);
@@ -290,11 +357,17 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     actBtn.innerHTML = actionLabel
       ? `<span>${actionLabel}</span><span class="np-v0-arr">↗</span>`
       : '<span>Понятно</span>';
+
     actBtn.onclick = () => {
       if (busy) return;
       if (onAction) {
         busy = true;
         actBtn.disabled = true;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          busy = false;
+          if (!closed) actBtn.disabled = false;
+        }, 4000);
         onAction();
       } else {
         close();
@@ -302,16 +375,17 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     };
     foot.appendChild(actBtn);
 
-    closeX.onclick = () => { if (!busy) close(); };
-    ov.addEventListener('mousedown', e => { if (e.target === ov && !busy) close(); });
+    closeX.onclick = close;
+    ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
 
     let touchY = 0;
     toast.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
     toast.addEventListener('touchend', e => {
-      if (e.changedTouches[0].clientY - touchY < -28 && !busy) close();
+      if (e.changedTouches[0].clientY - touchY < -24) close();
     }, { passive: true });
 
     window.addEventListener('keydown', onKey, true);
+    window.addEventListener('pageshow', onPageShow);
     document.body.appendChild(ov);
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('np-open')));
     actBtn.focus();
@@ -391,6 +465,8 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   function login() {
     showTopNotification({
       message: 'Логин доступен только для админов',
+      subtitle: 'Авторизация через Discord',
+      tag: 'ADMIN ONLY',
       actionLabel: 'Перейти',
       onAction: () => {
         location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
@@ -523,7 +599,12 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
       discord: 'Ошибка связи с Discord API.',
       storage: 'Хранилище Redis временно недоступно.'
     };
-    showTopNotification({ message: msgs[authErr] || 'Ошибка авторизации', isError: true });
+    showTopNotification({
+      message: msgs[authErr] || 'Ошибка авторизации',
+      subtitle: 'Попробуйте авторизоваться повторно',
+      tag: 'AUTH ERROR',
+      isError: true
+    });
     params.delete('auth_err');
     const cleanUrl = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
     history.replaceState(null, '', cleanUrl);
