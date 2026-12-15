@@ -107,7 +107,7 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.015em;
   color:#fafafa;
 }
-.np-toast-msg.is-err{color:#fecaca}
+.np-toast-msg.is-err{color:#f87171}
 .np-toast-sub{
   margin:3px 0 0;
   font-size:12.5px;font-weight:400;line-height:1.35;
@@ -552,18 +552,19 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
   const authErr = params.get('auth_err');
   if (authErr) {
     const msgs = {
-      denied: 'Авторизация в Discord отменена.',
-      not_admin: 'Доступ запрещён: твой Discord ID не в списке стаффа.',
-      no_2fa: 'Включи 2FA в настройках своего аккаунта Discord.',
-      expired: 'Время входа истекло, попробуй ещё раз.',
-      invalid_state: 'Ошибка проверки безопасности (state). Попробуй ещё раз.',
-      config: 'Не настроены переменные окружения Discord OAuth.',
-      discord: 'Ошибка связи с Discord API.',
-      storage: 'Хранилище Redis временно недоступно.'
+      denied: { message: 'Авторизация отменена', subtitle: 'Вход через Discord был прерван' },
+      not_admin: { message: 'Доступ запрещен', subtitle: 'Ты не в списке стаффа' },
+      no_2fa: { message: 'Требуется 2FA', subtitle: 'Включи 2FA своего аккаунта Discord' },
+      expired: { message: 'Время входа истекло', subtitle: 'Попробуй авторизоваться заново' },
+      invalid_state: { message: 'Ошибка проверки безопасности', subtitle: 'Попробуй авторизоваться заново' },
+      config: { message: 'Ошибка конфигурации', subtitle: 'Не настроены переменные окружения Discord OAuth' },
+      discord: { message: 'Ошибка Discord API', subtitle: 'Попробуй ещё раз через пару секунд' },
+      storage: { message: 'Хранилище недоступно', subtitle: 'Временно не отвечает' }
     };
+    const errInfo = msgs[authErr] || { message: 'Ошибка авторизации', subtitle: 'Попробуйте авторизоваться повторно' };
     showTopNotification({
-      message: msgs[authErr] || 'Ошибка авторизации',
-      subtitle: 'Попробуйте авторизоваться повторно',
+      message: errInfo.message,
+      subtitle: errInfo.subtitle,
       isError: true
     });
     params.delete('auth_err');
