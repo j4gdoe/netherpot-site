@@ -14,44 +14,48 @@
   st.textContent = `
 #npBtn{
   position:fixed;top:14px;right:60px;z-index:10;
-  height:32px;padding:0 14px;
+  height:34px;padding:0 15px;
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border-radius:999px;
   border:none;
   background:#e3e6ff;
   color:#151722;
-  font:600 13px/1 "Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font:500 13px/1.2 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   letter-spacing:-.01em;
   text-transform:none;
   cursor:pointer;outline:none;
-  box-shadow:0 4px 16px rgba(0,0,0,.35);
+  box-shadow:none;
   -webkit-tap-highlight-color:transparent;
-  transition:background .18s ease,transform .16s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,opacity .24s ease,filter .24s ease;
+  transition:background .18s ease,transform .14s ease,opacity .24s ease,filter .24s ease;
 }
 #npBtn:hover{
   background:#ffffff;
-  transform:translateY(-1px);
-  box-shadow:0 8px 24px rgba(227,230,255,.20);
 }
 #npBtn:active{transform:scale(.96)}
-#npBtn svg{display:block;flex-shrink:0}
-#npBtn span{display:block;line-height:1;padding-bottom:1px}
+#npBtn svg{
+  display:block;flex-shrink:0;
+  transform:translateY(.5px);
+  transition:transform .24s cubic-bezier(.22,1.35,.36,1);
+}
+#npBtn:hover svg{
+  transform:translateY(-2px);
+}
+#npBtn span{display:block;line-height:1.2}
 #npBtn.np-authed{
   border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.08);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   color:rgba(255,255,255,.92);
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
+  box-shadow:none;
 }
 #npBtn.np-authed:hover{
-  background:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.15);
   border-color:rgba(255,255,255,.32);
   color:#fff;
-  box-shadow:0 6px 20px rgba(0,0,0,.45);
 }
 html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 @media(max-width:640px){
-  #npBtn{top:11px;right:20px;height:28px;padding:0 12px;gap:6px;font-size:12px}
+  #npBtn{top:11px;right:20px;height:30px;padding:0 12px;gap:6px;font-size:12px}
   #npBtn svg{width:14px;height:11px}
 }
 
@@ -66,20 +70,19 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-toast-ov.np-closing{pointer-events:none}
 .np-toast{
   position:fixed;top:14px;left:50%;z-index:100001;
-  width:min(420px,calc(100vw - 24px));
-  padding:18px 18px 16px;
+  width:min(400px,calc(100vw - 24px));
+  padding:16px 18px;
   box-sizing:border-box;
-  border-radius:16px;
+  border-radius:18px;
   background:rgba(14,14,17,.80);
   backdrop-filter:blur(24px) saturate(160%);
   -webkit-backdrop-filter:blur(24px) saturate(160%);
   border:1px solid rgba(255,255,255,.14);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.09),
-    0 24px 56px rgba(0,0,0,.78),
-    0 6px 20px rgba(0,0,0,.45);
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 8px 24px rgba(0,0,0,.28);
   color:#fafafa;
-  font-family:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   transform:translate3d(-50%,calc(-100% - 32px),0) scale(.95);
   opacity:0;
   transition:transform .44s cubic-bezier(.16,1.14,.3,1),opacity .24s ease;
@@ -101,17 +104,17 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 }
 .np-toast-msg{
   margin:0;
-  font-size:16.5px;font-weight:600;line-height:1.32;letter-spacing:-.015em;
+  font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.015em;
   color:#fafafa;
 }
 .np-toast-msg.is-err{color:#fecaca}
 .np-toast-sub{
-  margin:5px 0 0;
-  font-size:13px;font-weight:400;line-height:1.4;
+  margin:3px 0 0;
+  font-size:12.5px;font-weight:400;line-height:1.35;
   color:#a1a1aa;
 }
 .np-toast-x{
-  all:unset;flex:none;margin:-3px -4px 0 0;
+  all:unset;flex:none;margin:-2px -2px 0 0;
   width:26px;height:26px;border-radius:8px;
   display:inline-flex;align-items:center;justify-content:center;
   color:rgba(255,255,255,.45);font-size:14px;line-height:1;
@@ -120,16 +123,17 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
 .np-toast-x:hover{color:#fff;background:rgba(255,255,255,.09)}
 .np-toast-foot{
   display:flex;align-items:center;justify-content:flex-end;
-  margin-top:16px;
+  margin-top:14px;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.08);
 }
 .np-v0-btn{
   display:inline-flex;align-items:center;gap:6px;
-  height:34px;padding:0 15px;
+  height:32px;padding:0 14px;
   border-radius:8px;
   border:1px solid #ffffff;
   background:#ffffff;
   color:#000000;
-  font:600 13px/1 "Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font:600 13px/1 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   letter-spacing:-.01em;
   cursor:pointer;outline:none;
   -webkit-tap-highlight-color:transparent;
