@@ -120,18 +120,17 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
   .back-home-bottom{left:5%;bottom:3%;font-size:9px}.showcase-counter{bottom:3%;font-size:9px}.showcase-updated{right:5%;bottom:6.5%;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.kinetic-line.in .char,.kinetic-line.out .char{animation:none!important}*{transition:none!important}}
-.hof{position:absolute;z-index:11;top:16px;left:0;right:0;margin:0 auto;width:max-content;max-width:92vw;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
-.hof div{display:flex;gap:34px;max-width:92vw;overflow-x:auto;scrollbar-width:none}
-.hof button:not(.np-close){display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:4px 0;cursor:pointer;font:500 16px/1 var(--mono);letter-spacing:.14em;color:rgba(250,250,250,.38);transition:color .22s}
-.hof button:not(.np-close)::after{content:"";width:0;height:1px;background:var(--accent);transition:width .28s cubic-bezier(.22,1,.36,1)}
-.hof #hofSeasons button{font-size:22px}
+.hof{position:absolute;z-index:11;top:16px;left:0;right:0;margin:0 auto;width:max-content;max-width:92vw;display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap}
+.hof div{display:flex;gap:22px;max-width:60vw;overflow-x:auto;scrollbar-width:none}
+.hof button:not(.np-close){display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:3px 0;cursor:pointer;font:500 12px/1.2 var(--mono);color:rgba(250,250,250,.38);transition:color .22s}
+.hof #hofSeasons button{font-size:14px}
+.hof button:not(.np-close)::after{content:"";width:100%;height:1px;background:#bfdcff;box-shadow:0 0 6px rgba(150,200,255,.7);transform:scaleX(0);transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .hof button:not(.np-close):hover{color:#FAFAFA}
 .hof button[aria-pressed=true]:not(.np-close){color:#FAFAFA;font-weight:600}
-.hof button[aria-pressed=true]:not(.np-close)::after{width:18px}
+.hof button[aria-pressed=true]:not(.np-close)::after{transform:scaleX(1)}
 .hof .np-close{position:fixed;top:18px;right:60px;background:none;cursor:pointer;font:600 11px var(--mono);color:#EAB308;border:1px solid rgba(234,179,8,.5);padding:6px 10px}
-@media(min-width:641px){.showcase-player-stage{top:12%}}
-@media(max-width:1000px){.hof{top:46px}.hof #hofSeasons button{font-size:16px}.hof button:not(.np-close){font-size:13px}}
-@media(max-width:640px){.hof{top:40px;gap:4px}.hof div{gap:20px}.hof #hofSeasons button{font-size:13px}.hof button:not(.np-close){font-size:11px}.hof .np-close{right:20px;font-size:9px}.showcase-player-stage{top:14%}}
+@media(min-width:641px){.showcase-player-stage{top:8%}}
+@media(max-width:640px){.hof{top:40px}.hof div{gap:18px;max-width:92vw}.hof button:not(.np-close){font-size:10px}.hof #hofSeasons button{font-size:12px}.hof .np-close{top:14px;right:20px;font-size:9px}.showcase-player-stage{top:12%}}
 </style>
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
@@ -513,10 +512,19 @@ initSideRays();
   const tabs = () => $('#hofSeasons').innerHTML = SEASONS.map((x, i) => `<button type="button" data-s="${i}">${x.name}</button>`).join('');
   tabs();
   const mark = () => document.querySelectorAll('.hof button').forEach(n => n.setAttribute('aria-pressed', n.dataset.b ? n.dataset.b === board : +n.dataset.s === si));
-  const render = () => {
-    const s = SEASONS[si];
+  let swapId = 0;
+  const fade = show => reducedMotion ? null : Promise.all([...list.children].map((li, i) => li.animate(
+    [{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }],
+    { duration: show ? 420 : 200, delay: i * (show ? 40 : 18), easing: 'cubic-bezier(.22,1,.36,1)', direction: show ? 'normal' : 'reverse', fill: show ? 'backwards' : 'forwards' }
+  ).finished.catch(() => {})));
+  const render = async (animate = true) => {
+    const id = ++swapId;
     mark();
+    if (animate) await fade(false);
+    if (id !== swapId) return;
+    const s = SEASONS[si];
     list.innerHTML = s[board].filter(okNick).map(rowHtml).join('');
+    if (animate) fade(true);
     put($('.profile-tag .mono-part'), board === 'lt3' ? 'LT3+' : 'OVERALL');
     put($('#updText .scramble-text'), s.live ? 'ОБНОВЛЕНО' : 'СЕЗОН ЗАКРЫТ');
     put(updVal, (s.live && s.updated?.[board]) || s.date);
@@ -538,7 +546,7 @@ initSideRays();
       { ...d.current, name: `SEASON ${d.past.length + 1} (CURRENT)`, live: true });
     const saved = sessionStorage.getItem('np_hof'); sessionStorage.removeItem('np_hof');
     si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
-    ready = true; tabs(); render();
+    ready = true; tabs(); render(false);
   }).catch(() => { status.textContent = 'Не удалось загрузить сезоны'; });
 
   const first = list.querySelector('li[data-nick]');
