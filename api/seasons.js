@@ -1,9 +1,6 @@
 const { redis, checkToken, parseCookies, checkCsrf, BOARDS, NICK, KEY, HASH_KEY, AUDIT_KEY } = require('./_lib');
 
 const SEASONS_KEY = 'netherpot:seasons';
-// То, что сайт показывает, пока топ ни разу не меняли через админку
-const DEFAULTS = { overall: ['vetakua', 'LEONID_CHOPPER', 'skwilqq', '192Tenzo', 'kolufan', 'HoliganUgur', 'Mailru_group', 'JENYA_KOTENKO', 'CanadianWarriors', '2w7lowwy'], lt3: ['whyletmodia', 'iamprettycatgirl', 'Md_Biswas', 'ceilingxgod', 'iJelis', '9I_CMEPTb', 'Jorik', '1tzParadise', 'apeiraphobia', 'sodiumsulp'], updated: '23.10.2026' };
-
 const parse = s => { try { return JSON.parse(s); } catch { return null; } };
 
 async function currentTop() {
@@ -20,8 +17,8 @@ async function currentTop() {
   }
   const out = { updated: {} };
   for (const b of BOARDS) {
-    out[b] = Array.isArray(data[b]) && data[b].length ? data[b] : DEFAULTS[b];
-    out.updated[b] = updated[b] || DEFAULTS.updated;
+    out[b] = Array.isArray(data[b]) ? data[b] : [];
+    out.updated[b] = updated[b] || '';
   }
   return out;
 }
@@ -46,6 +43,7 @@ module.exports = async (req, res) => {
     if (action === 'close') {
       if (season !== past.length + 1) return res.status(409).json({ error: 'Сезон уже завершён, обнови страницу' });
       const { overall, lt3 } = await currentTop();
+      if (!overall.length || !lt3.length) return res.status(409).json({ error: (overall.length ? 'LT3+' : 'OVERALL') + ': топ ещё не сохранён в админке' });
       past.push({ date: new Date().toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }), overall, lt3 });
     } else if (action === 'edit' && past[season - 1] && BOARDS.includes(board)) {
       if (!Array.isArray(players) || players.length < 1 || players.length > 10
