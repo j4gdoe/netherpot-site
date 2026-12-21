@@ -418,7 +418,7 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
       subtitle: 'Не пытайся войти, если ты не стафф',
       actionLabel: 'Перейти',
       onAction: () => {
-        location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
+        location.href = `https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
       }
     });
   }
