@@ -374,8 +374,49 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
-  const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
+    const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
   let npLastT = performance.now();
+  let npHatScale = 0;
+
+  // Создаём объёмную новогоднюю шапку Санты прямо из классов skinview3d
+  let npSantaHat = null;
+  try {
+    const headObj = viewer?.playerObject?.skin?.head;
+    const refMesh = headObj?.innerLayer;
+    const GroupCls = viewer?.playerWrapper?.constructor;
+    if (headObj && refMesh && GroupCls) {
+      const BoxGeom = refMesh.geometry.constructor;
+      const StdMat  = refMesh.material.constructor;
+      const MeshCls = refMesh.constructor;
+
+      const matWhite   = new StdMat({ color: 0xeef2f6, roughness: 0.95, metalness: 0 });
+      const matRed     = new StdMat({ color: 0xc8232c, roughness: 0.9,  metalness: 0 });
+      const matRedDark = new StdMat({ color: 0x991b22, roughness: 0.9,  metalness: 0 });
+
+      const hat = new GroupCls();
+      hat.name = 'npSantaHat';
+      // [ширина, высота, глубина, x, y, z, материал]
+      const parts = [
+        [9.8, 1.6, 9.8,  0.0,  8.85,  0.0,  matWhite],   // меховая опушка
+        [8.2, 1.5, 8.2,  0.0, 10.35, -0.1,  matRed],     // основание колпака
+        [6.4, 1.4, 6.4,  0.3, 11.70, -0.4,  matRed],
+        [4.6, 1.3, 4.6,  0.9, 12.90, -1.1,  matRed],
+        [3.0, 1.4, 3.0,  2.1, 13.30, -2.2,  matRedDark], // загиб назад-вправо
+        [2.1, 1.5, 2.1,  3.1, 12.50, -3.1,  matRedDark],
+        [2.1, 2.1, 2.1,  3.6, 11.50, -3.7,  matWhite]    // пушистый помпон
+      ];
+      for (const [w, h, d, x, y, z, mat] of parts) {
+        const mesh = new MeshCls(new BoxGeom(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        hat.add(mesh);
+      }
+      hat.rotation.z = -0.06;
+      hat.rotation.x = -0.05;
+      hat.visible = false;
+      headObj.add(hat);
+      npSantaHat = hat;
+    }
+  } catch (_) {}
 
   const applySkinPose = (now = performance.now()) => {
     const dt = Math.min(0.05, Math.max(0.001, (now - npLastT) / 1000));
@@ -395,19 +436,16 @@ initSideRays();
     let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
 
     if (rank === 1) {
-      // Чемпион: руки V-образно вверх (без захода в голову)
       tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
       tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
       tBX = -0.035;
       tRlZ = -0.04; tLlZ = 0.04;
     } else if (rank === 2) {
-      // Топ 2: спокойный приветственный взмах правой рукой
       tRaX = -2.20;
       tRaZ = -0.50 + (reducedMotion ? 0 : Math.sin(now * 0.0042) * 0.14);
       tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
       tRlX = -0.05; tLlX = 0.05;
     } else if (rank === 3) {
-      // Топ 3: дружелюбный взмах левой рукой (чуть ниже и мягче)
       tRaX = 0.06 + b * 0.025; tRaZ = -0.10 - b * 0.015;
       tLaX = -1.92;
       tLaZ = 0.42 + (reducedMotion ? 0 : Math.sin(now * 0.0036 + 1.1) * 0.11);
@@ -420,6 +458,23 @@ initSideRays();
     npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
     npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
     npPose.bX  += (tBX  - npPose.bX)  * k;
+
+    // Плавное появление/скрытие шапки и чуть более широкий зум для топ 1-3
+    const hasHat = rank <= 3;
+    if (npSantaHat) {
+      const targetS = hasHat ? 1 : 0;
+      npHatScale += (targetS - npHatScale) * (1 - Math.exp(-dt * 12));
+      if (npHatScale < 0.02) {
+        npSantaHat.visible = false;
+      } else {
+        npSantaHat.visible = true;
+        npSantaHat.scale.set(npHatScale, npHatScale, npHatScale);
+      }
+    }
+    const targetZoom = hasHat ? 0.74 : 0.88;
+    if (Math.abs(viewer.zoom - targetZoom) > 0.002) {
+      viewer.zoom += (targetZoom - viewer.zoom) * (1 - Math.exp(-dt * 7));
+    }
 
     const sk = viewer?.playerObject?.skin;
     if (sk) {
