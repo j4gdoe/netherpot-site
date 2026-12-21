@@ -1,6 +1,6 @@
 (() => {
-  const API_BASE = 'https://functions.yandexcloud.net/d4e8t3j741ndttt1jvk4';
   const $ = (s, r = document) => r.querySelector(s);
+  const hasUiCookie = () => document.cookie.split(';').some(c => c.trim() === 'np_ui=1');
   const isHome = () => /^\/(?:index(?:\.html)?)?$/i.test(location.pathname);
   let authed = false;
   const isHall = () => /^\/hall(?:\/(?:index\.html)?)?$/i.test(location.pathname);
@@ -418,7 +418,7 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
       subtitle: 'Не пытайся войти, если ты не стафф',
       actionLabel: 'Перейти',
       onAction: () => {
-        location.href = `${API_BASE}/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
+        location.href = `/api/auth/login?returnTo=${encodeURIComponent(location.pathname)}`;
       }
     });
   }
@@ -436,14 +436,7 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
       if (authed) {
         authed = false;
         sync();
-        try {
-          await fetch(`${API_BASE}/api/auth/logout`, {
-            method: 'POST',
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json' },
-            body: '{}'
-          });
-        } catch {}
+        try { await fetch('/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch {}
       } else {
         login();
       }
@@ -475,12 +468,7 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
 
   async function hallSave(body) {
     try {
-      const r = await fetch(`${API_BASE}/api/seasons`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
+      const r = await fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/seasons', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (r.status === 401) { authed = false; sync(); return 'Сессия истекла, перейди на главную и войди заново'; }
       if (!r.ok) return j.error || 'Не удалось сохранить';
@@ -540,9 +528,8 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
         players[idx] = nick;
         if (new Set(players.map(n => n.toLowerCase())).size !== players.length) return 'Ники не должны повторяться';
         try {
-          const r = await fetch(`${API_BASE}/api/players`, {
+          const r = await fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/players', {
             method: 'POST',
-            credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ board: b, players })
           });
@@ -566,9 +553,8 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
       onSubmit: async text => {
         if (!text) return 'Введите текст';
         try {
-          const r = await fetch(`${API_BASE}/api/players`, {
+          const r = await fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/players', {
             method: 'POST',
-            credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ board: board(), updated: text })
           });
@@ -617,8 +603,12 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
   const lb = $('#lb');
   if (lb) new MutationObserver(decorate).observe(lb, { childList: true });
 
-  fetch(`${API_BASE}/api/auth/me`, { cache: 'no-store', credentials: 'include' })
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { authed = Boolean(d && d.authenticated); sync(); })
-    .catch(() => { authed = false; sync(); });
+  if (hasUiCookie()) {
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { authed = Boolean(d && d.authenticated); sync(); })
+      .catch(() => { authed = false; sync(); });
+  } else {
+    sync();
+  }
 })();

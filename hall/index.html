@@ -134,7 +134,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 @media(min-width:641px){.showcase-player-stage{top:8%}}
 @media(max-width:640px){.hof{top:40px}.hof div{gap:18px;max-width:92vw}.hof button:not(.np-close){font-size:10px}.hof #hofSeasons button{font-size:12px}.hof .np-close{top:14px;right:20px;font-size:9px}.showcase-player-stage{top:12%}}
 </style>
-<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+
 </head>
 <body data-page="leaderboard" data-rank="1">
 <div id="np-curtain" aria-hidden="true"></div>
@@ -574,7 +574,7 @@ initSideRays();
     }
   } catch (_) {}
 
-  fetch('/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     try { localStorage.setItem('np_seasons_cache', JSON.stringify(d)); } catch (_) {}
     const prevSnap = ready ? JSON.stringify(SEASONS) : '';
     applySeasons(d);
@@ -720,8 +720,8 @@ initSideRays();
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script src="/admin.js" defer></script>
-<script src="/cistiers-ui.js?v=8" defer></script>
+<script src="/admin.js?v=2" defer></script>
+<script src="/cistiers-ui.js?v=9" defer></script>
 <script>
 (function(){
   var canvas=document.getElementById('starfield-canvas');if(!canvas)return;
