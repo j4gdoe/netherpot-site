@@ -7,6 +7,8 @@
 <script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://minotar.net" crossorigin>
+<link rel="prefetch" href="/skinview3d.bundle.js" as="script">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Noto+Sans:wght@500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -53,7 +55,7 @@ a.lb-choose-rating:hover{color:#ffffff}
 .lb-btn::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#ffffff;box-shadow:0 0 6px rgba(255,255,255,0.6);transition:right .28s cubic-bezier(.22,1,.36,1)}
 .lb-btn:hover,.lb-btn.lb-selected{color:#ffffff}
 .lb-btn:hover::after,.lb-btn.lb-selected::after{right:0}
-.lb-btn:hover .lb-label,.lb-btn.lb-selected .lb-label{-webkit-text-stroke:.5px currentColor}
+.lb-btn:hover .lb-label,.lb-btn.lb-selected .lb-label{text-shadow:0 0 10px rgba(255,255,255,0.45)}
 .lb-btn:active{color:#ffffff}
 @media (max-width:640px){#lb-buttons{right:20px;gap:16px}.lb-btn{font-size:11px}}
 .lb-rating-label,.lb-players-count{animation:lb-rating-intro 1.4s cubic-bezier(.22,1,.36,1) both}
@@ -387,6 +389,29 @@ initSideRays();
 </script>
 <script>
 fetch('/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
+fetch('/api/seasons',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return;
+  try{localStorage.setItem('np_seasons_cache',JSON.stringify(d));}catch(e){}
+  var list=[];
+  if(Array.isArray(d.past)&&d.past.length){
+    var def=d.past[d.past.length-1];
+    if(def&&Array.isArray(def.overall))list=list.concat(def.overall.slice(0,3));
+    if(def&&Array.isArray(def.lt3))list=list.concat(def.lt3.slice(0,1));
+  }
+  if(d.current&&Array.isArray(d.current.overall))list=list.concat(d.current.overall.slice(0,2));
+  var seen={};
+  list=list.filter(function(n){return typeof n==='string'&&/^[A-Za-z0-9_]{3,16}$/.test(n)&&!seen[n]&&(seen[n]=1);});
+  if('caches'in window&&list.length){
+    caches.open('nethpot-skin-textures-v1').then(function(cache){
+      list.forEach(function(n){
+        var u='https://minotar.net/skin/'+encodeURIComponent(n);
+        cache.match(u).then(function(m){
+          if(!m)fetch(u,{mode:'cors',cache:'force-cache'}).then(function(res){if(res.ok&&res.type!=='opaque')cache.put(u,res);}).catch(function(){});
+        }).catch(function(){});
+      });
+    }).catch(function(){});
+  }
+}).catch(()=>{});
 </script>
 </body>
 </html>
