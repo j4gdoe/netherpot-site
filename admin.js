@@ -1,4 +1,3 @@
-$js = @'
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const hasUiCookie = () => document.cookie.split(';').some(c => c.trim() === 'np_ui=1');
@@ -14,12 +13,12 @@ $js = @'
   const st = document.createElement('style');
   st.textContent = `
 #npBtn{
-  position:fixed;left:60px;bottom:18px;z-index:10;
-  height:auto;padding:0 0 4px 0;
+  position:fixed;left:60px;bottom:18px;z-index:20;
+  height:auto;padding:0 0 3px 0;margin:0;
   display:inline-flex;align-items:center;justify-content:flex-start;
-  border:none;border-radius:0;
+  border:none;border-bottom:1px solid currentColor;border-radius:0;
   background:transparent;
-  color:rgba(176,194,224,.72);
+  color:#8594ad;
   font:500 13px/1.1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.08em;
   text-transform:uppercase;
@@ -29,31 +28,18 @@ $js = @'
   -webkit-tap-highlight-color:transparent;
   transition:color .2s ease,opacity .24s ease,filter .24s ease;
 }
-#npBtn[hidden]{display:none}
-#npBtn::after{
-  content:"";position:absolute;left:0;right:.08em;bottom:0;height:1px;
-  background:currentColor;pointer-events:none;
-  transition:background-color .2s ease;
-}
-#npBtn:hover{
-  background:transparent;
-  color:#e8f2ff;
-}
+#npBtn:hover{background:transparent;color:#ffffff}
 #npBtn:active{opacity:.75}
-#npBtn span{display:block;line-height:1.1}
+#npBtn span{display:inline;line-height:1.1}
 #npBtn.np-authed{
-  border:none;
+  border:none;border-bottom:1px solid currentColor;
   background:transparent;
   backdrop-filter:none;-webkit-backdrop-filter:none;
-  color:rgba(176,194,224,.72);
+  color:#8594ad;
   box-shadow:none;
 }
-#npBtn.np-authed:hover{
-  background:transparent;
-  border:none;
-  color:#ffffff;
-}
-html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
+#npBtn.np-authed:hover{background:transparent;border:none;border-bottom:1px solid currentColor;color:#ffffff}
+html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filter:blur(3px)!important;pointer-events:none!important}
 @media(max-width:640px){
   #npBtn{left:20px;bottom:16px;font-size:11px}
 }
@@ -436,14 +422,15 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     });
   }
 
-  let btn = null;
-  if (isHome()) {
+  let btn = $('#npBtn');
+  if (!btn && isHome()) {
     btn = document.createElement('button');
     btn.id = 'npBtn';
     btn.type = 'button';
-    if (hasUiCookie()) btn.hidden = true;
+    btn.innerHTML = '<span>ADMIN</span>';
     document.body.appendChild(btn);
-
+  }
+  if (btn) {
     btn.onclick = async () => {
       if (authed) {
         authed = false;
@@ -583,6 +570,3 @@ html.np-leaving #npBtn{opacity:0!important;filter:blur(3px)}
     sync();
   }
 })();
-'@
-[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'admin.js'), $js, [System.Text.UTF8Encoding]::new($false))
-Write-Host "admin.js обновлён" -ForegroundColor Green

@@ -1,4 +1,3 @@
-$html = @'
 <!doctype html>
 <html lang="ru">
 <head>
@@ -27,7 +26,7 @@ html.np-leaving .lb-rating-label,html.np-leaving .lb-players-count,html.np-leavi
 .lb-rating-label{top:calc(50% - 75px)}
 .lb-players-count{top:calc(50% + 2.5vh + 84px)}
 .lb-choose-rating{top:18px}
-a.lb-choose-rating{z-index:3;display:inline-block;pointer-events:auto;cursor:pointer;text-decoration:none;opacity:1;color:rgba(232,242,255,.75);transition:color .2s ease}
+a.lb-choose-rating{z-index:3;display:inline-block;line-height:1.2;pointer-events:auto;cursor:pointer;text-decoration:none;opacity:1;color:rgba(232,242,255,.75);transition:color .2s ease}
 a.lb-choose-rating:hover{color:#ffffff}
 .lb-nethpot{position:fixed;left:0;right:0;top:18px;text-align:center;z-index:2;margin:0;color:#FAFAFA;opacity:.95;font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:22px;letter-spacing:0.22em;pointer-events:none;white-space:nowrap}
 .lb-buttons{position:fixed;right:60px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:22px;align-items:flex-end}
@@ -48,6 +47,7 @@ a.lb-choose-rating:hover{color:#ffffff}
   <button type="button" class="lb-btn lb-btn-intro-0" data-href="overall.html"><span class="lb-label">TOP 10 OVERALL</span></button>
   <button type="button" class="lb-btn lb-btn-intro-1" data-href="lt3.html"><span class="lb-label">TOP 10 LT3+</span></button>
 </nav>
+<button id="npBtn" type="button"><span>ADMIN</span></button>
 <style>
 .lb-btn{position:relative;display:flex;align-items:baseline;font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0.14em;color:rgba(232,242,255,0.65);background:none;border:none;padding:0 0 6px 0;cursor:pointer;white-space:nowrap;transition:color .2s ease}
 .lb-btn::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#ffffff;box-shadow:0 0 6px rgba(255,255,255,0.6);transition:right .28s cubic-bezier(.22,1,.36,1)}
@@ -55,26 +55,34 @@ a.lb-choose-rating:hover{color:#ffffff}
 .lb-btn:hover::after,.lb-btn.lb-selected::after{right:0}
 .lb-btn:hover .lb-label,.lb-btn.lb-selected .lb-label{font-weight:700}
 .lb-btn:active{color:#ffffff}
-html body #npBtn{
+#npBtn,
+html body #npBtn,
+html body #npBtn.np-authed{
   position:fixed !important;
   top:auto !important;
   right:auto !important;
   left:60px !important;
   bottom:18px !important;
-  z-index:10 !important;
+  z-index:20 !important;
+  width:auto !important;
   height:auto !important;
-  padding:0 0 4px 0 !important;
+  padding:0 0 3px 0 !important;
+  margin:0 !important;
   gap:0 !important;
   display:inline-flex !important;
   align-items:center !important;
   justify-content:flex-start !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
   border:none !important;
+  border-bottom:1px solid currentColor !important;
   border-radius:0 !important;
   background:transparent !important;
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
   box-shadow:none !important;
-  color:rgba(176,194,224,0.72) !important;
+  color:#8594ad !important;
   font:500 13px/1.1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important;
   letter-spacing:0.08em !important;
   text-transform:uppercase !important;
@@ -83,39 +91,19 @@ html body #npBtn{
   transform:none !important;
   transition:color .2s ease,opacity .24s ease,filter .24s ease !important;
 }
-html body #npBtn[hidden]{display:none !important}
 html body #npBtn:hover,
 html body #npBtn.np-authed:hover{
   background:transparent !important;
   border:none !important;
+  border-bottom:1px solid currentColor !important;
   box-shadow:none !important;
-  color:#e8f2ff !important;
+  color:#ffffff !important;
 }
-html body #npBtn:active{transform:none !important;opacity:.75}
+html body #npBtn:active{transform:none !important;opacity:.75 !important}
+html body #npBtn span{display:inline !important;line-height:1.1 !important}
 html body #npBtn svg{display:none !important}
-html body #npBtn:not(.np-authed) > span{display:none !important}
-html body #npBtn:not(.np-authed)::before{content:"ADMIN";line-height:1.1}
-html body #npBtn.np-authed{
-  background:transparent !important;
-  border:none !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-  box-shadow:none !important;
-  color:rgba(176,194,224,0.72) !important;
-}
-html body #npBtn.np-authed > span{display:inline !important;line-height:1.1}
-html body #npBtn::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0.08em;
-  bottom:0;
-  height:1px;
-  background:currentColor;
-  pointer-events:none;
-  transition:background-color .2s ease;
-}
-html.np-leaving #npBtn{opacity:0 !important;filter:blur(3px) !important}
+html.np-leaving #npBtn,
+html.np-leaving #npBtn.np-authed{opacity:0 !important;filter:blur(3px) !important;pointer-events:none !important}
 @media (max-width:640px){#lb-buttons{right:20px;gap:16px}.lb-btn{font-size:11px}}
 .lb-rating-label,.lb-players-count{animation:lb-rating-intro 1.4s cubic-bezier(.22,1,.36,1) both}
 a.lb-choose-rating{animation:lb-discord-intro 1.4s cubic-bezier(.22,1,.36,1) both}
@@ -129,7 +117,7 @@ a.lb-choose-rating{animation:lb-discord-intro 1.4s cubic-bezier(.22,1,.36,1) bot
 .lb-btn-intro-0{animation:lb-btn-enter 1.2s cubic-bezier(.22,1,.36,1) 0s both}
 .lb-btn-intro-1{animation:lb-btn-enter 1.2s cubic-bezier(.22,1,.36,1) .25s both}
 @keyframes lb-btn-enter{0%{opacity:0;transform:translateX(16px)}100%{opacity:1;transform:translateX(0)}}
-@media (max-width:640px){.lb-rating-label,.lb-players-count,.lb-choose-rating{left:20px;font-size:11px}.lb-rating-label{top:calc(50% - 54px)}.lb-players-count{top:calc(50% + 2.5vh + 48px)}.lb-nethpot{top:14px;font-size:18px}.lb-choose-rating{top:44px}.lb-buttons{left:50%;right:auto;top:auto;bottom:62px;transform:translateX(-50%);gap:16px;align-items:center}.lb-btn{justify-content:center}html body #npBtn{left:20px !important;bottom:16px !important;font-size:11px !important}}
+@media (max-width:640px){.lb-rating-label,.lb-players-count,.lb-choose-rating{left:20px;font-size:11px}.lb-rating-label{top:calc(50% - 54px)}.lb-players-count{top:calc(50% + 2.5vh + 48px)}.lb-nethpot{top:14px;font-size:18px}.lb-choose-rating{top:18px}.lb-buttons{left:50%;right:auto;top:auto;bottom:62px;transform:translateX(-50%);gap:16px;align-items:center}.lb-btn{justify-content:center}html body #npBtn,html body #npBtn.np-authed{left:20px !important;bottom:16px !important;font-size:11px !important}}
 @media (prefers-reduced-motion: reduce){.lb-rating-label,.lb-rating-label::after,.lb-players-count,.lb-players-count::after,.lb-choose-rating,.lb-choose-rating::after,.lb-nethpot,.lb-btn-intro-0,.lb-btn-intro-1{animation:none}#np-curtain,#tech-text,html body #npBtn{transition:none!important}}
 </style>
 <script>
@@ -450,6 +438,3 @@ fetch('/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var 
 </script>
 </body>
 </html>
-'@
-[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'index.html'), $html, [System.Text.UTF8Encoding]::new($false))
-Write-Host "index.html обновлён" -ForegroundColor Green
