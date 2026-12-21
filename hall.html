@@ -160,21 +160,21 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
             <span class="mono-num"><span id="placeHash" style="color:#EAB308">#</span><span class="place-rank-digit" id="placeTens">0</span><span class="place-rank-digit" id="placeOnes">1</span></span>
           </span>
         </div>
-        <h1 class="showcase-nick profile-nick" id="lbSkinTitle">vetakua</h1>
+        <h1 class="showcase-nick profile-nick" id="lbSkinTitle">—</h1>
       </div>
     </div>
     <div class="profile-divider" aria-hidden="true"></div>
     <nav class="profile-nav" aria-label="Ссылки игрока">
-      <a class="nav-link cistier-link is-empty" id="cistierLink" href="https://cistiers.com/player/vetakua" target="_blank" rel="noopener noreferrer" aria-label="CisTiers" title="CisTiers">
+      <a class="nav-link cistier-link is-empty" id="cistierLink" href="https://cistiers.com/player/—" target="_blank" rel="noopener noreferrer" aria-label="CisTiers" title="CisTiers">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: #ffffff !important; opacity: 1 !important; transition: none !important;"><path d="M19.8 7.5L12 3L4.2 7.5V16.5L12 21L19.8 16.5"></path><path d="M7.2 9.1L12 11.9L16.8 9.1M12 11.9V21"></path></svg>
         <span class="cistier-tier" id="cistierBadge"></span>
       </a>
       <span class="nav-sep" aria-hidden="true"></span>
-      <a class="nav-link cistier-link is-empty" id="mytierLink" href="https://mytiers.ru/?player=vetakua" target="_blank" rel="noopener noreferrer" aria-label="MyTiers" title="MyTiers">
+      <a class="nav-link cistier-link is-empty" id="mytierLink" href="https://mytiers.ru/?player=—" target="_blank" rel="noopener noreferrer" aria-label="MyTiers" title="MyTiers">
         <img class="mytier-logo" src="mytiers-logo.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/mytiers-logo.png';}" alt="" width="18" height="18" aria-hidden="true">
         <span class="cistier-tier" id="mytierBadge"></span>
       </a>
-      <a class="nav-link namemc-right" id="namemcLink" href="https://namemc.com/profile/vetakua.1" target="_blank" rel="noopener noreferrer">
+      <a class="nav-link namemc-right" id="namemcLink" href="https://namemc.com/profile/—.1" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="3" fill="#000000" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/><rect x="4" y="4" width="4" height="16" fill="#FFFFFF"/><rect x="8" y="4" width="8" height="4" fill="#FFFFFF"/><rect x="16" y="8" width="4" height="12" fill="#FFFFFF"/></svg>
         <span class="scramble-text">NameMC</span>
       </a>
@@ -191,7 +191,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
   <div class="showcase-counter"><span class="showcase-counter-rank"><span class="showcase-counter-digits"><span class="showcase-counter-digit" id="counterTens">0</span><span class="showcase-counter-digit" id="counterOnes">1</span></span><span class="scramble-text" style="color:rgba(250,250,250,.35);font-weight:400"> / 10</span></span><span class="scramble-text">SCROLL</span></div>
   <div class="showcase-updated" id="updText"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
 </div>
-<script>window.NP_SEASONS=[{name:'SEASON 1 (CURRENT)',live:true,date:'23.10.2026',overall:['vetakua', 'LEONID_CHOPPER', 'skwilqq', '192Tenzo', 'kolufan', 'HoliganUgur', 'Mailru_group', 'JENYA_KOTENKO', 'CanadianWarriors', '2w7lowwy'],lt3:['whyletmodia', 'iamprettycatgirl', 'Md_Biswas', 'ceilingxgod', 'iJelis', '9I_CMEPTb', 'Jorik', '1tzParadise', 'apeiraphobia', 'sodiumsulp']}];</script>
+<script>window.NP_SEASONS=[{name:'SEASON 1 (CURRENT)',live:true,date:'',overall:[],lt3:[]}];</script>
 <script>
 "use strict";
 const PIXEL_BUDGET=2.4e6,TAU=Math.PI*2;
@@ -529,7 +529,9 @@ initSideRays();
     put($('#updText .scramble-text'), s.live ? 'ОБНОВЛЕНО' : 'СЕЗОН ЗАКРЫТ');
     put(updVal, (s.live && s.updated?.[board]) || s.date);
     selectedNick = '';
-    const f = list.querySelector('li'); if (f) selectPlayer(f, true);
+    const f = list.querySelector('li'); [title, placeTitleEl, placeTensEl, placeOnesEl, counterTensEl, counterOnesEl].forEach(el => cancelAnimationFrame(el._raf || 0));
+    if (f) selectPlayer(f, true);
+    else status.textContent = 'Этот топ ещё не сохранён в админке';
   };
   $('.hof').addEventListener('click', e => {
     const t = e.target.closest('button');
@@ -540,14 +542,14 @@ initSideRays();
   mark();
   let ready = false;
   window.__hof = { get state() { return ready ? { n: si + 1, live: !!SEASONS[si].live, board } : null; } };
-  fetch('/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  fetch('/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     SEASONS.splice(0, SEASONS.length,
       ...d.past.map((x, i) => ({ ...x, name: `SEASON ${i + 1}` })),
-      { ...d.current, name: `SEASON ${d.past.length + 1} (CURRENT)`, live: true });
+      { date: '', ...d.current, name: `SEASON ${d.past.length + 1} (CURRENT)`, live: true });
     const saved = sessionStorage.getItem('np_hof'); sessionStorage.removeItem('np_hof');
     si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
     ready = true; tabs(); render(false);
-  }).catch(() => { status.textContent = 'Не удалось загрузить сезоны'; });
+  }).catch(e => { status.textContent = `Не удалось загрузить топ с сервера (${e})`; });
 
   const first = list.querySelector('li[data-nick]');
   if (first) selectPlayer(first);
