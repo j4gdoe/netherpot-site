@@ -777,11 +777,76 @@ initSideRays();
 <script>
 (function(){
   var canvas=document.getElementById('starfield-canvas');if(!canvas)return;
-  var ctx=canvas.getContext('2d'),W,H,DPR=Math.min(window.devicePixelRatio||1,2),stars=[],mx=0,my=0,tx=0,ty=0;
-  function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);stars=new Array(Math.min(55,Math.max(24,Math.round((W*H)/30000)))).fill(0).map(function(){return{x:Math.random()*W,y:Math.random()*H,z:Math.random()*0.75+0.25,r:Math.random()*1.5+0.6,tw:Math.random()*Math.PI*2};});}
+  var ctx=canvas.getContext('2d'),W=1,H=1,DPR=Math.min(window.devicePixelRatio||1,2),flakes=[],mx=0,my=0,tx=0,ty=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isHall=/^\/hall/i.test(location.pathname);
+  var rgb=isHall?'255,222,126':'232,242,255';
+  var sprites=[];
+  function makeFlake(kind){
+    var c=document.createElement('canvas'),S=44,cx=S/2,g=c.getContext('2d');
+    c.width=S;c.height=S;
+    g.strokeStyle='rgb('+rgb+')';g.fillStyle='rgb('+rgb+')';g.lineCap='round';
+    g.lineWidth=kind===0?2.1:1.7;
+    var R=16;
+    for(var a=0;a<6;a++){
+      var ang=a*Math.PI/3,ca=Math.cos(ang),sa=Math.sin(ang);
+      g.beginPath();g.moveTo(cx,cx);g.lineTo(cx+ca*R,cx+sa*R);g.stroke();
+      if(kind>0){
+        var b1=R*0.56,len=R*(kind===1?0.34:0.26);
+        for(var s=-1;s<=1;s+=2){
+          var ba=ang+s*0.65;
+          g.beginPath();g.moveTo(cx+ca*b1,cx+sa*b1);
+          g.lineTo(cx+ca*b1+Math.cos(ba)*len,cx+sa*b1+Math.sin(ba)*len);g.stroke();
+        }
+      }
+      if(kind===2){
+        var b2=R*0.32,aNext=(a+1)*Math.PI/3;
+        g.beginPath();g.moveTo(cx+ca*b2,cx+sa*b2);
+        g.lineTo(cx+Math.cos(aNext)*b2,cx+Math.sin(aNext)*b2);g.stroke();
+      }
+    }
+    g.beginPath();g.arc(cx,cx,1.6,0,Math.PI*2);g.fill();
+    return c;
+  }
+  for(var k=0;k<3;k++)sprites.push(makeFlake(k));
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*DPR;canvas.height=H*DPR;
+    canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var count=Math.min(54,Math.max(24,Math.round((W*H)/28000)));
+    flakes=new Array(count).fill(0).map(function(_,i){
+      var z=Math.random()*0.75+0.25;
+      return{
+        x:Math.random()*W,y:Math.random()*H,z:z,
+        sz:6+z*9.5,
+        rot:Math.random()*Math.PI*2,
+        spin:(Math.random()<0.5?-1:1)*(0.22+Math.random()*0.48),
+        tw:Math.random()*Math.PI*2,
+        sp:sprites[i%3]
+      };
+    });
+  }
   function onMove(e){tx=(e.touches?e.touches[0].clientX:e.clientX)/W-0.5;ty=(e.touches?e.touches[0].clientY:e.clientY)/H-0.5;}
   window.addEventListener('resize',resize);window.addEventListener('mousemove',onMove,{passive:true});window.addEventListener('touchmove',onMove,{passive:true});resize();
-  function draw(t){mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;ctx.clearRect(0,0,W,H);var sec=t*0.001;for(var i=0;i<stars.length;i++){var s=stars[i],d=s.z,sway=Math.sin(sec*0.55+s.tw)*22*d,wx=(((s.x+sway-mx*34*d)%W)+W)%W,wy=(((s.y+sec*(12+18*d)-my*24*d)%H)+H)%H,a=(0.14+0.30*d)*(0.75+0.25*Math.sin(sec*1.1+s.tw)),r=s.r*d+0.35;ctx.beginPath();ctx.arc(wx,wy,r,0,Math.PI*2);ctx.fillStyle='rgba(235,244,255,'+a.toFixed(3)+')';ctx.fill();}requestAnimationFrame(draw);}
+  function draw(t){
+    mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;
+    ctx.clearRect(0,0,W,H);
+    var sec=reduced?0:t*0.001;
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i],d=f.z,sway=Math.sin(sec*0.55+f.tw)*24*d;
+      var wx=(((f.x+sway-mx*34*d)%W)+W)%W;
+      var wy=(((f.y+sec*(14+22*d)-my*24*d)%H)+H)%H;
+      var a=(0.16+0.36*d)*(0.8+0.2*Math.sin(sec*1.1+f.tw));
+      ctx.save();
+      ctx.globalAlpha=a;
+      ctx.translate(wx,wy);
+      ctx.rotate(f.rot+sec*f.spin);
+      ctx.drawImage(f.sp,-f.sz*0.5,-f.sz*0.5,f.sz,f.sz);
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
   requestAnimationFrame(draw);
 })();
 </script>
