@@ -160,7 +160,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
             <span class="mono-num"><span id="placeHash" style="color:#EAB308">#</span><span class="place-rank-digit" id="placeTens">0</span><span class="place-rank-digit" id="placeOnes">1</span></span>
           </span>
         </div>
-        <h1 class="showcase-nick profile-nick" id="lbSkinTitle">—</h1>
+        <h1 class="showcase-nick profile-nick" id="lbSkinTitle"></h1>
       </div>
     </div>
     <div class="profile-divider" aria-hidden="true"></div>
@@ -549,6 +549,7 @@ initSideRays();
     const saved = sessionStorage.getItem('np_hof'); sessionStorage.removeItem('np_hof');
     si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
     ready = true; tabs(); render(false);
+    window.__hofLoaded = true; window.__scrambleData?.();
   }).catch(e => { status.textContent = `Не удалось загрузить топ с сервера (${e})`; });
 
   const first = list.querySelector('li[data-nick]');
@@ -652,12 +653,8 @@ initSideRays();
       run(el,900,"ltr");
     }).observe(el,{childList:true,characterData:true,subtree:true});
   }
-  function start(){
-    run(document.querySelector(".scroll-hint"),2000,"ltr");
-    run(document.querySelector(".showcase-brand"),2000,"center");
-    
+  function data(){
     run(document.getElementById("updVal"),2000,"ltr");
-    document.querySelectorAll(".scramble-text").forEach(function(el){run(el,2000,"ltr");});
     document.querySelectorAll(".showcase-roster .lb li .nm").forEach(function(el){run(el,2000,"ltr");});
     document.querySelectorAll(".showcase-roster .lb li .rk").forEach(function(el){run(el,2000,"ltr");});
     runKinetic(document.getElementById("placeTitle"),2000);
@@ -667,6 +664,15 @@ initSideRays();
     runKinetic(document.getElementById("lbSkinTitle"),2000);
     runKinetic(document.getElementById("counterTens"),2000,0.4);
     runKinetic(document.getElementById("counterOnes"),2000,0.7);
+    run(document.querySelector(".profile-tag .mono-part"),2000,"ltr");
+    run(document.querySelector("#updText .scramble-text"),2000,"ltr");
+  }
+  function start(){
+    run(document.querySelector(".scroll-hint"),2000,"ltr");
+    run(document.querySelector(".showcase-brand"),2000,"center");
+    
+    document.querySelectorAll(".scramble-text").forEach(function(el){run(el,2000,"ltr");});
+    if(window.__hofLoaded)data();else window.__scrambleData=data;
     watchBadge("cistierBadge");
     watchBadge("mytierBadge");
   }
