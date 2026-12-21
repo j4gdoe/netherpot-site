@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none}
-#side-rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 15%,#141720 0%,#0A0A0C 55%,#070709 100%)}
+#side-rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 15%,#0d182d 0%,#0A0A0C 58%,#070709 100%)}
 #side-rays canvas,#starfield canvas{display:block;width:100%;height:100%}
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 #np-curtain{position:fixed;inset:0;z-index:9999;background:#0A0A0C;pointer-events:none;opacity:0;transition:opacity .42s cubic-bezier(.22,1,.36,1)}
@@ -122,6 +122,20 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 @media(prefers-reduced-motion:reduce){.kinetic-line.in .char,.kinetic-line.out .char{animation:none!important}*{transition:none!important}}
 </style>
 
+<!-- np-meta:start -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C.I.S NetherPot">
+<meta property="og:url" content="https://netherpot.fun/overall/">
+<meta property="og:title" content="TOP 10 OVERALL — C.I.S">
+<meta property="og:description" content="Элита СНГ NetherPot (LT2–HT1): 10 сильнейших игроков общего рейтинга.">
+<meta property="og:image" content="https://netherpot.fun/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOP 10 OVERALL — C.I.S">
+<meta name="twitter:description" content="Элита СНГ NetherPot (LT2–HT1): 10 сильнейших игроков общего рейтинга.">
+<meta name="twitter:image" content="https://netherpot.fun/og-image.png">
+<!-- np-meta:end -->
 </head>
 <body data-page="leaderboard" data-rank="1">
 <div id="np-curtain" aria-hidden="true"></div>
@@ -177,7 +191,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
   </div>
   <aside class="showcase-roster" aria-label="Топ 10 игроков"><ol class="lb" id="lb"></ol></aside>
   <a class="back-home-bottom" href="/"><span class="esc-key scramble-text">ESC</span> <span class="scramble-text">НА ГЛАВНУЮ</span></a>
-  <div class="showcase-counter"><span class="showcase-counter-rank"><span class="showcase-counter-digits"><span class="showcase-counter-digit" id="counterTens">0</span><span class="showcase-counter-digit" id="counterOnes">1</span></span><span class="scramble-text" style="color:rgba(250,250,250,.35);font-weight:400"> / 10</span></span><span class="scramble-text">SCROLL</span></div>
+  <div class="showcase-counter"><span class="showcase-counter-rank"><span class="showcase-counter-digits"><span class="showcase-counter-digit" id="counterTens">0</span><span class="showcase-counter-digit" id="counterOnes">1</span></span><span class="scramble-text" style="color:rgba(250,250,250,.35);font-weight:400"> / 10</span></span></div>
   <div class="showcase-updated" id="updText"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
 </div>
 <script>
@@ -227,7 +241,7 @@ function initSideRays(){
   const gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
   if(!gl){container.style.background="radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.08),transparent 35%),#0A0A0C";return}
   const shader=link(gl);if(!shader)return;
-  const settings={colorA:parseColor("#FFFFFF"),colorB:parseColor("#71717A"),blend:.5,frame:ORIGINS["top-right"],speed:.8,intensity:1.08,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.7,glow:1.15,saturation:.35,dust:0,followMouse:true,mouseInfluence:.4,opacity:.82,maxRatio:2};
+  const settings={colorA:parseColor("#EAF4FF"),colorB:parseColor("#60A5FA"),blend:.48,frame:ORIGINS["top-right"],speed:.8,intensity:1.16,spread:.46,density:5,sharpness:.52,tilt:0,falloff:1.65,glow:1.24,saturation:.72,dust:0,followMouse:true,mouseInfluence:.4,opacity:.82,maxRatio:2};
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,vao=gl.createVertexArray(),size={width:1,height:1},pointer={x:0,y:0,inside:false},aim={value:0,velocity:0},focus={angle:0,strength:0};
   let time=Math.random()*100,reveal=reduced?1:0,raf=0,last=0,visible=true,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
   function applyResize(){const rect=container.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,settings.maxRatio,Math.sqrt(PIXEL_BUDGET/(w*h))),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}size.width=w;size.height=h}
@@ -764,10 +778,10 @@ initSideRays();
 (function(){
   var canvas=document.getElementById('starfield-canvas');if(!canvas)return;
   var ctx=canvas.getContext('2d'),W,H,DPR=Math.min(window.devicePixelRatio||1,2),stars=[],mx=0,my=0,tx=0,ty=0;
-  function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);stars=new Array(Math.round((W*H)/9000)).fill(0).map(function(){return{x:Math.random()*W,y:Math.random()*H,z:Math.random()*0.8+0.2,r:Math.random()*1.3+0.3,tw:Math.random()*Math.PI*2};});}
+  function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);stars=new Array(Math.min(55,Math.max(24,Math.round((W*H)/30000)))).fill(0).map(function(){return{x:Math.random()*W,y:Math.random()*H,z:Math.random()*0.75+0.25,r:Math.random()*1.5+0.6,tw:Math.random()*Math.PI*2};});}
   function onMove(e){tx=(e.touches?e.touches[0].clientX:e.clientX)/W-0.5;ty=(e.touches?e.touches[0].clientY:e.clientY)/H-0.5;}
   window.addEventListener('resize',resize);window.addEventListener('mousemove',onMove,{passive:true});window.addEventListener('touchmove',onMove,{passive:true});resize();
-  function draw(t){mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;ctx.clearRect(0,0,W,H);for(var i=0;i<stars.length;i++){var s=stars[i],d=s.z,wx=(((s.x-mx*40*d)%W)+W)%W,wy=(((s.y-my*40*d)%H)+H)%H,tw=0.6+0.4*Math.sin(t*0.002+s.tw);ctx.beginPath();ctx.arc(wx,wy,s.r*d+0.2,0,Math.PI*2);ctx.fillStyle='rgba(232,242,255,'+((0.35+0.5*tw)*d)+')';ctx.fill();}requestAnimationFrame(draw);}
+  function draw(t){mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;ctx.clearRect(0,0,W,H);var sec=t*0.001;for(var i=0;i<stars.length;i++){var s=stars[i],d=s.z,sway=Math.sin(sec*0.55+s.tw)*22*d,wx=(((s.x+sway-mx*34*d)%W)+W)%W,wy=(((s.y+sec*(12+18*d)-my*24*d)%H)+H)%H,a=(0.14+0.30*d)*(0.75+0.25*Math.sin(sec*1.1+s.tw)),r=s.r*d+0.35;ctx.beginPath();ctx.arc(wx,wy,r,0,Math.PI*2);ctx.fillStyle='rgba(235,244,255,'+a.toFixed(3)+')';ctx.fill();}requestAnimationFrame(draw);}
   requestAnimationFrame(draw);
 })();
 </script>
