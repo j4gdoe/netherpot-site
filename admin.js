@@ -3,7 +3,7 @@
   const hasUiCookie = () => document.cookie.split(';').some(c => c.trim() === 'np_ui=1');
   const isHome = () => /^\/(?:index(?:\.html)?)?$/i.test(location.pathname);
   let authed = false;
-  const isHall = () => /^\/hall(?:\.html)?$/i.test(location.pathname);
+  const isHall = () => /^\/hall(?:\/(?:index\.html)?)?$/i.test(location.pathname);
 
   const board = () => {
     if (/overall/.test(location.pathname)) return 'overall';
