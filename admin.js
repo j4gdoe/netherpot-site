@@ -3,6 +3,7 @@
   const hasUiCookie = () => document.cookie.split(';').some(c => c.trim() === 'np_ui=1');
   const isHome = () => /^\/(?:index(?:\.html)?)?$/i.test(location.pathname);
   let authed = false;
+  const isHall = () => /^\/hall(?:\.html)?$/i.test(location.pathname);
 
   const board = () => {
     if (/overall/.test(location.pathname)) return 'overall';
@@ -443,6 +444,7 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
   }
 
   function decorate() {
+    if (isHall()) return decorateHall();
     document.querySelectorAll('.np-edit').forEach(b => { if (!authed) b.remove(); });
     if (!authed) return;
     document.querySelectorAll('#lb li[data-nick]').forEach(li => {
@@ -462,6 +464,46 @@ html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filt
       b.addEventListener('keydown', e => e.stopPropagation());
       upd.appendChild(b);
     }
+  }
+
+  async function hallSave(body) {
+    try {
+      const r = await fetch('/api/seasons', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { authed = false; sync(); return 'Сессия истекла, перейди на главную и войди заново'; }
+      if (!r.ok) return j.error || 'Не удалось сохранить';
+    } catch { return 'Нет связи с сервером'; }
+    sessionStorage.setItem('np_hof', String(body.season - 1));
+    location.reload();
+  }
+
+  function decorateHall() {
+    document.querySelectorAll('.np-edit, .np-close').forEach(el => el.remove());
+    const h = window.__hof && window.__hof.state;
+    if (!authed || !h) return;
+    const make = (cls, text, onClick) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.textContent = text;
+      b.addEventListener('click', e => { e.stopPropagation(); onClick(); });
+      b.addEventListener('keydown', e => e.stopPropagation());
+      return b;
+    };
+    if (h.live) {
+      $('.hof').appendChild(make('np-close', `Завершить сезон ${h.n}`, () => dialog({
+        title: `Чтобы завершить сезон ${h.n}, введи ${h.n}`, max: 3,
+        onSubmit: async v => v === String(h.n) ? hallSave({ action: 'close', season: h.n }) : `Введи ${h.n}`
+      })));
+      return;
+    }
+    const rows = [...document.querySelectorAll('#lb li[data-nick]')];
+    rows.forEach((li, i) => li.appendChild(make('np-edit', '✎', () => dialog({
+      title: `Сезон ${h.n}: ник для места #${i + 1}`, value: li.dataset.nick, max: 16,
+      onSubmit: async nick => {
+        const players = rows.map(r => r.dataset.nick);
+        players[i] = nick;
+        return hallSave({ action: 'edit', season: h.n, board: h.board, players });
+      }
+    }))));
   }
 
   function patchCache(mut) {

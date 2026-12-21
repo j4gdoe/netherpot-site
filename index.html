@@ -46,6 +46,7 @@ a.lb-choose-rating:hover{color:#ffffff}
 <nav id="lb-buttons" class="lb-buttons" aria-label="Рейтинги">
   <button type="button" class="lb-btn lb-btn-intro-0" data-href="overall.html"><span class="lb-label">TOP 10 OVERALL</span></button>
   <button type="button" class="lb-btn lb-btn-intro-1" data-href="lt3.html"><span class="lb-label">TOP 10 LT3+</span></button>
+  <button type="button" class="lb-btn lb-btn-intro-2" data-href="hall.html"><span class="lb-label">HALL OF FAME</span></button>
 </nav>
 <style>
 .lb-btn{position:relative;display:flex;align-items:baseline;font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0.14em;color:rgba(232,242,255,0.65);background:none;border:none;padding:0 0 6px 0;cursor:pointer;white-space:nowrap;transition:color .2s ease}
@@ -66,9 +67,10 @@ a.lb-choose-rating{animation:lb-discord-intro 1.4s cubic-bezier(.22,1,.36,1) bot
 .lb-btn{transition:color .2s ease}
 .lb-btn-intro-0{animation:lb-btn-enter 1.2s cubic-bezier(.22,1,.36,1) 0s both}
 .lb-btn-intro-1{animation:lb-btn-enter 1.2s cubic-bezier(.22,1,.36,1) .25s both}
+.lb-btn-intro-2{animation:lb-btn-enter 1.2s cubic-bezier(.22,1,.36,1) .5s both}
 @keyframes lb-btn-enter{0%{opacity:0;transform:translateX(16px)}100%{opacity:1;transform:translateX(0)}}
 @media (max-width:640px){.lb-rating-label,.lb-players-count,.lb-choose-rating{left:20px;font-size:11px}.lb-rating-label{top:calc(50% - 54px)}.lb-players-count{top:calc(50% + 2.5vh + 48px)}.lb-nethpot{top:14px;font-size:18px}.lb-choose-rating{top:18px}.lb-buttons{left:50%;right:auto;top:auto;bottom:62px;transform:translateX(-50%);gap:16px;align-items:center}.lb-btn{justify-content:center}}
-@media (prefers-reduced-motion: reduce){.lb-rating-label,.lb-rating-label::after,.lb-players-count,.lb-players-count::after,.lb-choose-rating,.lb-choose-rating::after,.lb-nethpot,.lb-btn-intro-0,.lb-btn-intro-1{animation:none}#np-curtain,#tech-text{transition:none!important}}
+@media (prefers-reduced-motion: reduce){.lb-rating-label,.lb-rating-label::after,.lb-players-count,.lb-players-count::after,.lb-choose-rating,.lb-choose-rating::after,.lb-nethpot,.lb-btn-intro-0,.lb-btn-intro-1,.lb-btn-intro-2{animation:none}#np-curtain,#tech-text{transition:none!important}}
 </style>
 <script>
 (function(){
