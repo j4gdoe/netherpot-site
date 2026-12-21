@@ -14,12 +14,12 @@
   st.textContent = `
 #npBtn{
   position:fixed;left:60px;bottom:18px;z-index:20;
-  height:auto;padding:0 0 3px 0;margin:0;
+  height:auto;padding:0 0 2px 0;margin:0;
   display:inline-flex;align-items:center;justify-content:flex-start;
   border:none;border-bottom:1px solid currentColor;border-radius:0;
   background:transparent;
   color:#8594ad;
-  font:500 13px/1.1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:500 10px/1.1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.08em;
   text-transform:uppercase;
   cursor:pointer;outline:none;
@@ -41,7 +41,7 @@
 #npBtn.np-authed:hover{background:transparent;border:none;border-bottom:1px solid currentColor;color:#ffffff}
 html.np-leaving #npBtn,html.np-leaving #npBtn.np-authed{opacity:0!important;filter:blur(3px)!important;pointer-events:none!important}
 @media(max-width:640px){
-  #npBtn{left:20px;bottom:16px;font-size:11px}
+  #npBtn{left:20px;bottom:16px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
   #npBtn{transition:none}
