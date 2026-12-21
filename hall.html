@@ -9,6 +9,7 @@
 <script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://minotar.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0C;--fg:#FAFAFA;--accent:#EAB308;--rk:234,179,8;--sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -282,7 +283,7 @@ initSideRays();
   };
   list.innerHTML = PL.map(rowHtml).join('');
 
-  if (!window.skinview3d?.SkinViewer) { status.textContent = '3D-просмотрщик временно недоступен'; return; }
+  if (!window.skinview3d?.SkinViewer) { status.textContent = '3D-просмотрщик временно недоступен'; window.__npEnterReady?.(); return; }
 
   const SKIN_CACHE_NAME = 'nethpot-skin-textures-v1';
   const skinSourcePromises = new Map();
@@ -306,7 +307,9 @@ initSideRays();
     skinSourcePromises.set(url, p);
     return p;
   };
-  PL.forEach(n => { const url = minotarSkinUrl(n); const img = new Image(); img.decoding = 'async'; img.src = url; getCachedSkinSource(url).catch(() => {}); });
+  const preloadSkins = nicks => {
+    nicks.forEach(n => { getCachedSkinSource(minotarSkinUrl(n)).catch(() => {}); });
+  };
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const escText = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -467,6 +470,8 @@ initSideRays();
       introSpinFrom = -(DEG80 + currentBaseYaw);
       introSpinStart = performance.now();
       applySkinPose(introSpinStart);
+      if (loaded) viewer.render();
+      window.__npEnterReady?.();
       void canvas.offsetWidth;
       if (isFirst) {
         requestAnimationFrame(() => { canvas.style.transition = 'opacity .55s ease, transform .72s cubic-bezier(.16,1,.3,1)'; canvas.style.opacity = '1'; canvas.style.transform = 'translate3d(0,0,0) scale(1)'; });
@@ -482,7 +487,11 @@ initSideRays();
           }
         });
       }
-    } else { canvas.style.transition = 'none'; canvas.style.opacity = '1'; canvas.style.transform = 'translate3d(0,0,0)'; if (snap) snap.remove(); }
+    } else {
+      if (loaded) { applySkinPose(performance.now()); viewer.render(); }
+      window.__npEnterReady?.();
+      canvas.style.transition = 'none'; canvas.style.opacity = '1'; canvas.style.transform = 'translate3d(0,0,0)'; if (snap) snap.remove();
+    }
   }
 
   list.addEventListener('click', e => { const row = e.target.closest('li[data-nick]'); if (row) selectPlayer(row); });
@@ -524,15 +533,21 @@ initSideRays();
     if (animate) await fade(false);
     if (id !== swapId) return;
     const s = SEASONS[si];
-    list.innerHTML = s[board].filter(okNick).map(rowHtml).join('');
+    const nicks = (s[board] || []).filter(okNick);
+    list.innerHTML = nicks.map(rowHtml).join('');
     if (animate) fade(true);
     put($('.profile-tag .mono-part'), board === 'lt3' ? 'LT3+' : 'OVERALL');
     put($('#updText .scramble-text'), s.live ? 'ОБНОВЛЕНО' : 'СЕЗОН ЗАКРЫТ');
     put(updVal, (s.live && s.updated?.[board]) || s.date);
     selectedNick = '';
     const f = list.querySelector('li'); [title, placeTitleEl, placeTensEl, placeOnesEl, counterTensEl, counterOnesEl].forEach(el => cancelAnimationFrame(el._raf || 0));
-    if (f) selectPlayer(f, true);
-    else status.textContent = 'Этот топ ещё не сохранён в админке';
+    if (f) {
+      selectPlayer(f, true);
+      preloadSkins(nicks.slice(1));
+    } else {
+      status.textContent = 'Этот топ ещё не сохранён в админке';
+      window.__npEnterReady?.();
+    }
   };
   $('.hof').addEventListener('click', e => {
     const t = e.target.closest('button');
@@ -543,18 +558,43 @@ initSideRays();
   mark();
   let ready = false;
   window.__hof = { get state() { return ready ? { n: si + 1, live: !!SEASONS[si].live, board } : null; } };
-  fetch('/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  const applySeasons = d => {
     SEASONS.splice(0, SEASONS.length,
-      ...d.past.map((x, i) => ({ ...x, name: `SEASON ${i + 1}` })),
-      { date: '', ...d.current, name: `SEASON ${d.past.length + 1} (CURRENT)`, live: true });
-    const saved = sessionStorage.getItem('np_hof'); sessionStorage.removeItem('np_hof');
-    si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
-    ready = true; tabs(); render(false);
-    window.__hofLoaded = true; window.__scrambleData?.();
-  }).catch(e => { status.textContent = `Не удалось загрузить топ с сервера (${e})`; });
+      ...(d.past || []).map((x, i) => ({ ...x, name: `SEASON ${i + 1}` })),
+      { date: '', ...(d.current || {}), name: `SEASON ${(d.past || []).length + 1} (CURRENT)`, live: true });
+  };
+  const saved = sessionStorage.getItem('np_hof'); sessionStorage.removeItem('np_hof');
+  try {
+    const cached = JSON.parse(localStorage.getItem('np_seasons_cache') || 'null');
+    if (cached && (Array.isArray(cached.past) || cached.current)) {
+      applySeasons(cached);
+      si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
+      ready = true; tabs(); render(false);
+      window.__hofLoaded = true; window.__scrambleData?.();
+    }
+  } catch (_) {}
+
+  fetch('/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+    try { localStorage.setItem('np_seasons_cache', JSON.stringify(d)); } catch (_) {}
+    const prevSnap = ready ? JSON.stringify(SEASONS) : '';
+    applySeasons(d);
+    if (!ready) {
+      si = saved !== null && SEASONS[saved] ? +saved : Math.max(0, SEASONS.length - 2);
+      ready = true; tabs(); render(false);
+      window.__hofLoaded = true; window.__scrambleData?.();
+    } else if (JSON.stringify(SEASONS) !== prevSnap) {
+      si = Math.min(si, Math.max(0, SEASONS.length - 1));
+      tabs(); render(false);
+    }
+  }).catch(e => {
+    if (!ready) {
+      status.textContent = `Не удалось загрузить топ с сервера (${e})`;
+      window.__npEnterReady?.();
+    }
+  });
 
   const first = list.querySelector('li[data-nick]');
-  if (first) selectPlayer(first);
+  if (first && !ready) selectPlayer(first);
 })();
 </script>
 <script>
@@ -696,7 +736,16 @@ initSideRays();
 <script>
 (function(){
   var doc=document.documentElement,leaving=false,reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(doc.classList.contains('np-entering')){requestAnimationFrame(function(){requestAnimationFrame(function(){doc.classList.remove('np-entering');});});}
+  if(doc.classList.contains('np-entering')){
+    var revealed=false;
+    var reveal=function(){
+      if(revealed)return;
+      revealed=true;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){doc.classList.remove('np-entering');});});
+    };
+    window.__npEnterReady=reveal;
+    setTimeout(reveal,900);
+  }
   window.addEventListener('pageshow',function(){leaving=false;doc.classList.remove('np-leaving','np-entering');});
   window.__npGo=function(url){
     if(!url||leaving)return;
