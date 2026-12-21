@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none}
-#side-rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 15%,#1d1607 0%,#0A0A0C 55%,#070709 100%)}
+#side-rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 15%,#1a170b 0%,#0A0A0C 55%,#070709 100%)}
 #side-rays canvas,#starfield canvas{display:block;width:100%;height:100%}
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 #np-curtain{position:fixed;inset:0;z-index:9999;background:#0A0A0C;pointer-events:none;opacity:0;transition:opacity .42s cubic-bezier(.22,1,.36,1)}
@@ -235,9 +235,9 @@ function link(gl){const v=compile(gl,gl.VERTEX_SHADER,VERTEX),f=compile(gl,gl.FR
 function initSideRays(){
   const container=document.getElementById("side-rays"),canvas=document.getElementById("rays-canvas");
   const gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
-  if(!gl){container.style.background="radial-gradient(ellipse at 80% 10%,rgba(234,179,8,.18),transparent 35%),#0A0A0C";return}
+  if(!gl){container.style.background="radial-gradient(ellipse at 80% 10%,rgba(255,228,110,.16),transparent 35%),#0A0A0C";return}
   const shader=link(gl);if(!shader)return;
-  const settings={colorA:parseColor("#FFD36A"),colorB:parseColor("#C8890E"),blend:.5,frame:ORIGINS["top-right"],speed:.8,intensity:1.08,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.7,glow:1.15,saturation:1,dust:0,followMouse:true,mouseInfluence:.4,opacity:.82,maxRatio:2};
+  const settings={colorA:parseColor("#FFE875"),colorB:parseColor("#F3CF5A"),blend:.5,frame:ORIGINS["top-right"],speed:.8,intensity:1.0,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.7,glow:1.02,saturation:.92,dust:0,followMouse:true,mouseInfluence:.4,opacity:.78,maxRatio:2};
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,vao=gl.createVertexArray(),size={width:1,height:1},pointer={x:0,y:0,inside:false},aim={value:0,velocity:0},focus={angle:0,strength:0};
   let time=Math.random()*100,reveal=reduced?1:0,raf=0,last=0,visible=true,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
   function applyResize(){const rect=container.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,settings.maxRatio,Math.sqrt(PIXEL_BUDGET/(w*h))),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}size.width=w;size.height=h}
