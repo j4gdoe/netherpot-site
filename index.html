@@ -388,30 +388,33 @@ initSideRays();
 })();
 </script>
 <script>
-fetch('/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
-fetch('/api/seasons',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d)return;
-  try{localStorage.setItem('np_seasons_cache',JSON.stringify(d));}catch(e){}
-  var list=[];
-  if(Array.isArray(d.past)&&d.past.length){
-    var def=d.past[d.past.length-1];
-    if(def&&Array.isArray(def.overall))list=list.concat(def.overall.slice(0,3));
-    if(def&&Array.isArray(def.lt3))list=list.concat(def.lt3.slice(0,1));
-  }
-  if(d.current&&Array.isArray(d.current.overall))list=list.concat(d.current.overall.slice(0,2));
-  var seen={};
-  list=list.filter(function(n){return typeof n==='string'&&/^[A-Za-z0-9_]{3,16}$/.test(n)&&!seen[n]&&(seen[n]=1);});
-  if('caches'in window&&list.length){
-    caches.open('nethpot-skin-textures-v1').then(function(cache){
-      list.forEach(function(n){
-        var u='https://minotar.net/skin/'+encodeURIComponent(n);
-        cache.match(u).then(function(m){
-          if(!m)fetch(u,{mode:'cors',cache:'force-cache'}).then(function(res){if(res.ok&&res.type!=='opaque')cache.put(u,res);}).catch(function(){});
-        }).catch(function(){});
-      });
-    }).catch(function(){});
-  }
-}).catch(()=>{});
+(() => {
+  const API_BASE='https://functions.yandexcloud.net/d4e8t3j741ndttt1jvk4';
+  fetch(`${API_BASE}/api/players`).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
+  fetch(`${API_BASE}/api/seasons`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d)return;
+    try{localStorage.setItem('np_seasons_cache',JSON.stringify(d));}catch(e){}
+    var list=[];
+    if(Array.isArray(d.past)&&d.past.length){
+      var def=d.past[d.past.length-1];
+      if(def&&Array.isArray(def.overall))list=list.concat(def.overall.slice(0,3));
+      if(def&&Array.isArray(def.lt3))list=list.concat(def.lt3.slice(0,1));
+    }
+    if(d.current&&Array.isArray(d.current.overall))list=list.concat(d.current.overall.slice(0,2));
+    var seen={};
+    list=list.filter(function(n){return typeof n==='string'&&/^[A-Za-z0-9_]{3,16}$/.test(n)&&!seen[n]&&(seen[n]=1);});
+    if('caches'in window&&list.length){
+      caches.open('nethpot-skin-textures-v1').then(function(cache){
+        list.forEach(function(n){
+          var u='https://minotar.net/skin/'+encodeURIComponent(n);
+          cache.match(u).then(function(m){
+            if(!m)fetch(u,{mode:'cors',cache:'force-cache'}).then(function(res){if(res.ok&&res.type!=='opaque')cache.put(u,res);}).catch(function(){});
+          }).catch(function(){});
+        });
+      }).catch(function(){});
+    }
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
