@@ -120,16 +120,18 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
   .back-home-bottom{left:5%;bottom:3%;font-size:9px}.showcase-counter{bottom:3%;font-size:9px}.showcase-updated{right:5%;bottom:6.5%;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.kinetic-line.in .char,.kinetic-line.out .char{animation:none!important}*{transition:none!important}}
-.hof{position:absolute;z-index:11;top:56px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap}
-.hof div{display:flex;gap:26px}
-.hof button{background:none;border:0;border-bottom:1px solid transparent;padding:0 0 5px;cursor:pointer;font:600 12px var(--mono);letter-spacing:.14em;color:rgba(232,242,255,.45);transition:color .2s}
-.hof button:hover{color:#fff}
-.hof button[aria-pressed=true]{color:#fff;border-color:currentColor}
-#hofSeasons button[aria-pressed=true]{color:#EAB308}
-@media(max-width:640px){.hof{top:44px;gap:8px}.hof button{font-size:10px}}
-.hof{width:max-content;max-width:92vw}
-#hofSeasons{max-width:92vw;overflow-x:auto;scrollbar-width:none}
-.hof .np-close{font-size:10px;color:#EAB308;border:1px solid rgba(234,179,8,.5);padding:6px 10px}
+.hof{position:absolute;z-index:11;top:16px;left:0;right:0;margin:0 auto;width:max-content;max-width:92vw;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
+.hof div{display:flex;gap:34px;max-width:92vw;overflow-x:auto;scrollbar-width:none}
+.hof button:not(.np-close){display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:4px 0;cursor:pointer;font:500 16px/1 var(--mono);letter-spacing:.14em;color:rgba(250,250,250,.38);transition:color .22s}
+.hof button:not(.np-close)::after{content:"";width:0;height:1px;background:var(--accent);transition:width .28s cubic-bezier(.22,1,.36,1)}
+.hof #hofSeasons button{font-size:22px}
+.hof button:not(.np-close):hover{color:#FAFAFA}
+.hof button[aria-pressed=true]:not(.np-close){color:#FAFAFA;font-weight:600}
+.hof button[aria-pressed=true]:not(.np-close)::after{width:18px}
+.hof .np-close{position:fixed;top:18px;right:60px;background:none;cursor:pointer;font:600 11px var(--mono);color:#EAB308;border:1px solid rgba(234,179,8,.5);padding:6px 10px}
+@media(min-width:641px){.showcase-player-stage{top:12%}}
+@media(max-width:1000px){.hof{top:46px}.hof #hofSeasons button{font-size:16px}.hof button:not(.np-close){font-size:13px}}
+@media(max-width:640px){.hof{top:40px;gap:4px}.hof div{gap:20px}.hof #hofSeasons button{font-size:13px}.hof button:not(.np-close){font-size:11px}.hof .np-close{right:20px;font-size:9px}.showcase-player-stage{top:14%}}
 </style>
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
@@ -147,7 +149,6 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 <div id="starfield" aria-hidden="true"><canvas id="starfield-canvas"></canvas></div>
 <div class="showcase-shell" id="lbLayout">
   <a class="scroll-hint" href="https://discord.gg/qeaUtAtmzH" target="_blank" rel="noopener noreferrer" aria-label="DISCORD ↗">DISCORD ↗</a>
-  <a class="showcase-brand" href="index.html" aria-label="C.I.S — главная">C.I.S</a>
   <nav class="hof" aria-label="Сезоны"><div id="hofSeasons"></div><div><button type="button" data-b="overall">OVERALL</button><button type="button" data-b="lt3">LT3+</button></div></nav>
   
   <section class="showcase-info player-profile" id="showcaseInfo" aria-label="Профиль игрока">
