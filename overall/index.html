@@ -374,16 +374,64 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
+  const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
+  let npLastT = performance.now();
+
   const applySkinPose = (now = performance.now()) => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - npLastT) / 1000));
+    npLastT = now;
+
     let spin = 0;
     if (introSpinFrom !== 0) {
       const t = Math.min(1, Math.max(0, (now - introSpinStart) / INTRO_SPIN_MS));
       spin = introSpinFrom * Math.pow(1 - t, 5);
       if (t >= 1) introSpinFrom = 0;
     }
-    if (viewer?.playerObject?.skin?.head) {
-      viewer.playerObject.skin.head.rotation.x = currentX;
-      viewer.playerObject.skin.head.rotation.y = currentY - currentBaseYaw;
+
+    const rank = Number(document.body.dataset.rank) || 1;
+    const b = reducedMotion ? 0 : Math.sin(now * 0.0022);
+    let tRaX = b * 0.035, tRaZ = -0.065 - b * 0.015;
+    let tLaX = -b * 0.035, tLaZ = 0.065 + b * 0.015;
+    let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
+
+    if (rank === 1) {
+      // Чемпион: руки V-образно вверх (без захода в голову)
+      tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
+      tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
+      tBX = -0.035;
+      tRlZ = -0.04; tLlZ = 0.04;
+    } else if (rank === 2) {
+      // Топ 2: спокойный приветственный взмах правой рукой
+      tRaX = -2.20;
+      tRaZ = -0.50 + (reducedMotion ? 0 : Math.sin(now * 0.0042) * 0.14);
+      tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
+      tRlX = -0.05; tLlX = 0.05;
+    } else if (rank === 3) {
+      // Топ 3: дружелюбный взмах левой рукой (чуть ниже и мягче)
+      tRaX = 0.06 + b * 0.025; tRaZ = -0.10 - b * 0.015;
+      tLaX = -1.92;
+      tLaZ = 0.42 + (reducedMotion ? 0 : Math.sin(now * 0.0036 + 1.1) * 0.11);
+      tRlX = 0.045; tLlX = -0.045;
+    }
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    npPose.raX += (tRaX - npPose.raX) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
+    npPose.laX += (tLaX - npPose.laX) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
+    npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
+    npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
+    npPose.bX  += (tBX  - npPose.bX)  * k;
+
+    const sk = viewer?.playerObject?.skin;
+    if (sk) {
+      if (sk.head) {
+        sk.head.rotation.x = currentX;
+        sk.head.rotation.y = currentY - currentBaseYaw;
+      }
+      if (sk.body) sk.body.rotation.x = npPose.bX;
+      if (sk.rightArm) { sk.rightArm.rotation.x = npPose.raX; sk.rightArm.rotation.z = npPose.raZ; }
+      if (sk.leftArm)  { sk.leftArm.rotation.x  = npPose.laX; sk.leftArm.rotation.z  = npPose.laZ; }
+      if (sk.rightLeg) { sk.rightLeg.rotation.x = npPose.rlX; sk.rightLeg.rotation.z = npPose.rlZ; }
+      if (sk.leftLeg)  { sk.leftLeg.rotation.x  = npPose.llX; sk.leftLeg.rotation.z  = npPose.llZ; }
     }
     if (viewer?.playerObject) {
       viewer.playerObject.rotation.x = currentX * 0.08;
@@ -693,5 +741,48 @@ initSideRays();
   });
 })();
 </script>
+<!-- np-copy:start -->
+<style>
+  #lbSkinTitle{cursor:pointer;position:relative}
+  #lbSkinTitle::after{content:"copied";position:absolute;left:0;top:50%;transform:translateY(calc(-50% + 4px));font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1)}
+  #lbSkinTitle .kinetic{transition:opacity .16s ease}
+  #lbSkinTitle.np-copied .kinetic{opacity:0!important}
+  #lbSkinTitle.np-copied::after{opacity:1;transform:translateY(-50%)}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('lbSkinTitle');
+  if(!el)return;
+  var timer=0;
+  function getNick(){
+    var row=document.querySelector('#lb li.selected-player[data-nick]');
+    if(row)return row.dataset.nick.trim();
+    var sr=el.querySelector('.sr-only');
+    return (sr?sr.textContent:el.textContent||'').trim();
+  }
+  function fallbackCopy(t){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=t;ta.style.cssText='position:fixed;opacity:0;left:-9999px';
+      document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    }catch(_){}
+  }
+  el.addEventListener('click',function(){
+    var nick=getNick();
+    if(!nick)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(nick).catch(function(){fallbackCopy(nick);});
+    }else fallbackCopy(nick);
+    el.classList.add('np-copied');
+    clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('np-copied');},1000);
+  });
+  window.addEventListener('np:select',function(){
+    clearTimeout(timer);
+    el.classList.remove('np-copied');
+  });
+})();
+</script>
+<!-- np-copy:end -->
 </body>
 </html>
