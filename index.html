@@ -33,9 +33,88 @@ a.lb-choose-rating:hover{color:#ffffff}
 .lb-nethpot{position:fixed;left:0;right:0;top:18px;text-align:center;z-index:2;margin:0;color:#FAFAFA;opacity:.95;font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:22px;letter-spacing:0.22em;pointer-events:none;white-space:nowrap}
 .lb-buttons{position:fixed;right:60px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:22px;align-items:flex-end}
 </style>
+<!-- np-welcome:head:start -->
+<style id="np-welcome-style">
+  #np-welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(5, 5, 7, 0.78) 0%, rgba(3, 3, 5, 0.90) 100%);
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #np-welcome.is-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #np-welcome span {
+    font: 400 18px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    letter-spacing: 0.03em;
+    color: rgba(232, 242, 255, 0.94);
+    text-shadow: 0 0 24px rgba(150, 200, 255, 0.28);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #np-welcome.is-in span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #np-welcome.is-out span {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  html:not(.np-welcoming) #np-welcome {
+    display: none !important;
+  }
+  html.np-welcoming #choose-rating,
+  html.np-welcoming #nethpot-label,
+  html.np-welcoming #rating-label,
+  html.np-welcoming #players-count,
+  html.np-welcoming #tech-text,
+  html.np-welcoming #lb-buttons,
+  html.np-welcoming #npBtn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  html.np-welcoming #choose-rating,
+  html.np-welcoming #nethpot-label,
+  html.np-welcoming #rating-label,
+  html.np-welcoming #players-count,
+  html.np-welcoming #lb-buttons .lb-btn,
+  html.np-welcoming .lb-rating-label::after,
+  html.np-welcoming .lb-players-count::after,
+  html.np-welcoming .lb-choose-rating::after {
+    animation-play-state: paused !important;
+  }
+  html.np-welcome-done #tech-text {
+    transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (max-width: 640px) {
+    #np-welcome span { font-size: 16px; }
+  }
+</style>
+<script>
+try {
+  var npRed = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!npRed && !document.documentElement.classList.contains('np-entering') && !sessionStorage.getItem('np_welcomed')) {
+    document.documentElement.classList.add('np-welcoming');
+    sessionStorage.setItem('np_welcomed', '1');
+  }
+} catch (e) {}
+</script>
+<!-- np-welcome:head:end -->
 </head>
 <body>
 <div id="np-curtain" aria-hidden="true"></div>
+<!-- np-welcome:div:start -->
+<div id="np-welcome" aria-hidden="true"><span>welcome :)</span></div>
+<!-- np-welcome:div:end -->
 <div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
 <div id="starfield" aria-hidden="true"><canvas id="starfield-canvas"></canvas></div>
 <a id="choose-rating" class="lb-choose-rating" href="https://discord.gg/qeaUtAtmzH" target="_blank" rel="noopener noreferrer" aria-label="DISCORD ↗">DISCORD ↗</a>
@@ -413,5 +492,43 @@ fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/seasons',
   }
 }).catch(()=>{});
 </script>
+<!-- np-welcome:script:start -->
+<script>
+(function () {
+  var doc = document.documentElement;
+  var el = document.getElementById('np-welcome');
+  if (!doc.classList.contains('np-welcoming') || !el) {
+    if (el) el.remove();
+    return;
+  }
+  var done = false;
+  var tShow = 0, tOut = 0;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    clearTimeout(tShow);
+    clearTimeout(tOut);
+    el.classList.remove('is-in');
+    el.classList.add('is-out');
+    setTimeout(function () {
+      doc.classList.add('np-welcome-done');
+      doc.classList.remove('np-welcoming');
+    }, 180);
+    setTimeout(function () {
+      el.remove();
+      window.removeEventListener('pointerdown', finish);
+      window.removeEventListener('keydown', finish);
+    }, 750);
+  }
+
+  tShow = setTimeout(function () { el.classList.add('is-in'); }, 60);
+  tOut = setTimeout(finish, 1450);
+
+  window.addEventListener('pointerdown', finish, { passive: true });
+  window.addEventListener('keydown', finish, { passive: true });
+})();
+</script>
+<!-- np-welcome:script:end -->
 </body>
 </html>
