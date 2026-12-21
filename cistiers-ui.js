@@ -1,4 +1,5 @@
 (() => {
+  const API_BASE = 'https://functions.yandexcloud.net/d4e8t3j741ndttt1jvk4';
   const CACHE_TTL = 5 * 60 * 1000;
   const TIER_THEME = {
     1: { color: '#f2c84b', rgb: '242,200,75' },
@@ -11,7 +12,7 @@
   const sources = {
     cis: {
       cacheKey: 'np_cistiers_netherite_v4',
-      endpoint: '/api/cistiers',
+      endpoint: `${API_BASE}/api/cistiers`,
       profileUrl: n => `https://cistiers.com/player/${encodeURIComponent(n)}`,
       titlePrefix: 'CISTiers Netherite',
       linkId: 'cistierLink',
@@ -22,7 +23,7 @@
     },
     my: {
       cacheKey: 'np_mytiers_netherpot_v1',
-      endpoint: '/api/mytiers',
+      endpoint: `${API_BASE}/api/mytiers`,
       profileUrl: n => `https://mytiers.ru/?player=${encodeURIComponent(n)}`,
       titlePrefix: 'MyTiers NetherPot',
       linkId: 'mytierLink',
