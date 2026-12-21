@@ -418,21 +418,21 @@ initSideRays();
       hat.name = 'npSantaHat';
       // [ширина, высота, глубина, x, y, z, материал]
       const parts = [
-        [9.8, 1.6, 9.8,  0.0,  8.85,  0.0,  matWhite],   // меховая опушка
-        [8.2, 1.5, 8.2,  0.0, 10.35, -0.1,  matRed],     // основание колпака
-        [6.4, 1.4, 6.4,  0.3, 11.70, -0.4,  matRed],
-        [4.6, 1.3, 4.6,  0.9, 12.90, -1.1,  matRed],
-        [3.0, 1.4, 3.0,  2.1, 13.30, -2.2,  matRedDark], // загиб назад-вправо
-        [2.1, 1.5, 2.1,  3.1, 12.50, -3.1,  matRedDark],
-        [2.1, 2.1, 2.1,  3.6, 11.50, -3.7,  matWhite]    // пушистый помпон
+        [10.1, 2.0, 10.1,  0.0,  7.25,  0.0,  matWhite],   // опушка плотно натянута на лоб и корону
+        [ 9.2, 1.8,  9.2,  0.0,  8.90, -0.15, matRed],     // основание колпака (перекрывает внешний слой)
+        [ 7.2, 1.5,  7.2,  0.35, 10.30, -0.55, matRed],
+        [ 5.2, 1.4,  5.2,  0.95, 11.45, -1.25, matRed],
+        [ 3.4, 1.4,  3.4,  2.05, 11.85, -2.35, matRedDark], // загнутый назад кончик
+        [ 2.3, 1.6,  2.3,  3.10, 11.05, -3.30, matRedDark],
+        [ 2.2, 2.2,  2.2,  3.65,  9.95, -3.90, matWhite]   // помпон
       ];
       for (const [w, h, d, x, y, z, mat] of parts) {
         const mesh = new MeshCls(new BoxGeom(w, h, d), mat);
         mesh.position.set(x, y, z);
         hat.add(mesh);
       }
-      hat.rotation.z = -0.06;
-      hat.rotation.x = -0.05;
+      hat.rotation.z = -0.05;
+      hat.rotation.x = 0.06;
       hat.visible = false;
       headObj.add(hat);
       npSantaHat = hat;
@@ -492,7 +492,7 @@ initSideRays();
         npSantaHat.scale.set(npHatScale, npHatScale, npHatScale);
       }
     }
-    const targetZoom = hasHat ? 0.74 : 0.88;
+    const targetZoom = hasHat ? 0.78 : 0.88;
     if (Math.abs(viewer.zoom - targetZoom) > 0.002) {
       viewer.zoom += (targetZoom - viewer.zoom) * (1 - Math.exp(-dt * 7));
     }
