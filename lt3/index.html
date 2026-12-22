@@ -952,13 +952,15 @@ initSideRays();
 </style>
 <script>
 (function(){
-  window.addEventListener('np:select', function(){
-    document.body.classList.add('np-has-player');
-  });
+  function show(){ document.body.classList.add('np-has-player'); }
+  window.addEventListener('np:select', show);
+  if (document.querySelector('#lb li[data-nick]')) show();
   if (window.__NP_READY) {
     window.__NP_READY.then(function(){
       setTimeout(function(){
-        if (!document.body.classList.contains('np-has-player')) {
+        if (document.querySelector('#lb li[data-nick]')) {
+          show();
+        } else {
           var st = document.getElementById('lbSkinStatus');
           if (st && !st.textContent) st.textContent = 'Не удалось загрузить топ с сервера';
         }
