@@ -164,21 +164,21 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
             <span class="mono-num"><span id="placeHash" style="color:#EAB308">#</span><span class="place-rank-digit" id="placeTens">0</span><span class="place-rank-digit" id="placeOnes">1</span></span>
           </span>
         </div>
-        <h1 class="showcase-nick profile-nick" id="lbSkinTitle">whyletmodia</h1>
+        <h1 class="showcase-nick profile-nick" id="lbSkinTitle"></h1>
       </div>
     </div>
     <div class="profile-divider" aria-hidden="true"></div>
     <nav class="profile-nav" aria-label="Ссылки игрока">
-      <a class="nav-link cistier-link is-empty" id="cistierLink" href="https://cistiers.com/player/whyletmodia" target="_blank" rel="noopener noreferrer" aria-label="CisTiers" title="CisTiers">
+      <a class="nav-link cistier-link is-empty" id="cistierLink" href="https://cistiers.com/player/—" target="_blank" rel="noopener noreferrer" aria-label="CisTiers" title="CisTiers">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: #ffffff !important; opacity: 1 !important; transition: none !important;"><path d="M19.8 7.5L12 3L4.2 7.5V16.5L12 21L19.8 16.5"></path><path d="M7.2 9.1L12 11.9L16.8 9.1M12 11.9V21"></path></svg>
         <span class="cistier-tier" id="cistierBadge"></span>
       </a>
       <span class="nav-sep" aria-hidden="true"></span>
-      <a class="nav-link cistier-link is-empty" id="mytierLink" href="https://mytiers.ru/?player=whyletmodia" target="_blank" rel="noopener noreferrer" aria-label="MyTiers" title="MyTiers">
+      <a class="nav-link cistier-link is-empty" id="mytierLink" href="https://mytiers.ru/?player=—" target="_blank" rel="noopener noreferrer" aria-label="MyTiers" title="MyTiers">
         <img class="mytier-logo" src="/mytiers-logo.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/mytiers-logo.png';}" alt="" width="18" height="18" aria-hidden="true">
         <span class="cistier-tier" id="mytierBadge"></span>
       </a>
-      <a class="nav-link namemc-right" id="namemcLink" href="https://namemc.com/profile/whyletmodia.1" target="_blank" rel="noopener noreferrer">
+      <a class="nav-link namemc-right" id="namemcLink" href="https://namemc.com/profile/—.1" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="3" fill="#000000" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/><rect x="4" y="4" width="4" height="16" fill="#FFFFFF"/><rect x="8" y="4" width="8" height="4" fill="#FFFFFF"/><rect x="16" y="8" width="4" height="12" fill="#FFFFFF"/></svg>
         <span class="scramble-text">NameMC</span>
       </a>
@@ -193,7 +193,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
   <aside class="showcase-roster" aria-label="Топ 10 игроков"><ol class="lb" id="lb"></ol></aside>
   <a class="back-home-bottom" href="/"><span class="esc-key scramble-text">ESC</span> <span class="scramble-text">НА ГЛАВНУЮ</span></a>
   <div class="showcase-counter"><span class="showcase-counter-rank"><span class="showcase-counter-digits"><span class="showcase-counter-digit" id="counterTens">0</span><span class="showcase-counter-digit" id="counterOnes">1</span></span><span class="scramble-text" style="color:rgba(250,250,250,.35);font-weight:400"> / 10</span></span></div>
-  <div class="showcase-updated" id="updText"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal">23.10.2026</span></div>
+  <div class="showcase-updated" id="updText"><span class="scramble-text">ОБНОВЛЕНО</span> <span id="updVal"></span></div>
 </div>
 <script>
 window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
@@ -270,7 +270,7 @@ initSideRays();
 (() => {
   const $ = s => document.querySelector(s);
   const okNick = n => typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n);
-  const PL = [].concat((window.__NP && window.__NP.lt3) || ['whyletmodia', 'iamprettycatgirl', 'Md_Biswas', 'ceilingxgod', 'iJelis', '9I_CMEPTb', 'Jorik', '1tzParadise', 'apeiraphobia', 'sodiumsulp']).filter(okNick);
+  const PL = [].concat((window.__NP && window.__NP.lt3) || []).filter(okNick);
   const updVal = $('#updVal');
   if (updVal && window.__NP && window.__NP.updated && window.__NP.updated.lt3) updVal.textContent = window.__NP.updated.lt3;
 
@@ -937,5 +937,36 @@ initSideRays();
 })();
 </script>
 <!-- np-copy:end -->
+<!-- np-no-flash:start -->
+<style>
+  body:not(.np-has-player) #showcaseInfo,
+  body:not(.np-has-player) #lbSkinRank,
+  body:not(.np-has-player) .showcase-counter,
+  body:not(.np-has-player) #updText {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  #showcaseInfo, #lbSkinRank, .showcase-counter, #updText {
+    transition: opacity .28s ease;
+  }
+</style>
+<script>
+(function(){
+  window.addEventListener('np:select', function(){
+    document.body.classList.add('np-has-player');
+  });
+  if (window.__NP_READY) {
+    window.__NP_READY.then(function(){
+      setTimeout(function(){
+        if (!document.body.classList.contains('np-has-player')) {
+          var st = document.getElementById('lbSkinStatus');
+          if (st && !st.textContent) st.textContent = 'Не удалось загрузить топ с сервера';
+        }
+      }, 600);
+    });
+  }
+})();
+</script>
+<!-- np-no-flash:end -->
 </body>
 </html>
