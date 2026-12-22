@@ -428,7 +428,12 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
-    const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
+      const npPose = {
+    raX: 0, raZ: -0.06, laX: 0, laZ: 0.06,
+    rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0,
+    raPX: -5, raPY: -2, raPZ: 0,
+    laPX:  5, laPY: -2, laPZ: 0
+  };
   let npLastT = performance.now();
   let npHatScale = 0;
 
@@ -449,15 +454,14 @@ initSideRays();
 
       const hat = new GroupCls();
       hat.name = 'npSantaHat';
-      // [ширина, высота, глубина, x, y, z, материал]
       const parts = [
-        [10.1, 2.0, 10.1,  0.0,  7.25,  0.0,  matWhite],   // опушка плотно натянута на лоб и корону
-        [ 9.2, 1.8,  9.2,  0.0,  8.90, -0.15, matRed],     // основание колпака (перекрывает внешний слой)
+        [10.1, 2.0, 10.1,  0.0,  7.25,  0.0,  matWhite],
+        [ 9.2, 1.8,  9.2,  0.0,  8.90, -0.15, matRed],
         [ 7.2, 1.5,  7.2,  0.35, 10.30, -0.55, matRed],
         [ 5.2, 1.4,  5.2,  0.95, 11.45, -1.25, matRed],
-        [ 3.4, 1.4,  3.4,  2.05, 11.85, -2.35, matRedDark], // загнутый назад кончик
+        [ 3.4, 1.4,  3.4,  2.05, 11.85, -2.35, matRedDark],
         [ 2.3, 1.6,  2.3,  3.10, 11.05, -3.30, matRedDark],
-        [ 2.2, 2.2,  2.2,  3.65,  9.95, -3.90, matWhite]   // помпон
+        [ 2.2, 2.2,  2.2,  3.65,  9.95, -3.90, matWhite]
       ];
       for (const [w, h, d, x, y, z, mat] of parts) {
         const mesh = new MeshCls(new BoxGeom(w, h, d), mat);
@@ -488,32 +492,41 @@ initSideRays();
     let tRaX = b * 0.035, tRaZ = -0.065 - b * 0.015;
     let tLaX = -b * 0.035, tLaZ = 0.065 + b * 0.015;
     let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
+    let tRaPX = -5, tRaPY = -2, tRaPZ = 0;
+    let tLaPX =  5, tLaPY = -2, tLaPZ = 0;
 
     if (rank === 1) {
+      // #1: как есть — руки вверх, принимает похвалы
       tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
       tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
       tBX = -0.035;
       tRlZ = -0.04; tLlZ = 0.04;
     } else if (rank === 2) {
+      // #2: сложенные руки на груди + уверенная стойка
+      tRaX = -0.98 + b * 0.018; tRaZ =  1.12;
+      tRaPX = -4.35; tRaPY = -2.0; tRaPZ = 1.65;
+      tLaX = -0.92 + b * 0.018; tLaZ = -1.16;
+      tLaPX =  4.35; tLaPY = -2.65; tLaPZ = 0.95;
+      tBX = -0.045;
+      tRlX = -0.10; tRlZ = -0.07;
+      tLlX =  0.08; tLlZ =  0.07;
+    } else if (rank === 3) {
+      // #3: машет правой рукой (как раньше было у #2)
       tRaX = -2.20;
       tRaZ = -0.50 + (reducedMotion ? 0 : Math.sin(now * 0.0042) * 0.14);
       tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
       tRlX = -0.05; tLlX = 0.05;
-    } else if (rank === 3) {
-      tRaX = 0.06 + b * 0.025; tRaZ = -0.10 - b * 0.015;
-      tLaX = -1.92;
-      tLaZ = 0.42 + (reducedMotion ? 0 : Math.sin(now * 0.0036 + 1.1) * 0.11);
-      tRlX = 0.045; tLlX = -0.045;
     }
 
     const k = 1 - Math.exp(-dt * 7.5);
-    npPose.raX += (tRaX - npPose.raX) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
-    npPose.laX += (tLaX - npPose.laX) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
-    npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
-    npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
-    npPose.bX  += (tBX  - npPose.bX)  * k;
+    npPose.raX  += (tRaX  - npPose.raX)  * k; npPose.raZ  += (tRaZ  - npPose.raZ)  * k;
+    npPose.laX  += (tLaX  - npPose.laX)  * k; npPose.laZ  += (tLaZ  - npPose.laZ)  * k;
+    npPose.rlX  += (tRlX  - npPose.rlX)  * k; npPose.rlZ  += (tRlZ  - npPose.rlZ)  * k;
+    npPose.llX  += (tLlX  - npPose.llX)  * k; npPose.llZ  += (tLlZ  - npPose.llZ)  * k;
+    npPose.bX   += (tBX   - npPose.bX)   * k;
+    npPose.raPX += (tRaPX - npPose.raPX) * k; npPose.raPY += (tRaPY - npPose.raPY) * k; npPose.raPZ += (tRaPZ - npPose.raPZ) * k;
+    npPose.laPX += (tLaPX - npPose.laPX) * k; npPose.laPY += (tLaPY - npPose.laPY) * k; npPose.laPZ += (tLaPZ - npPose.laPZ) * k;
 
-    // Плавное появление/скрытие шапки и чуть более широкий зум для топ 1-3
     const hasHat = rank <= 3;
     if (npSantaHat) {
       const targetS = hasHat ? 1 : 0;
@@ -537,8 +550,16 @@ initSideRays();
         sk.head.rotation.y = currentY - currentBaseYaw;
       }
       if (sk.body) sk.body.rotation.x = npPose.bX;
-      if (sk.rightArm) { sk.rightArm.rotation.x = npPose.raX; sk.rightArm.rotation.z = npPose.raZ; }
-      if (sk.leftArm)  { sk.leftArm.rotation.x  = npPose.laX; sk.leftArm.rotation.z  = npPose.laZ; }
+      if (sk.rightArm) {
+        sk.rightArm.position.set(npPose.raPX, npPose.raPY, npPose.raPZ);
+        sk.rightArm.rotation.x = npPose.raX;
+        sk.rightArm.rotation.z = npPose.raZ;
+      }
+      if (sk.leftArm) {
+        sk.leftArm.position.set(npPose.laPX, npPose.laPY, npPose.laPZ);
+        sk.leftArm.rotation.x = npPose.laX;
+        sk.leftArm.rotation.z = npPose.laZ;
+      }
       if (sk.rightLeg) { sk.rightLeg.rotation.x = npPose.rlX; sk.rightLeg.rotation.z = npPose.rlZ; }
       if (sk.leftLeg)  { sk.leftLeg.rotation.x  = npPose.llX; sk.leftLeg.rotation.z  = npPose.llZ; }
     }
