@@ -165,7 +165,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
           </span>
         </div>
         <h1 class="showcase-nick profile-nick" id="lbSkinTitle"></h1>
-        <div class="np-history" id="npHistory" hidden></div>
+        
       </div>
     </div>
     <div class="profile-divider" aria-hidden="true"></div>
@@ -482,8 +482,8 @@ initSideRays();
       tRlX = -0.05; tLlX = 0.05;
     } else if (rank === 3) {
       // #3: "ну чё, как я вам?" — обе руки разведены вниз и чуть вперёд
-      tRaX = -0.18 + b * 0.035; tRaZ = -0.92 - b * 0.025;
-      tLaX = -0.18 + b * 0.035; tLaZ =  0.92 + b * 0.025;
+      tRaX = -0.22 + b * 0.03; tRaZ = -0.61 - b * 0.025;
+      tLaX = -0.22 + b * 0.03; tLaZ =  0.61 + b * 0.025;
       tBX = -0.055;
       tRlZ = -0.06; tLlZ = 0.06;
     }
@@ -980,86 +980,5 @@ initSideRays();
 })();
 </script>
 <!-- np-no-flash:end -->
-<!-- np-history:start -->
-<style>
-  .np-history{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(250,250,250,.55)}
-  .np-history[hidden]{display:none!important}
-  .np-history .np-champ{color:#EAB308;font-weight:600;margin-right:2px}
-  .np-history .np-hchip{padding:3px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:rgba(250,250,250,.72)}
-  .np-history .np-hchip.is-p1{border-color:rgba(234,179,8,.42);color:#F2C84B;background:rgba(234,179,8,.07)}
-  .np-history .np-hchip.is-p2{border-color:rgba(203,213,225,.35);color:#CBD5E1;background:rgba(203,213,225,.05)}
-  .np-history .np-hchip.is-p3{border-color:rgba(217,154,107,.38);color:#D99A6B;background:rgba(217,154,107,.06)}
-</style>
-<script>
-(function(){
-  var box = document.getElementById('npHistory');
-  if (!box) return;
-  function getPast() {
-    try {
-      if (window.__NP_SEASONS_DATA && Array.isArray(window.__NP_SEASONS_DATA.past)) return window.__NP_SEASONS_DATA.past;
-      var c = JSON.parse(localStorage.getItem('np_seasons_cache') || 'null');
-      if (c && Array.isArray(c.past)) return c.past;
-    } catch (_) {}
-    return [];
-  }
-  function getBoard() {
-    if (window.__hof && window.__hof.state && window.__hof.state.board) return window.__hof.state.board;
-    return /lt3/.test(location.pathname) ? 'lt3' : 'overall';
-  }
-  function getNick() {
-    var r = document.querySelector('#lb li.selected-player[data-nick]');
-    if (r) return r.dataset.nick.trim();
-    var sr = document.querySelector('#lbSkinTitle .sr-only');
-    return (sr ? sr.textContent : '').trim();
-  }
-  function render(explicitNick) {
-    var nick = (explicitNick || getNick()).trim().toLowerCase();
-    var past = getPast();
-    if (!nick || !past.length) { box.hidden = true; box.innerHTML = ''; return; }
-    var b = getBoard();
-    var items = [], wins = 0;
-    for (var i = 0; i < past.length; i++) {
-      var arr = Array.isArray(past[i] && past[i][b]) ? past[i][b] : [];
-      var idx = -1;
-      for (var j = 0; j < arr.length; j++) {
-        if (String(arr[j] || '').toLowerCase() === nick) { idx = j; break; }
-      }
-      if (idx >= 0) {
-        var rk = idx + 1;
-        if (rk === 1) wins++;
-        items.push({ s: i + 1, rk: rk });
-      }
-    }
-    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
-    var html = '';
-    if (wins >= 2) html += '<span class="np-champ">★ ' + wins + '× ЧЕМПИОН</span>';
-    else if (wins === 1) html += '<span class="np-champ">★ ЧЕМПИОН</span>';
-    for (var k = 0; k < items.length; k++) {
-      var it = items[k];
-      var cls = it.rk <= 3 ? ' is-p' + it.rk : '';
-      html += '<span class="np-hchip' + cls + '">S' + it.s + ' #' + it.rk + '</span>';
-    }
-    box.innerHTML = html;
-    box.hidden = false;
-  }
-  window.addEventListener('np:select', function(e){ render(e.detail && e.detail.nick); });
-  render();
-  // Подтягиваем актуальные сезоны в фоне на overall / lt3, если кэша ещё не было
-  if (!/^\/hall/i.test(location.pathname)) {
-    var m = document.documentElement.innerHTML.match(/https:\/\/[a-z0-9.-]*(?:apigw\.yandexcloud\.net|api\.netherpot\.fun)/i);
-    if (m) {
-      fetch(m[0] + '/api/seasons', { cache: 'no-store' })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){
-          if (!d || !Array.isArray(d.past)) return;
-          window.__NP_SEASONS_DATA = d;
-          try { localStorage.setItem('np_seasons_cache', JSON.stringify(d)); } catch (_) {}
-          render();
-        }).catch(function(){});
-    }
-  }
-})();
-</script>
-<!-- np-history:end -->
 </body>
 </html>
