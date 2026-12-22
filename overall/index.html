@@ -196,7 +196,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 </div>
 <script>
 window.__NP=(()=>{try{return JSON.parse(localStorage.getItem('np_cache')||'null')}catch(e){return null}})();
-window.__NP_READY=(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);return fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/players',{cache:'no-store',signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window.__NP_SYNCED=true;if(window.__NP&&window.__NP._ts&&d&&d._ts&&d._ts<window.__NP._ts)return window.__NP;window.__NP=d;try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}return d;}).catch(()=>window.__NP).finally(()=>clearTimeout(timer));})();
+window.__NP_READY=(()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4000);return fetch('https://api.netherpot.fun/api/players',{cache:'no-store',signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window.__NP_SYNCED=true;if(window.__NP&&window.__NP._ts&&d&&d._ts&&d._ts<window.__NP._ts)return window.__NP;window.__NP=d;try{localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}return d;}).catch(()=>window.__NP).finally(()=>clearTimeout(timer));})();
 </script>
 <script>
 "use strict";
@@ -772,7 +772,7 @@ initSideRays();
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script src="/admin.js?v=2" defer></script>
+<script src="/admin.js?v=4" defer></script>
 <script src="/cistiers-ui.js?v=9" defer></script>
 <script>
 (function(){

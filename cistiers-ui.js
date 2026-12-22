@@ -11,7 +11,7 @@
   const sources = {
     cis: {
       cacheKey: 'np_cistiers_netherite_v4',
-      endpoint: 'https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/cistiers',
+      endpoint: 'https://api.netherpot.fun/api/cistiers',
       profileUrl: n => `https://cistiers.com/player/${encodeURIComponent(n)}`,
       titlePrefix: 'CISTiers Netherite',
       linkId: 'cistierLink',
@@ -22,7 +22,7 @@
     },
     my: {
       cacheKey: 'np_mytiers_netherpot_v1',
-      endpoint: 'https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/mytiers',
+      endpoint: 'https://api.netherpot.fun/api/mytiers',
       profileUrl: n => `https://mytiers.ru/?player=${encodeURIComponent(n)}`,
       titlePrefix: 'MyTiers NetherPot',
       linkId: 'mytierLink',

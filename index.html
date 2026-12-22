@@ -443,7 +443,7 @@ initSideRays();
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script src="/admin.js?v=2" defer></script>
+<script src="/admin.js?v=4" defer></script>
 <script>
 (function(){
   var canvas=document.getElementById('starfield-canvas');if(!canvas)return;
@@ -546,8 +546,8 @@ initSideRays();
 })();
 </script>
 <script>
-fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
-fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/seasons',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+fetch('https://api.netherpot.fun/api/players').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;try{var c=JSON.parse(localStorage.getItem('np_cache')||'null');if(c&&c._ts&&d._ts&&d._ts<c._ts)return;localStorage.setItem('np_cache',JSON.stringify(d))}catch(e){}}).catch(()=>{});
+fetch('https://api.netherpot.fun/api/seasons',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d)return;
   try{localStorage.setItem('np_seasons_cache',JSON.stringify(d));}catch(e){}
   var list=[];

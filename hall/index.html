@@ -697,7 +697,7 @@ initSideRays();
     }
   } catch (_) {}
 
-  fetch('https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  fetch('https://api.netherpot.fun/api/seasons', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     try { localStorage.setItem('np_seasons_cache', JSON.stringify(d)); } catch (_) {}
     const prevSnap = ready ? JSON.stringify(SEASONS) : '';
     applySeasons(d);
@@ -843,7 +843,7 @@ initSideRays();
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script src="/admin.js?v=2" defer></script>
+<script src="/admin.js?v=4" defer></script>
 <script src="/cistiers-ui.js?v=9" defer></script>
 <script>
 (function(){

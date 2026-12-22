@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE = 'https://d5dni8o32ihk6suil30m.c9rejyzt.apigw.yandexcloud.net';
+  const API_BASE = 'https://api.netherpot.fun';
   const $ = (s, r = document) => r.querySelector(s);
   const isHome = () => /^\/(?:index(?:\.html)?)?$/i.test(location.pathname);
   let authed = false;
