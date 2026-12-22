@@ -429,33 +429,26 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
-        const npPose = {
-    raX: 0, raZ: -0.06, laX: 0, laZ: 0.06,
-    rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0,
-    raPX: -5, raPY: -2, raPZ: 0,
-    laPX:  5, laPY: -2, laPZ: 0,
-    rElX: 0, rElY: 0, rElZ: 0,
-    lElX: 0, lElY: 0, lElZ: 0
-  };
+          const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
   let npLastT = performance.now();
   let npHatScale = 0;
 
   // Новогодняя шапка Санты (плотно натянута на голову)
   let npSantaHat = null;
-  const npHeadObj = viewer?.playerObject?.skin?.head;
-  const npRefMesh = npHeadObj?.innerLayer;
-  const npGroupCls = viewer?.playerWrapper?.constructor;
   try {
-    if (npHeadObj && npRefMesh && npGroupCls) {
-      const BoxGeom = npRefMesh.geometry.constructor;
-      const StdMat  = npRefMesh.material.constructor;
-      const MeshCls = npRefMesh.constructor;
+    const headObj = viewer?.playerObject?.skin?.head;
+    const refMesh = headObj?.innerLayer;
+    const GroupCls = viewer?.playerWrapper?.constructor;
+    if (headObj && refMesh && GroupCls) {
+      const BoxGeom = refMesh.geometry.constructor;
+      const StdMat  = refMesh.material.constructor;
+      const MeshCls = refMesh.constructor;
 
       const matWhite   = new StdMat({ color: 0xeef2f6, roughness: 0.95, metalness: 0 });
       const matRed     = new StdMat({ color: 0xc8232c, roughness: 0.9,  metalness: 0 });
       const matRedDark = new StdMat({ color: 0x991b22, roughness: 0.9,  metalness: 0 });
 
-      const hat = new npGroupCls();
+      const hat = new GroupCls();
       hat.name = 'npSantaHat';
       const parts = [
         [10.1, 2.0, 10.1,  0.0,  7.25,  0.0,  matWhite],
@@ -474,91 +467,10 @@ initSideRays();
       hat.rotation.z = -0.05;
       hat.rotation.x = 0.06;
       hat.visible = false;
-      npHeadObj.add(hat);
+      headObj.add(hat);
       npSantaHat = hat;
     }
   } catch (_) {}
-
-  // Двухсегментные руки с НАСТОЯЩИМ локтем (поддерживают и default, и slim скины!)
-  const npBent = { slim: null, right: null, left: null };
-  const makeHalfArmUv = (srcAttr, isUpper) => {
-    const uv = srcAttr.clone();
-    const arr = uv.array;
-    for (const f of [0, 1, 4, 5]) {
-      const b = f * 4;
-      const vTop = arr[(b + 0) * 2 + 1];
-      const vBot = arr[(b + 2) * 2 + 1];
-      const vMid = (vTop + vBot) * 0.5;
-      if (isUpper) {
-        arr[(b + 2) * 2 + 1] = vMid;
-        arr[(b + 3) * 2 + 1] = vMid;
-      } else {
-        arr[(b + 0) * 2 + 1] = vMid;
-        arr[(b + 1) * 2 + 1] = vMid;
-      }
-    }
-    const fb = 4 * 4;
-    const mu = (arr[fb * 2] + arr[(fb + 1) * 2]) * 0.5;
-    const mv = isUpper ? arr[(fb + 2) * 2 + 1] : arr[(fb + 0) * 2 + 1];
-    const cb = (isUpper ? 3 : 2) * 4;
-    for (let i = 0; i < 4; i++) {
-      arr[(cb + i) * 2] = mu;
-      arr[(cb + i) * 2 + 1] = mv;
-    }
-    uv.needsUpdate = true;
-    return uv;
-  };
-  const ensureBentArms = sk => {
-    if (!sk || !npRefMesh || !npGroupCls) return false;
-    const slim = Boolean(sk.slim);
-    if (npBent.right && npBent.left && npBent.slim === slim) return true;
-    try {
-      const BoxGeom = npRefMesh.geometry.constructor;
-      const MeshCls = npRefMesh.constructor;
-      const disposeArm = (part, rec) => {
-        if (!rec) return;
-        part.remove(rec.root);
-        rec.geoms.forEach(g => g.dispose());
-      };
-      disposeArm(sk.rightArm, npBent.right);
-      disposeArm(sk.leftArm, npBent.left);
-
-      const buildSide = (part, side) => {
-        const w = slim ? 3 : 4;
-        const ox = side * (slim ? 0.5 : 1);
-        const uvIn  = part.innerLayer.geometry.attributes.uv;
-        const uvOut = part.outerLayer.geometry.attributes.uv;
-        const gUpIn  = new BoxGeom(w, 6, 4);             gUpIn.setAttribute('uv',  makeHalfArmUv(uvIn,  true));
-        const gLoIn  = new BoxGeom(w, 6, 4);             gLoIn.setAttribute('uv',  makeHalfArmUv(uvIn,  false));
-        const gUpOut = new BoxGeom(w + 0.5, 6.25, 4.5);  gUpOut.setAttribute('uv', makeHalfArmUv(uvOut, true));
-        const gLoOut = new BoxGeom(w + 0.5, 6.25, 4.5);  gLoOut.setAttribute('uv', makeHalfArmUv(uvOut, false));
-
-        const root = new npGroupCls();
-        root.position.set(ox, 0, 0);
-        root.visible = false;
-
-        const upIn  = new MeshCls(gUpIn,  part.innerLayer.material); upIn.position.y  = -1;     root.add(upIn);
-        const upOut = new MeshCls(gUpOut, part.outerLayer.material); upOut.position.y = -0.875; root.add(upOut);
-
-        const elbow = new npGroupCls();
-        elbow.position.set(0, -4, 0);
-        root.add(elbow);
-
-        const loIn  = new MeshCls(gLoIn,  part.innerLayer.material); loIn.position.y  = -3;     elbow.add(loIn);
-        const loOut = new MeshCls(gLoOut, part.outerLayer.material); loOut.position.y = -3.125; elbow.add(loOut);
-
-        part.add(root);
-        return { root, elbow, geoms: [gUpIn, gLoIn, gUpOut, gLoOut] };
-      };
-
-      npBent.right = buildSide(sk.rightArm, -1);
-      npBent.left  = buildSide(sk.leftArm,   1);
-      npBent.slim  = slim;
-      return true;
-    } catch (_) {
-      return false;
-    }
-  };
 
   const applySkinPose = (now = performance.now()) => {
     const dt = Math.min(0.05, Math.max(0.001, (now - npLastT) / 1000));
@@ -576,48 +488,33 @@ initSideRays();
     let tRaX = b * 0.035, tRaZ = -0.065 - b * 0.015;
     let tLaX = -b * 0.035, tLaZ = 0.065 + b * 0.015;
     let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
-    let tRaPX = -5, tRaPY = -2, tRaPZ = 0;
-    let tLaPX =  5, tLaPY = -2, tLaPZ = 0;
-    let tRElX = 0, tRElY = 0, tRElZ = 0;
-    let tLElX = 0, tLElY = 0, tLElZ = 0;
 
     if (rank === 1) {
-      // #1: как есть — руки вверх, принимает похвалы
+      // #1: руки V-образно вверх (принимает похвалы)
       tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
       tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
       tBX = -0.035;
       tRlZ = -0.04; tLlZ = 0.04;
     } else if (rank === 2) {
-      // #2: настоящие согнутые в локтях руки, сложенные крест-накрест на груди
-      tRaX = -0.68 + b * 0.015; tRaZ =  0.16;
-      tRaPX = -5; tRaPY = -2; tRaPZ = 0.85;
-      tRElX = 0.35; tRElY = -0.08; tRElZ = 1.66;
-
-      tLaX = -0.58 + b * 0.015; tLaZ = -0.16;
-      tLaPX =  5; tLaPY = -2.15; tLaPZ = 0.15;
-      tLElX = 0.28; tLElY = 0.08; tLElZ = -1.66;
-
-      tBX = -0.04;
-      tRlX = -0.08; tRlZ = -0.07;
-      tLlX =  0.06; tLlZ =  0.07;
-    } else if (rank === 3) {
-      // #3: машет правой рукой
+      // #2: спокойный приветственный взмах правой рукой
       tRaX = -2.20;
       tRaZ = -0.50 + (reducedMotion ? 0 : Math.sin(now * 0.0042) * 0.14);
       tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
       tRlX = -0.05; tLlX = 0.05;
+    } else if (rank === 3) {
+      // #3: "ну чё, как я вам?" — обе руки разведены вниз и чуть вперёд
+      tRaX = -0.18 + b * 0.035; tRaZ = -1.24 - b * 0.035;
+      tLaX = -0.18 + b * 0.035; tLaZ =  1.24 + b * 0.035;
+      tBX = -0.055;
+      tRlZ = -0.06; tLlZ = 0.06;
     }
 
-    const k = 1 - Math.exp(-dt * 8.0);
-    npPose.raX  += (tRaX  - npPose.raX)  * k; npPose.raZ  += (tRaZ  - npPose.raZ)  * k;
-    npPose.laX  += (tLaX  - npPose.laX)  * k; npPose.laZ  += (tLaZ  - npPose.laZ)  * k;
-    npPose.rlX  += (tRlX  - npPose.rlX)  * k; npPose.rlZ  += (tRlZ  - npPose.rlZ)  * k;
-    npPose.llX  += (tLlX  - npPose.llX)  * k; npPose.llZ  += (tLlZ  - npPose.llZ)  * k;
-    npPose.bX   += (tBX   - npPose.bX)   * k;
-    npPose.raPX += (tRaPX - npPose.raPX) * k; npPose.raPY += (tRaPY - npPose.raPY) * k; npPose.raPZ += (tRaPZ - npPose.raPZ) * k;
-    npPose.laPX += (tLaPX - npPose.laPX) * k; npPose.laPY += (tLaPY - npPose.laPY) * k; npPose.laPZ += (tLaPZ - npPose.laPZ) * k;
-    npPose.rElX += (tRElX - npPose.rElX) * k; npPose.rElY += (tRElY - npPose.rElY) * k; npPose.rElZ += (tRElZ - npPose.rElZ) * k;
-    npPose.lElX += (tLElX - npPose.lElX) * k; npPose.lElY += (tLElY - npPose.lElY) * k; npPose.lElZ += (tLElZ - npPose.lElZ) * k;
+    const k = 1 - Math.exp(-dt * 7.5);
+    npPose.raX += (tRaX - npPose.raX) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
+    npPose.laX += (tLaX - npPose.laX) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
+    npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
+    npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
+    npPose.bX  += (tBX  - npPose.bX)  * k;
 
     const hasHat = rank <= 3;
     if (npSantaHat) {
@@ -638,29 +535,19 @@ initSideRays();
         sk.head.rotation.y = currentY - currentBaseYaw;
       }
       if (sk.body) sk.body.rotation.x = npPose.bX;
-
-      const showBent = ensureBentArms(sk) && (rank === 2 || Math.abs(npPose.rElZ) > 0.06 || Math.abs(npPose.lElZ) > 0.06);
       if (sk.rightArm) {
-        sk.rightArm.position.set(npPose.raPX, npPose.raPY, npPose.raPZ);
+        sk.rightArm.position.set(-5, -2, 0);
         sk.rightArm.rotation.x = npPose.raX;
         sk.rightArm.rotation.z = npPose.raZ;
-        sk.rightArm.innerLayer.visible = !showBent;
-        sk.rightArm.outerLayer.visible = !showBent;
+        sk.rightArm.innerLayer.visible = true;
+        sk.rightArm.outerLayer.visible = true;
       }
       if (sk.leftArm) {
-        sk.leftArm.position.set(npPose.laPX, npPose.laPY, npPose.laPZ);
+        sk.leftArm.position.set(5, -2, 0);
         sk.leftArm.rotation.x = npPose.laX;
         sk.leftArm.rotation.z = npPose.laZ;
-        sk.leftArm.innerLayer.visible = !showBent;
-        sk.leftArm.outerLayer.visible = !showBent;
-      }
-      if (npBent.right && npBent.left) {
-        npBent.right.root.visible = showBent;
-        npBent.left.root.visible  = showBent;
-        if (showBent) {
-          npBent.right.elbow.rotation.set(npPose.rElX, npPose.rElY, npPose.rElZ);
-          npBent.left.elbow.rotation.set(npPose.lElX, npPose.lElY, npPose.lElZ);
-        }
+        sk.leftArm.innerLayer.visible = true;
+        sk.leftArm.outerLayer.visible = true;
       }
       if (sk.rightLeg) { sk.rightLeg.rotation.x = npPose.rlX; sk.rightLeg.rotation.z = npPose.rlZ; }
       if (sk.leftLeg)  { sk.leftLeg.rotation.x  = npPose.llX; sk.leftLeg.rotation.z  = npPose.llZ; }
