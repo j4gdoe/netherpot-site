@@ -9,6 +9,7 @@
 <script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mc-heads.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0C;--fg:#FAFAFA;--accent:#EAB308;--rk:234,179,8;--sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -289,26 +290,44 @@ initSideRays();
   const SKIN_CACHE_NAME = 'nethpot-skin-textures-v1';
   const skinSourcePromises = new Map();
   const minotarSkinUrl = nick => `https://minotar.net/skin/${encodeURIComponent(nick)}`;
+    const skinUrlsFor = url => {
+    const m = String(url).match(/\/skin\/([^/?#]+)/i);
+    const n = m ? m[1] : '';
+    return n ? [`https://mc-heads.net/skin/${n}`, `https://minotar.net/skin/${n}`] : [url];
+  };
+  const fetchSkinWithTimeout = async (u, ms = 4500) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try {
+      const r = await fetch(u, { mode: 'cors', cache: 'force-cache', signal: c.signal });
+      if (!r.ok || r.type === 'opaque') throw 0;
+      return r;
+    } finally { clearTimeout(t); }
+  };
   const getCachedSkinSource = url => {
     if (skinSourcePromises.has(url)) return skinSourcePromises.get(url);
     const p = (async () => {
+      let cache = null;
       if ('caches' in window) {
         try {
-          const cache = await caches.open(SKIN_CACHE_NAME);
-          let res = await cache.match(url);
-          if (!res) {
-            const fetched = await fetch(url, { mode: 'cors', cache: 'force-cache' });
-            if (fetched.ok && fetched.type !== 'opaque') { await cache.put(url, fetched.clone()); res = fetched; }
-          }
-          if (res) return URL.createObjectURL(await res.blob());
+          cache = await caches.open(SKIN_CACHE_NAME);
+          const hit = await cache.match(url);
+          if (hit) return URL.createObjectURL(await hit.blob());
         } catch (_) {}
       }
-      return url;
+      const candidates = skinUrlsFor(url);
+      for (const u of candidates) {
+        try {
+          const res = await fetchSkinWithTimeout(u, 4500);
+          if (cache) { try { await cache.put(url, res.clone()); } catch (_) {} }
+          return URL.createObjectURL(await res.blob());
+        } catch (_) {}
+      }
+      return candidates[0];
     })();
     skinSourcePromises.set(url, p);
     return p;
   };
-  PL.forEach(n => { const url = minotarSkinUrl(n); const img = new Image(); img.decoding = 'async'; img.src = url; getCachedSkinSource(url).catch(() => {}); });
+  const npPreloadQueue=nicks=>{nicks.slice(1).forEach((n,i)=>{setTimeout(()=>{getCachedSkinSource(minotarSkinUrl(n)).catch(()=>{});},350+i*180);});};npPreloadQueue(PL);
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const escText = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -564,7 +583,7 @@ initSideRays();
 
     let loaded = false; const url = minotarSkinUrl(nick);
     try { const src = await getCachedSkinSource(url); if (token !== loadToken) return; await viewer.loadSkin(src); loaded = true; }
-    catch (_) { try { await viewer.loadSkin(url); loaded = true; } catch (__) { try { await viewer.loadSkin('https://minotar.net/skin/Steve'); loaded = true; } catch (___) {} } }
+    catch (_) { try { await viewer.loadSkin(url); loaded = true; } catch (__) { try { await viewer.loadSkin('https://mc-heads.net/skin/Steve'); loaded = true; } catch (___) {} } }
 
     if (token !== loadToken) return;
     if (!loaded) status.textContent = 'Не удалось загрузить текстуру скина';
@@ -643,7 +662,7 @@ initSideRays();
         return `<li class="player-row" data-nick="${n}" data-display-nick="${n}" data-profile="${n}.1" role="button" tabindex="0" aria-label="Открыть скин игрока ${n}"><span class="nm">${n}</span><span class="rk">${num}</span></li>`;
       }).join('');
     }
-    fresh.forEach(n => { const url = minotarSkinUrl(n); const img = new Image(); img.decoding = 'async'; img.src = url; getCachedSkinSource(url).catch(() => {}); });
+    if(typeof npPreloadQueue==='function')npPreloadQueue(fresh);
     const newRows = Array.from(list.querySelectorAll('li[data-nick]'));
     const targetRow = newRows[Math.min(activeIdx, newRows.length - 1)];
     if (targetRow) selectPlayer(targetRow, true);
