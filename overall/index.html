@@ -408,7 +408,7 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
-          const npPose = { raX: 0, raZ: -0.06, laX: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
+            const npPose = { raX: 0, raY: 0, raZ: -0.06, laX: 0, laY: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
   let npLastT = performance.now();
   let npHatScale = 0;
 
@@ -464,12 +464,12 @@ initSideRays();
 
     const rank = Number(document.body.dataset.rank) || 1;
     const b = reducedMotion ? 0 : Math.sin(now * 0.0022);
-    let tRaX = b * 0.035, tRaZ = -0.065 - b * 0.015;
-    let tLaX = -b * 0.035, tLaZ = 0.065 + b * 0.015;
+    let tRaX = b * 0.035, tRaY = 0, tRaZ = -0.065 - b * 0.015;
+    let tLaX = -b * 0.035, tLaY = 0, tLaZ = 0.065 + b * 0.015;
     let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
 
     if (rank === 1) {
-      // #1: руки V-образно вверх (принимает похвалы)
+      // #1: руки V-образно вверх
       tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
       tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
       tBX = -0.035;
@@ -481,16 +481,16 @@ initSideRays();
       tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
       tRlX = -0.05; tLlX = 0.05;
     } else if (rank === 3) {
-      // #3: "ну чё, как я вам?" — обе руки разведены вниз и чуть вперёд
-      tRaX = -0.22 + b * 0.03; tRaZ = -0.61 - b * 0.025;
-      tLaX = -0.22 + b * 0.03; tLaZ =  0.61 + b * 0.025;
-      tBX = -0.055;
-      tRlZ = -0.06; tLlZ = 0.06;
+      // #3: руки ниже (~25° от тела) и вывернуты ладонями вперёд к зрителю
+      tRaX = -0.18 + b * 0.025; tRaY = -1.15; tRaZ = -0.44 - b * 0.025;
+      tLaX = -0.18 + b * 0.025; tLaY =  1.15; tLaZ =  0.44 + b * 0.025;
+      tBX = -0.04;
+      tRlZ = -0.05; tLlZ = 0.05;
     }
 
     const k = 1 - Math.exp(-dt * 7.5);
-    npPose.raX += (tRaX - npPose.raX) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
-    npPose.laX += (tLaX - npPose.laX) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
+    npPose.raX += (tRaX - npPose.raX) * k; npPose.raY += (tRaY - npPose.raY) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
+    npPose.laX += (tLaX - npPose.laX) * k; npPose.laY += (tLaY - npPose.laY) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
     npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
     npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
     npPose.bX  += (tBX  - npPose.bX)  * k;
@@ -515,16 +515,16 @@ initSideRays();
       }
       if (sk.body) sk.body.rotation.x = npPose.bX;
       if (sk.rightArm) {
+        sk.rightArm.rotation.order = 'XZY';
         sk.rightArm.position.set(-5, -2, 0);
-        sk.rightArm.rotation.x = npPose.raX;
-        sk.rightArm.rotation.z = npPose.raZ;
+        sk.rightArm.rotation.set(npPose.raX, npPose.raY, npPose.raZ);
         sk.rightArm.innerLayer.visible = true;
         sk.rightArm.outerLayer.visible = true;
       }
       if (sk.leftArm) {
+        sk.leftArm.rotation.order = 'XZY';
         sk.leftArm.position.set(5, -2, 0);
-        sk.leftArm.rotation.x = npPose.laX;
-        sk.leftArm.rotation.z = npPose.laZ;
+        sk.leftArm.rotation.set(npPose.laX, npPose.laY, npPose.laZ);
         sk.leftArm.innerLayer.visible = true;
         sk.leftArm.outerLayer.visible = true;
       }
