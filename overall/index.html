@@ -37,7 +37,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 .showcase-player{position:absolute;inset:0;z-index:2;pointer-events:none}
 .showcase-rank{position:absolute;inset:2% 10% 6% 10%;z-index:1;display:flex;align-items:center;justify-content:center;font:300 min(74svh,46vw)/1 var(--sans);letter-spacing:-.05em;transform:scaleX(1.12);color:rgb(var(--rk));-webkit-text-fill-color:rgb(var(--rk));opacity:.22;filter:url(#rankOutline);transition:color .45s ease}
 .showcase-rank .rank-digit{display:inline-block;width:.72em;margin:0 -.08em;height:1.08em;line-height:1.08;text-align:center;overflow:hidden;position:relative}
-.showcase-player-stage{position:absolute;inset:6% 24% 10% 24%;z-index:2;overflow:hidden;pointer-events:auto;cursor:grab;touch-action:none}
+.showcase-player-stage{position:absolute;inset:8% 24% 10% 24%;z-index:2;overflow:hidden;pointer-events:auto;cursor:grab;touch-action:none}
 .showcase-player-stage.dragging{cursor:grabbing}
 #lbSkinCanvas{position:relative;z-index:2;display:block;width:100%;height:100%;image-rendering:pixelated;will-change:transform,opacity}
 .showcase-player-stage .skin-snap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3}
@@ -109,7 +109,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 @media(max-width:900px){.showcase-info.player-profile{width:min(48vw,390px);padding-left:18px}.showcase-player-stage{inset:10% 18% 12% 24%}.showcase-roster{width:150px}}
 @media(max-width:640px){
   .scroll-hint{top:18px;left:20px;font-size:11px}.showcase-brand{top:16px;font-size:18px}
-  .showcase-player-stage{inset:10% 8% 52% 8%}.showcase-rank{inset:6% 2% 52% 2%;font-size:52vw}.floor-ring{bottom:52%;width:min(210px,44vw)}
+  .showcase-player-stage{inset:11% 8% 52% 8%}.showcase-rank{inset:6% 2% 52% 2%;font-size:52vw}.floor-ring{bottom:52%;width:min(210px,44vw)}
   .showcase-info.player-profile{left:5%;right:5%;top:auto;bottom:23%;transform:none;width:90%;padding:0 0 0 14px}
   .showcase-nick.profile-nick{font-size:24px}.profile-divider{margin:14px 0}
   .showcase-roster{left:0;right:0;top:auto;bottom:11.5%;width:100%;transform:none;padding:0 5%;pointer-events:auto}
@@ -137,8 +137,590 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 <meta name="twitter:description" content="Элита СНГ NetherPot (LT2–HT1): 10 сильнейших игроков общего рейтинга.">
 <meta name="twitter:image" content="https://netherpot.fun/og-image.png">
 <!-- np-meta:end -->
+<!-- np-topbar:head:start -->
+<style id="np-topbar-style">
+  #np-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 0 clamp(20px, 13vw, 250px);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: transparent;
+    border-bottom: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+    transition: opacity .26s ease, filter .26s ease;
+  }
+  /* Прозрачное оптическое стекло с преломлением (Liquid Glass), БЕЗ окрашивания */
+  #np-topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: transparent;
+    backdrop-filter: blur(7px) saturate(135%);
+    -webkit-backdrop-filter: blur(7px) saturate(135%);
+    backdrop-filter: url(#np-liquid-glass) blur(7px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    opacity: 0;
+    transition: opacity .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  /* Отдельная нижняя полоса-грань — всегда поверх стекла и не пропадает при наведении */
+  #np-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  #np-topbar:hover::before,
+  #np-topbar:focus-within::before,
+  #np-topbar.is-active::before {
+    opacity: 1;
+  }
+  @media (min-width: 1600px) {
+    #np-topbar { padding: 0 250px; }
+  }
+
+  .np-tb-brand {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    color: #FAFAFA;
+    font: 600 15px/1 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+  }
+  .np-tb-brand span {
+    display: inline-block;
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .2s ease;
+  }
+  .np-tb-brand:hover span {
+    transform: translateY(-2.5px);
+  }
+
+  .np-tb-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .np-tb-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+    will-change: transform, width, opacity;
+    transition:
+      transform .18s cubic-bezier(.22, 1, .36, 1),
+      width .18s cubic-bezier(.22, 1, .36, 1),
+      height .18s cubic-bezier(.22, 1, .36, 1),
+      opacity .13s ease;
+  }
+  .np-tb-pill.no-move { transition: opacity .13s ease; }
+
+  .np-tb-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(250, 250, 250, 0.86);
+    font: 500 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .16s ease;
+  }
+  .np-tb-item:hover,
+  .np-tb-item[aria-expanded="true"] {
+    color: #FFFFFF;
+  }
+  .np-tb-item svg {
+    color: #FFFFFF;
+    flex-shrink: 0;
+    opacity: 0.88;
+    transition: opacity .16s ease, transform .2s ease;
+  }
+  .np-tb-item:hover svg { opacity: 1; }
+  .np-tb-chev {
+    opacity: 0.65 !important;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .np-tb-item[aria-expanded="true"] .np-tb-chev { transform: rotate(180deg); }
+  .np-tb-discord:hover .np-tb-ext { transform: translate(1.5px, -1.5px); }
+
+  .np-tb-sep {
+    position: relative;
+    z-index: 1;
+    width: 1px;
+    height: 16px;
+    margin: 0 6px;
+    background: rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  .np-tb-drop {
+    position: relative;
+    z-index: 45;
+    padding-bottom: 12px;
+    margin-bottom: -12px;
+  }
+  /* Меню Partners — прозрачное оптическое стекло, видно снежинки */
+  .np-tb-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 258px;
+    padding: 6px;
+    border-radius: 16px;
+    background: transparent;
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: url(#np-liquid-menu) blur(10px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1.2, .36, 1);
+    z-index: 45;
+  }
+  .np-tb-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .np-tb-menu a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: rgba(250, 250, 250, 0.92);
+    font: 500 13.5px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .16s ease, color .16s ease;
+  }
+  .np-tb-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+  .np-tb-menu .np-partner-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /* Модалка FAQ — прозрачное оптическое стекло */
+  .np-faq-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: transparent;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s cubic-bezier(.22, 1, .36, 1);
+  }
+  .np-faq-ov.is-open { opacity: 1; pointer-events: auto; }
+  .np-faq-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 22px 20px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: transparent;
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: url(#np-liquid-menu) blur(12px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    color: #FAFAFA;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    transform: scale(0.92) translateY(10px);
+    transition: transform .32s cubic-bezier(.22, 1.25, .36, 1);
+  }
+  .np-faq-ov.is-open .np-faq-box { transform: scale(1) translateY(0); }
+  .np-faq-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .np-faq-title {
+    margin: 0;
+    font: 600 14px/1 "Geist Mono", ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .np-faq-close {
+    all: unset;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease;
+  }
+  .np-faq-close:hover { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
+  .np-faq-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .np-faq-item h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #FFFFFF; }
+  .np-faq-item p { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+
+  @media (max-width: 640px) {
+    #np-topbar { padding: 0 16px; }
+    .np-tb-brand { font-size: 13.5px; }
+    .np-tb-nav { gap: 2px; }
+    .np-tb-item { padding: 7px 9px; font-size: 13px; gap: 5px; }
+    .np-tb-sep { margin: 0 3px; }
+    .np-tb-menu { min-width: 234px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #np-topbar, #np-topbar::before, #np-topbar::after, .np-tb-brand span, .np-tb-pill, .np-tb-menu, .np-faq-ov, .np-faq-box { transition: none !important; }
+  }
+/* np-tb-patch:start */
+#np-topbar.is-scrolled::before {
+  opacity: 1;
+}
+.np-tb-menu {
+  transition: opacity .18s ease, transform .22s cubic-bezier(.22, 1.15, .36, 1);
+}
+.np-tb-menu a {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity .22s ease,
+    transform .24s cubic-bezier(.22, 1, .36, 1),
+    background .16s ease,
+    color .16s ease;
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+.np-tb-menu.is-open a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .2s, .2s, 0s, 0s;
+}
+.np-tb-menu.is-open a:nth-child(2) {
+  transition-delay: .26s, .26s, 0s, 0s;
+}
+.np-tb-menu.is-open a:nth-child(3) {
+  transition-delay: .32s, .32s, 0s, 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-tb-menu a { transition: none !important; opacity: 1; transform: none; }
+}
+/* np-tb-patch:end */
+</style>
+<!-- np-topbar:head:end -->
 </head>
 <body data-page="leaderboard" data-rank="1">
+<!-- np-topbar:body:start -->
+<svg id="np-liquid-svg" width="0" height="0" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden" aria-hidden="true">
+  <defs>
+    <filter id="np-liquid-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.045" numOctaves="2" seed="11" result="npNoise"/>
+      <feGaussianBlur in="npNoise" stdDeviation="2.5" result="npSmooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="npSmooth" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="np-liquid-menu" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="5" result="npNoiseM"/>
+      <feGaussianBlur in="npNoiseM" stdDeviation="3" result="npSmoothM"/>
+      <feDisplacementMap in="SourceGraphic" in2="npSmoothM" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<header id="np-topbar" aria-label="Навигация">
+  <a class="np-tb-brand" href="/index.html" aria-label="netherpot.fun — главная"><span>netherpot.fun</span></a>
+  <nav class="np-tb-nav" id="npTbNav">
+    <span class="np-tb-pill" id="npTbPill" aria-hidden="true"></span>
+    <a class="np-tb-item" id="npFaqBtn" href="/faq/">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 7v14"/>
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+      </svg>
+      <span>FAQ</span>
+    </a>
+    <div class="np-tb-drop" id="npPartnersDrop">
+      <button type="button" class="np-tb-item" id="npPartnersBtn" aria-expanded="false" aria-haspopup="true" aria-controls="npPartnersMenu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Partners</span>
+        <svg class="np-tb-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="np-tb-menu" id="npPartnersMenu" role="menu">
+        <!-- Вставь свои ссылки в href -->
+        <a href="#" role="menuitem">
+          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="2" width="8" height="1" fill="#312b2f"/>
+            <rect x="3" y="3" width="10" height="1" fill="#4f464b"/>
+            <rect x="2" y="4" width="12" height="1" fill="#5e5358"/>
+            <rect x="2" y="5" width="12" height="2" fill="#453d41"/>
+            <rect x="3" y="4" width="2" height="1" fill="#7c7076"/>
+            <rect x="6" y="3" width="4" height="1" fill="#7c7076"/>
+            <rect x="7" y="5" width="2" height="4" fill="#62575c"/>
+            <rect x="2" y="7" width="3" height="5" fill="#3a3337"/>
+            <rect x="11" y="7" width="3" height="5" fill="#3a3337"/>
+            <rect x="3" y="7" width="1" height="4" fill="#5e5358"/>
+            <rect x="12" y="7" width="1" height="4" fill="#5e5358"/>
+            <rect x="2" y="12" width="2" height="1" fill="#262124"/>
+            <rect x="12" y="12" width="2" height="1" fill="#262124"/>
+            <rect x="6" y="8" width="4" height="1" fill="#262124"/>
+          </svg>
+          <span>LT2-HT1 NethPot Settings</span>
+        </a>
+        <a href="#" role="menuitem">
+          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="1" width="6" height="1" fill="#063830"/>
+            <rect x="3" y="2" width="10" height="1" fill="#0b4d42"/>
+            <rect x="2" y="3" width="12" height="2" fill="#105f52"/>
+            <rect x="1" y="5" width="14" height="6" fill="#0b4d42"/>
+            <rect x="2" y="11" width="12" height="2" fill="#083d35"/>
+            <rect x="3" y="13" width="10" height="1" fill="#063830"/>
+            <rect x="5" y="14" width="6" height="1" fill="#042923"/>
+            <rect x="4" y="4" width="8" height="8" fill="#1b796a"/>
+            <rect x="5" y="5" width="6" height="6" fill="#2da18e"/>
+            <rect x="6" y="6" width="4" height="4" fill="#6fe0cc"/>
+            <rect x="5" y="4" width="2" height="2" fill="#a8fff0"/>
+            <rect x="7" y="7" width="2" height="2" fill="#0b4d42"/>
+            <rect x="10" y="10" width="2" height="1" fill="#0a4037"/>
+          </svg>
+          <span>LT2-HT1 OP Settings</span>
+        </a>
+      </div>
+    </div>
+    <span class="np-tb-sep" aria-hidden="true"></span>
+    <a class="np-tb-item np-tb-discord" href="https://discord.gg/qeaUtAtmzH" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.6 15.6 0 0 0-5.14 0A11 11 0 0 0 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.1 9.28 1.39 13.13 1.74 16.93A17.1 17.1 0 0 0 6.86 19.5c.41-.56.78-1.16 1.1-1.79-.6-.23-1.18-.51-1.72-.84.14-.11.29-.22.42-.33a12.1 12.1 0 0 0 10.68 0c.14.11.28.22.42.33-.54.33-1.12.61-1.72.84.32.63.69 1.23 1.1 1.79a17.1 17.1 0 0 0 5.12-2.57c.41-4.4-.7-8.21-2.97-11.6zM8.68 14.59c-1 0-1.82-.93-1.82-2.06s.8-2.07 1.82-2.07 1.83.93 1.82 2.07c0 1.13-.81 2.06-1.82 2.06zm6.64 0c-1 0-1.82-.93-1.82-2.06s.81-2.07 1.82-2.07c1.02 0 1.83.93 1.82 2.07 0 1.13-.8 2.06-1.82 2.06z"/>
+      </svg>
+      <span>Discord</span>
+      <svg class="np-tb-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7"/>
+        <path d="M7 7h10v10"/>
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<div class="np-faq-ov" id="npFaqModal" role="dialog" aria-modal="true" aria-labelledby="npFaqTitle">
+  <div class="np-faq-box">
+    <div class="np-faq-head">
+      <h3 class="np-faq-title" id="npFaqTitle">FAQ — C.I.S NetherPot</h3>
+      <button type="button" class="np-faq-close" id="npFaqClose" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="np-faq-list">
+      <div class="np-faq-item">
+        <h4>Что такое OVERALL и LT3+?</h4>
+        <p>OVERALL — 10 сильнейших игроков СНГ (LT2–HT1). LT3+ — отдельный рейтинг для игроков уровня LT3–HT3.</p>
+      </div>
+      <div class="np-faq-item">
+        <h4>Что такое Hall of Fame?</h4>
+        <p>Зал славы с архивом прошлых сезонов и текущим списком претендентов.</p>
+      </div>
+      <div class="np-faq-item">
+        <h4>Откуда берутся тиры и как попасть в рейтинг?</h4>
+        <p>Тиры синхронизируются с CISTiers и MyTiers. Заявки и вопросы по рейтингу принимаются в нашем Discord.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var topbar = document.getElementById('np-topbar');
+  var nav = document.getElementById('npTbNav');
+  var pill = document.getElementById('npTbPill');
+  var items = nav ? Array.prototype.slice.call(nav.querySelectorAll('.np-tb-item')) : [];
+  var faqBtn = document.getElementById('npFaqBtn');
+  var faqModal = document.getElementById('npFaqModal');
+  var faqClose = document.getElementById('npFaqClose');
+  var pDrop = document.getElementById('npPartnersDrop');
+  var pBtn = document.getElementById('npPartnersBtn');
+  var pMenu = document.getElementById('npPartnersMenu');
+  var pillShown = false;
+  var closeTimer = 0;
+
+  function movePill(el){
+    if (!nav || !pill || !el) return;
+    var nr = nav.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var x = er.left - nr.left;
+    var y = er.top - nr.top;
+    if (!pillShown) {
+      pill.classList.add('no-move');
+      pill.style.width = er.width + 'px';
+      pill.style.height = er.height + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      void pill.offsetWidth;
+      pill.classList.remove('no-move');
+      pill.style.opacity = '1';
+      pillShown = true;
+    } else {
+      pill.style.width = er.width + 'px';
+      pill.style.height = er.height + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      pill.style.opacity = '1';
+    }
+  }
+
+  function hidePill(){
+    if (!pill) return;
+    if (pMenu && pMenu.classList.contains('is-open') && pBtn) {
+      movePill(pBtn);
+      return;
+    }
+    pill.style.opacity = '0';
+    pillShown = false;
+  }
+
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ movePill(el); });
+    el.addEventListener('focus', function(){ movePill(el); });
+  });
+  if (nav) nav.addEventListener('mouseleave', hidePill);
+
+  function openPartners(){
+    clearTimeout(closeTimer);
+    if (!pBtn || !pMenu) return;
+    pMenu.classList.add('is-open');
+    pBtn.setAttribute('aria-expanded', 'true');
+    if (topbar) topbar.classList.add('is-active');
+    movePill(pBtn);
+  }
+
+  function closePartners(){
+    clearTimeout(closeTimer);
+    if (!pBtn || !pMenu) return;
+    pMenu.classList.remove('is-open');
+    pBtn.setAttribute('aria-expanded', 'false');
+    if (topbar) topbar.classList.remove('is-active');
+    if (pill && nav && !nav.matches(':hover')) hidePill();
+  }
+
+  if (pDrop && pBtn && pMenu) {
+    pDrop.addEventListener('mouseenter', openPartners);
+    pDrop.addEventListener('mouseleave', function(){
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(closePartners, 120);
+    });
+    // На тач-устройствах клик тоже сработает как фолбэк
+    pBtn.addEventListener('click', function(e){
+      if (e.pointerType === 'mouse') return;
+      e.stopPropagation();
+      if (pMenu.classList.contains('is-open')) closePartners();
+      else openPartners();
+    });
+    document.addEventListener('click', function(e){
+      if (pMenu.classList.contains('is-open') && !e.target.closest('.np-tb-drop')) closePartners();
+    });
+  }
+
+  function openFaq(){
+    closePartners();
+    if (faqModal) faqModal.classList.add('is-open');
+  }
+  function closeFaq(){
+    if (faqModal) faqModal.classList.remove('is-open');
+  }
+
+  
+  if (faqClose) faqClose.addEventListener('click', closeFaq);
+  if (faqModal) faqModal.addEventListener('mousedown', function(e){ if (e.target === faqModal) closeFaq(); });
+
+  window.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (faqModal && faqModal.classList.contains('is-open')) {
+      e.preventDefault(); e.stopImmediatePropagation(); closeFaq();
+    } else if (pMenu && pMenu.classList.contains('is-open')) {
+      e.preventDefault(); e.stopImmediatePropagation(); closePartners();
+    }
+  }, true);
+})();
+</script>
+<!-- np-tb-scroll:start -->
+<script>
+(function(){
+  var tb = document.getElementById('np-topbar');
+  if (!tb) return;
+  function syncScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    tb.classList.toggle('is-scrolled', y > 8);
+  }
+  syncScroll();
+  window.addEventListener('scroll', syncScroll, { passive: true });
+})();
+</script>
+<!-- np-tb-scroll:end -->
+<!-- np-topbar:body:end -->
 <div id="np-curtain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
   <defs>
@@ -151,9 +733,7 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 <div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
 <div id="starfield" aria-hidden="true"><canvas id="starfield-canvas"></canvas></div>
 <div class="showcase-shell" id="lbLayout">
-  <a class="scroll-hint" href="https://discord.gg/qeaUtAtmzH" target="_blank" rel="noopener noreferrer" aria-label="DISCORD ↗">DISCORD ↗</a>
-  <a class="showcase-brand" href="/" aria-label="C.I.S — главная">C.I.S</a>
-  
+      
   <section class="showcase-info player-profile" id="showcaseInfo" aria-label="Профиль игрока">
     <div class="profile-header">
       <div class="profile-meta">

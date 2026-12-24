@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ — C.I.S NetherPot</title>
+<meta name="description" content="Как попасть в топ 10, правила лидерборда и частые вопросы C.I.S NetherPot.">
+<meta name="color-scheme" content="dark">
+<script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mc-heads.net" crossorigin>
+<link rel="preconnect" href="https://minotar.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C.I.S NetherPot">
+<meta property="og:url" content="https://netherpot.fun/faq/">
+<meta property="og:title" content="FAQ — C.I.S NetherPot">
+<meta property="og:description" content="Как попасть в топ 10, правила лидерборда и частые вопросы.">
+<meta property="og:image" content="https://netherpot.fun/og-image.png">
+<style>
+:root{
+  --bg:#0A0A0C;
+  --fg:#FAFAFA;
+  --muted:#6F7594;
+  --accent:#A7F3D0;
+  --accent-rgb:167,243,208;
+  --sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(167,243,208,0.22) transparent;
+}
+a{color:inherit;text-decoration:none}
+
+/* Фон: лёгкое светло-зелёное свечение + падающие снежинки */
+#side-rays{
+  position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 15%,#0e1d16 0%,#0A0A0C 56%,#070808 100%);
+}
+#side-rays canvas,#starfield canvas{display:block;width:100%;height:100%}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+#np-curtain{position:fixed;inset:0;z-index:9999;background:#0A0A0C;pointer-events:none;opacity:0;transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+html.np-entering #np-curtain{opacity:1;transition:none}
+html.np-leaving #np-curtain{opacity:1;pointer-events:auto;transition:opacity .28s cubic-bezier(.4,0,1,1)}
+
+.faq-shell{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:116px 28px 80px;
+  transition:transform .48s cubic-bezier(.16,1,.3,1),opacity .32s ease,filter .32s ease;
+}
+html.np-entering .faq-shell{transform:translateY(10px) scale(1.01);opacity:0;transition:none}
+html.np-leaving .faq-shell{transform:translateY(-8px) scale(.99);opacity:0;filter:blur(3px);transition:transform .28s cubic-bezier(.4,0,1,1),opacity .26s ease,filter .26s ease}
+html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
+
+/* Большая верхняя плашка (в стиле скриншота) */
+.faq-hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(260px,0.92fr) minmax(240px,0.72fr);
+  align-items:center;
+  gap:16px;
+  min-height:310px;
+  padding:42px 38px 42px 46px;
+  border-radius:22px;
+  border:1px solid rgba(var(--accent-rgb),0.12);
+  background:linear-gradient(135deg,rgba(14,20,17,0.82) 0%,rgba(12,14,15,0.80) 58%,rgba(14,22,18,0.82) 100%);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:
+    0 24px 72px rgba(0,0,0,0.48),
+    0 0 90px rgba(var(--accent-rgb),0.055),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow:visible;
+}
+.faq-hero-text{
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.faq-hero-title{
+  margin:0 0 16px;
+  font:700 38px/1.12 var(--sans);
+  letter-spacing:-0.025em;
+  color:#FAFAFA;
+}
+.faq-hero-desc{
+  margin:0 0 28px;
+  max-width:440px;
+  font:400 14.5px/1.62 var(--sans);
+  color:#6F7594;
+}
+.faq-hero-desc strong{
+  color:#8f96b8;
+  font-weight:600;
+}
+.faq-discord-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:12px 24px;
+  border-radius:11px;
+  background:#F2F6F4;
+  color:#0A0C0B;
+  font:600 14px/1 var(--sans);
+  letter-spacing:-0.01em;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,box-shadow .2s ease;
+}
+.faq-discord-btn:hover{
+  background:#FFFFFF;
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(var(--accent-rgb),0.18);
+}
+.faq-discord-btn:active{transform:translateY(0)}
+
+/* Статичный скин LEONID_CHOPPER, выступающий сверху над плашкой */
+.faq-hero-skin-slot{
+  position:relative;
+  align-self:stretch;
+  min-height:226px;
+  z-index:2;
+  pointer-events:none;
+}
+.faq-skin-wrap{
+  position:absolute;
+  left:50%;
+  bottom:-42px;
+  transform:translateX(-50%);
+  width:360px;
+  height:390px;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  pointer-events:none;
+}
+#faqSkinCanvas{
+  display:block;
+  width:360px;
+  height:390px;
+  background:transparent;
+  image-rendering:pixelated;
+}
+
+/* Правые мини-карточки разделов (как MyTiers Pot / Sword на скрине) */
+.faq-hero-cards{
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.faq-mini-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(12,15,14,0.82);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background .22s ease;
+}
+.faq-mini-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(var(--accent-rgb),0.28);
+  background:rgba(16,22,19,0.88);
+}
+.faq-mini-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  background:rgba(var(--accent-rgb),0.08);
+  border:1px solid rgba(var(--accent-rgb),0.16);
+  color:#A7F3D0;
+}
+.faq-mini-info{min-width:0}
+.faq-mini-title{
+  margin:0 0 4px;
+  font:600 15px/1.2 var(--sans);
+  color:#FAFAFA;
+  white-space:nowrap;
+}
+.faq-mini-sub{
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font:500 12.5px/1.2 var(--sans);
+  color:#6F7594;
+  white-space:nowrap;
+}
+.faq-mini-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#86EFAC;
+  box-shadow:0 0 10px rgba(134,239,172,0.7);
+  flex-shrink:0;
+}
+
+/* Заголовки секций */
+.faq-section{
+  margin-top:58px;
+}
+.faq-section-title{
+  margin:0 0 20px;
+  font:700 26px/1.2 var(--sans);
+  letter-spacing:-0.02em;
+  color:#FAFAFA;
+}
+
+/* Карточка правил лидерборда */
+.rules-box{
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(12,16,14,0.68);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 48px rgba(0,0,0,0.34);
+  overflow:hidden;
+}
+.rules-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.rules-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:16px 24px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  font:400 14.5px/1.55 var(--sans);
+  color:rgba(242,246,244,0.88);
+  transition:background .18s ease;
+}
+.rules-list li:last-child{border-bottom:none}
+.rules-list li:hover{background:rgba(var(--accent-rgb),0.035)}
+.rule-num{
+  flex-shrink:0;
+  min-width:26px;
+  padding-top:1px;
+  font:600 12px/1.5 var(--mono);
+  letter-spacing:0.06em;
+  color:rgba(var(--accent-rgb),0.72);
+}
+
+/* Аккордеон часто задаваемых вопросов (как на втором скрине) */
+.qa-box{
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(12,16,14,0.68);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 48px rgba(0,0,0,0.34);
+  overflow:hidden;
+}
+.qa-item{
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.qa-item:last-child{border-bottom:none}
+.qa-trigger{
+  all:unset;
+  box-sizing:border-box;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:20px 24px;
+  cursor:pointer;
+  font:600 15px/1.4 var(--sans);
+  color:#FAFAFA;
+  transition:background .18s ease;
+}
+.qa-trigger:hover{background:rgba(var(--accent-rgb),0.035)}
+.qa-chev{
+  flex-shrink:0;
+  width:18px;
+  height:18px;
+  color:rgba(255,255,255,0.6);
+  transition:transform .26s cubic-bezier(.22,1,.36,1),color .2s ease;
+}
+.qa-item.is-open .qa-chev{
+  transform:rotate(180deg);
+  color:var(--accent);
+}
+.qa-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1);
+}
+.qa-item.is-open .qa-panel{
+  grid-template-rows:1fr;
+}
+.qa-panel-inner{
+  overflow:hidden;
+}
+.qa-answer{
+  margin:0;
+  padding:0 24px 20px;
+  max-width:760px;
+  font:400 14.5px/1.6 var(--sans);
+  color:#6F7594;
+}
+
+/* Нижняя навигация */
+.faq-footer{
+  margin-top:46px;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  font:500 11.5px var(--mono);
+  letter-spacing:0.1em;
+  color:rgba(250,250,250,0.48);
+  text-transform:uppercase;
+}
+.faq-back{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:rgba(250,250,250,0.64);
+  transition:color .2s ease;
+}
+.faq-back:hover{color:#FFFFFF}
+.esc-key{
+  padding:3px 6px;
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:4px;
+  font-size:10px;
+  color:rgba(250,250,250,0.78);
+}
+
+@media (max-width:980px){
+  .faq-hero{
+    grid-template-columns:1fr;
+    padding:36px 26px 28px;
+    gap:24px;
+    overflow:hidden;
+  }
+  .faq-hero-skin-slot{
+    min-height:260px;
+    order:2;
+  }
+  .faq-skin-wrap{
+    position:relative;
+    bottom:auto;
+    margin:0 auto -28px;
+    width:290px;
+    height:300px;
+  }
+  #faqSkinCanvas{width:290px!important;height:300px!important}
+  .faq-hero-cards{
+    order:3;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+  .faq-mini-card{flex:1 1 220px}
+}
+@media (max-width:640px){
+  .faq-shell{padding:86px 16px 56px}
+  .faq-hero{padding:28px 20px 24px;border-radius:18px}
+  .faq-hero-title{font-size:28px}
+  .faq-hero-desc{font-size:13.5px}
+  .faq-section{margin-top:42px}
+  .faq-section-title{font-size:22px}
+  .rules-list li{padding:14px 16px;font-size:13.5px;gap:12px}
+  .qa-trigger{padding:17px 16px;font-size:14px}
+  .qa-answer{padding:0 16px 18px;font-size:13.5px}
+  .faq-footer{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq-shell,.qa-panel,.qa-chev,.faq-discord-btn,.faq-mini-card{transition:none!important}
+}
+/* np-faq-patch:start */
+:root{
+  --accent:#e8f2ff;
+  --accent-rgb:232,242,255;
+}
+html,body{
+  scrollbar-color:rgba(232,242,255,0.22) transparent;
+}
+#side-rays{
+  background:radial-gradient(ellipse at 70% 15%,#141720 0%,#0A0A0C 55%,#070709 100%)!important;
+}
+.faq-hero{
+  border-color:rgba(255,255,255,0.08);
+  background:linear-gradient(135deg,rgba(16,17,22,0.78) 0%,rgba(11,12,15,0.76) 100%);
+  box-shadow:0 24px 72px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.faq-discord-btn{
+  background:#F4F5F7;
+  color:#0A0A0C;
+}
+.faq-discord-btn:hover{
+  background:#FFFFFF;
+  box-shadow:0 10px 28px rgba(232,242,255,0.16);
+}
+.rules-box,.qa-box{
+  background:rgba(13,14,18,0.68);
+}
+.rules-list li:hover,.qa-trigger:hover{
+  background:rgba(232,242,255,0.035);
+}
+.rule-num{
+  color:rgba(232,242,255,0.62);
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns:minmax(0,1.45fr) 360px;
+    gap:28px;
+    padding:46px 40px 46px 50px;
+  }
+  .faq-hero-title{
+    white-space:nowrap;
+  }
+  .faq-hero-desc{
+    max-width:600px;
+  }
+  .faq-hero-skin-slot{
+    min-height:226px;
+  }
+  .faq-skin-wrap{
+    left:auto;
+    right:0;
+    transform:none;
+    bottom:-46px;
+    width:360px;
+    height:390px;
+  }
+}
+/* np-faq-patch:end */
+</style>
+<!-- np-topbar:head:start -->
+<style id="np-topbar-style">
+  #np-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 0 clamp(20px, 13vw, 250px);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: transparent;
+    border-bottom: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+    transition: opacity .26s ease, filter .26s ease;
+  }
+  /* Прозрачное оптическое стекло с преломлением (Liquid Glass), БЕЗ окрашивания */
+  #np-topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: transparent;
+    backdrop-filter: blur(7px) saturate(135%);
+    -webkit-backdrop-filter: blur(7px) saturate(135%);
+    backdrop-filter: url(#np-liquid-glass) blur(7px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    opacity: 0;
+    transition: opacity .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  /* Отдельная нижняя полоса-грань — всегда поверх стекла и не пропадает при наведении */
+  #np-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  #np-topbar:hover::before,
+  #np-topbar:focus-within::before,
+  #np-topbar.is-active::before {
+    opacity: 1;
+  }
+  @media (min-width: 1600px) {
+    #np-topbar { padding: 0 250px; }
+  }
+
+  .np-tb-brand {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    color: #FAFAFA;
+    font: 600 15px/1 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+  }
+  .np-tb-brand span {
+    display: inline-block;
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .2s ease;
+  }
+  .np-tb-brand:hover span {
+    transform: translateY(-2.5px);
+  }
+
+  .np-tb-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .np-tb-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+    will-change: transform, width, opacity;
+    transition:
+      transform .18s cubic-bezier(.22, 1, .36, 1),
+      width .18s cubic-bezier(.22, 1, .36, 1),
+      height .18s cubic-bezier(.22, 1, .36, 1),
+      opacity .13s ease;
+  }
+  .np-tb-pill.no-move { transition: opacity .13s ease; }
+
+  .np-tb-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(250, 250, 250, 0.86);
+    font: 500 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .16s ease;
+  }
+  .np-tb-item:hover,
+  .np-tb-item[aria-expanded="true"] {
+    color: #FFFFFF;
+  }
+  .np-tb-item svg {
+    color: #FFFFFF;
+    flex-shrink: 0;
+    opacity: 0.88;
+    transition: opacity .16s ease, transform .2s ease;
+  }
+  .np-tb-item:hover svg { opacity: 1; }
+  .np-tb-chev {
+    opacity: 0.65 !important;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .np-tb-item[aria-expanded="true"] .np-tb-chev { transform: rotate(180deg); }
+  .np-tb-discord:hover .np-tb-ext { transform: translate(1.5px, -1.5px); }
+
+  .np-tb-sep {
+    position: relative;
+    z-index: 1;
+    width: 1px;
+    height: 16px;
+    margin: 0 6px;
+    background: rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  .np-tb-drop {
+    position: relative;
+    z-index: 45;
+    padding-bottom: 12px;
+    margin-bottom: -12px;
+  }
+  /* Меню Partners — прозрачное оптическое стекло, видно снежинки */
+  .np-tb-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 258px;
+    padding: 6px;
+    border-radius: 16px;
+    background: transparent;
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: url(#np-liquid-menu) blur(10px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1.2, .36, 1);
+    z-index: 45;
+  }
+  .np-tb-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .np-tb-menu a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: rgba(250, 250, 250, 0.92);
+    font: 500 13.5px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .16s ease, color .16s ease;
+  }
+  .np-tb-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+  .np-tb-menu .np-partner-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /* Модалка FAQ — прозрачное оптическое стекло */
+  .np-faq-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: transparent;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s cubic-bezier(.22, 1, .36, 1);
+  }
+  .np-faq-ov.is-open { opacity: 1; pointer-events: auto; }
+  .np-faq-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 22px 20px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: transparent;
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: url(#np-liquid-menu) blur(12px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    color: #FAFAFA;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    transform: scale(0.92) translateY(10px);
+    transition: transform .32s cubic-bezier(.22, 1.25, .36, 1);
+  }
+  .np-faq-ov.is-open .np-faq-box { transform: scale(1) translateY(0); }
+  .np-faq-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .np-faq-title {
+    margin: 0;
+    font: 600 14px/1 "Geist Mono", ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .np-faq-close {
+    all: unset;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease;
+  }
+  .np-faq-close:hover { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
+  .np-faq-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .np-faq-item h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #FFFFFF; }
+  .np-faq-item p { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+
+  @media (max-width: 640px) {
+    #np-topbar { padding: 0 16px; }
+    .np-tb-brand { font-size: 13.5px; }
+    .np-tb-nav { gap: 2px; }
+    .np-tb-item { padding: 7px 9px; font-size: 13px; gap: 5px; }
+    .np-tb-sep { margin: 0 3px; }
+    .np-tb-menu { min-width: 234px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #np-topbar, #np-topbar::before, #np-topbar::after, .np-tb-brand span, .np-tb-pill, .np-tb-menu, .np-faq-ov, .np-faq-box { transition: none !important; }
+  }
+/* np-col-sep:start */
+.np-col-sep{
+  display:block;
+  width:100%;
+  max-width:440px;
+  height:1px;
+  margin:22px 0;
+  background:rgba(255,255,255,0.08);
+  flex-shrink:0;
+  pointer-events:none;
+}
+#lb-buttons{
+  margin-top:0!important;
+}
+@media (max-width:960px){
+  .np-col-sep{
+    max-width:260px;
+    margin:18px 0;
+  }
+}
+/* np-col-sep:end */
+/* np-content-shift:start */
+@media (min-width:961px){
+  .np-content-col{
+    padding-right: max(20px, calc(8vw - 56px));
+  }
+}
+/* np-content-shift:end */
+/* np-content-scale:start */
+@media (min-width:961px){
+  .lb-rating-label,
+  .lb-players-count{
+    font-size:13.5px;
+  }
+  .lb-rating-label{
+    margin-bottom:12px;
+  }
+  .lb-players-count{
+    margin-top:12px;
+  }
+  #tech-text{
+    max-width:540px;
+    height:92px;
+  }
+  .np-col-sep{
+    max-width:540px;
+    margin:26px 0;
+  }
+  .lb-buttons{
+    gap:26px;
+  }
+  .lb-btn{
+    font-size:15px;
+    padding:0 0 7px 0;
+  }
+}
+/* np-content-scale:end */
+/* np-btn-scale:start */
+@media (min-width:961px){
+  .lb-buttons{
+    gap:21px;
+  }
+  .lb-btn{
+    font-size:12px;
+    padding:0 0 5px 0;
+  }
+}
+/* np-btn-scale:end */
+/* np-tb-patch:start */
+#np-topbar.is-scrolled::before {
+  opacity: 1;
+}
+.np-tb-menu {
+  transition: opacity .18s ease, transform .22s cubic-bezier(.22, 1.15, .36, 1);
+}
+.np-tb-menu a {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity .22s ease,
+    transform .24s cubic-bezier(.22, 1, .36, 1),
+    background .16s ease,
+    color .16s ease;
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+.np-tb-menu.is-open a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .2s, .2s, 0s, 0s;
+}
+.np-tb-menu.is-open a:nth-child(2) {
+  transition-delay: .26s, .26s, 0s, 0s;
+}
+.np-tb-menu.is-open a:nth-child(3) {
+  transition-delay: .32s, .32s, 0s, 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-tb-menu a { transition: none !important; opacity: 1; transform: none; }
+}
+/* np-tb-patch:end */
+/* np-faq-patch:start */
+:root{
+  --accent:#e8f2ff;
+  --accent-rgb:232,242,255;
+}
+html,body{
+  scrollbar-color:rgba(232,242,255,0.22) transparent;
+}
+#side-rays{
+  background:radial-gradient(ellipse at 70% 15%,#141720 0%,#0A0A0C 55%,#070709 100%)!important;
+}
+.faq-hero{
+  border-color:rgba(255,255,255,0.08);
+  background:linear-gradient(135deg,rgba(16,17,22,0.78) 0%,rgba(11,12,15,0.76) 100%);
+  box-shadow:0 24px 72px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.faq-discord-btn{
+  background:#F4F5F7;
+  color:#0A0A0C;
+}
+.faq-discord-btn:hover{
+  background:#FFFFFF;
+  box-shadow:0 10px 28px rgba(232,242,255,0.16);
+}
+.rules-box,.qa-box{
+  background:rgba(13,14,18,0.68);
+}
+.rules-list li:hover,.qa-trigger:hover{
+  background:rgba(232,242,255,0.035);
+}
+.rule-num{
+  color:rgba(232,242,255,0.62);
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns:minmax(0,1.45fr) 360px;
+    gap:28px;
+    padding:46px 40px 46px 50px;
+  }
+  .faq-hero-title{
+    white-space:nowrap;
+  }
+  .faq-hero-desc{
+    max-width:600px;
+  }
+  .faq-hero-skin-slot{
+    min-height:226px;
+  }
+  .faq-skin-wrap{
+    left:auto;
+    right:0;
+    transform:none;
+    bottom:-46px;
+    width:360px;
+    height:390px;
+  }
+}
+/* np-faq-patch:end */
+</style>
+<!-- np-topbar:head:end -->
+</head>
+<body data-page="faq">
+<!-- np-topbar:body:start -->
+<svg id="np-liquid-svg" width="0" height="0" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden" aria-hidden="true">
+  <defs>
+    <filter id="np-liquid-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.045" numOctaves="2" seed="11" result="npNoise"/>
+      <feGaussianBlur in="npNoise" stdDeviation="2.5" result="npSmooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="npSmooth" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="np-liquid-menu" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="5" result="npNoiseM"/>
+      <feGaussianBlur in="npNoiseM" stdDeviation="3" result="npSmoothM"/>
+      <feDisplacementMap in="SourceGraphic" in2="npSmoothM" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<header id="np-topbar" aria-label="Навигация">
+  <a class="np-tb-brand" href="/index.html" aria-label="netherpot.fun — главная"><span>netherpot.fun</span></a>
+  <nav class="np-tb-nav" id="npTbNav">
+    <span class="np-tb-pill" id="npTbPill" aria-hidden="true"></span>
+    <a class="np-tb-item" id="npFaqBtn" href="/faq/" style="color:#FFFFFF;font-weight:600" aria-current="page">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 7v14"/>
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+      </svg>
+      <span>FAQ</span>
+    </a>
+    <div class="np-tb-drop" id="npPartnersDrop">
+      <button type="button" class="np-tb-item" id="npPartnersBtn" aria-expanded="false" aria-haspopup="true" aria-controls="npPartnersMenu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Partners</span>
+        <svg class="np-tb-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="np-tb-menu" id="npPartnersMenu" role="menu">
+        <!-- Вставь свои ссылки в href -->
+        <a href="#" role="menuitem">
+          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="2" width="8" height="1" fill="#312b2f"/>
+            <rect x="3" y="3" width="10" height="1" fill="#4f464b"/>
+            <rect x="2" y="4" width="12" height="1" fill="#5e5358"/>
+            <rect x="2" y="5" width="12" height="2" fill="#453d41"/>
+            <rect x="3" y="4" width="2" height="1" fill="#7c7076"/>
+            <rect x="6" y="3" width="4" height="1" fill="#7c7076"/>
+            <rect x="7" y="5" width="2" height="4" fill="#62575c"/>
+            <rect x="2" y="7" width="3" height="5" fill="#3a3337"/>
+            <rect x="11" y="7" width="3" height="5" fill="#3a3337"/>
+            <rect x="3" y="7" width="1" height="4" fill="#5e5358"/>
+            <rect x="12" y="7" width="1" height="4" fill="#5e5358"/>
+            <rect x="2" y="12" width="2" height="1" fill="#262124"/>
+            <rect x="12" y="12" width="2" height="1" fill="#262124"/>
+            <rect x="6" y="8" width="4" height="1" fill="#262124"/>
+          </svg>
+          <span>LT2-HT1 NethPot Settings</span>
+        </a>
+        <a href="#" role="menuitem">
+          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="1" width="6" height="1" fill="#063830"/>
+            <rect x="3" y="2" width="10" height="1" fill="#0b4d42"/>
+            <rect x="2" y="3" width="12" height="2" fill="#105f52"/>
+            <rect x="1" y="5" width="14" height="6" fill="#0b4d42"/>
+            <rect x="2" y="11" width="12" height="2" fill="#083d35"/>
+            <rect x="3" y="13" width="10" height="1" fill="#063830"/>
+            <rect x="5" y="14" width="6" height="1" fill="#042923"/>
+            <rect x="4" y="4" width="8" height="8" fill="#1b796a"/>
+            <rect x="5" y="5" width="6" height="6" fill="#2da18e"/>
+            <rect x="6" y="6" width="4" height="4" fill="#6fe0cc"/>
+            <rect x="5" y="4" width="2" height="2" fill="#a8fff0"/>
+            <rect x="7" y="7" width="2" height="2" fill="#0b4d42"/>
+            <rect x="10" y="10" width="2" height="1" fill="#0a4037"/>
+          </svg>
+          <span>LT2-HT1 OP Settings</span>
+        </a>
+      </div>
+    </div>
+    <span class="np-tb-sep" aria-hidden="true"></span>
+    <a class="np-tb-item np-tb-discord" href="https://discord.gg/qeaUtAtmzH" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.6 15.6 0 0 0-5.14 0A11 11 0 0 0 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.1 9.28 1.39 13.13 1.74 16.93A17.1 17.1 0 0 0 6.86 19.5c.41-.56.78-1.16 1.1-1.79-.6-.23-1.18-.51-1.72-.84.14-.11.29-.22.42-.33a12.1 12.1 0 0 0 10.68 0c.14.11.28.22.42.33-.54.33-1.12.61-1.72.84.32.63.69 1.23 1.1 1.79a17.1 17.1 0 0 0 5.12-2.57c.41-4.4-.7-8.21-2.97-11.6zM8.68 14.59c-1 0-1.82-.93-1.82-2.06s.8-2.07 1.82-2.07 1.83.93 1.82 2.07c0 1.13-.81 2.06-1.82 2.06zm6.64 0c-1 0-1.82-.93-1.82-2.06s.81-2.07 1.82-2.07c1.02 0 1.83.93 1.82 2.07 0 1.13-.8 2.06-1.82 2.06z"/>
+      </svg>
+      <span>Discord</span>
+      <svg class="np-tb-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7"/>
+        <path d="M7 7h10v10"/>
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<div class="np-faq-ov" id="npFaqModal" role="dialog" aria-modal="true" aria-labelledby="npFaqTitle">
+  <div class="np-faq-box">
+    <div class="np-faq-head">
+      <h3 class="np-faq-title" id="npFaqTitle">FAQ — C.I.S NetherPot</h3>
+      <button type="button" class="np-faq-close" id="npFaqClose" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="np-faq-list">
+      <div class="np-faq-item">
+        <h4>Что такое OVERALL и LT3+?</h4>
+        <p>OVERALL — 10 сильнейших игроков СНГ (LT2–HT1). LT3+ — отдельный рейтинг для игроков уровня LT3–HT3.</p>
+      </div>
+      <div class="np-faq-item">
+        <h4>Что такое Hall of Fame?</h4>
+        <p>Зал славы с архивом прошлых сезонов и текущим списком претендентов.</p>
+      </div>
+      <div class="np-faq-item">
+        <h4>Откуда берутся тиры и как попасть в рейтинг?</h4>
+        <p>Тиры синхронизируются с CISTiers и MyTiers. Заявки и вопросы по рейтингу принимаются в нашем Discord.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var topbar = document.getElementById('np-topbar');
+  var nav = document.getElementById('npTbNav');
+  var pill = document.getElementById('npTbPill');
+  var items = nav ? Array.prototype.slice.call(nav.querySelectorAll('.np-tb-item')) : [];
+  var faqBtn = document.getElementById('npFaqBtn');
+  var faqModal = document.getElementById('npFaqModal');
+  var faqClose = document.getElementById('npFaqClose');
+  var pDrop = document.getElementById('npPartnersDrop');
+  var pBtn = document.getElementById('npPartnersBtn');
+  var pMenu = document.getElementById('npPartnersMenu');
+  var pillShown = false;
+  var closeTimer = 0;
+
+  function movePill(el){
+    if (!nav || !pill || !el) return;
+    var nr = nav.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var x = er.left - nr.left;
+    var y = er.top - nr.top;
+    if (!pillShown) {
+      pill.classList.add('no-move');
+      pill.style.width = er.width + 'px';
+      pill.style.height = er.height + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      void pill.offsetWidth;
+      pill.classList.remove('no-move');
+      pill.style.opacity = '1';
+      pillShown = true;
+    } else {
+      pill.style.width = er.width + 'px';
+      pill.style.height = er.height + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      pill.style.opacity = '1';
+    }
+  }
+
+  function hidePill(){
+    if (!pill) return;
+    if (pMenu && pMenu.classList.contains('is-open') && pBtn) {
+      movePill(pBtn);
+      return;
+    }
+    pill.style.opacity = '0';
+    pillShown = false;
+  }
+
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ movePill(el); });
+    el.addEventListener('focus', function(){ movePill(el); });
+  });
+  if (nav) nav.addEventListener('mouseleave', hidePill);
+
+  function openPartners(){
+    clearTimeout(closeTimer);
+    if (!pBtn || !pMenu) return;
+    pMenu.classList.add('is-open');
+    pBtn.setAttribute('aria-expanded', 'true');
+    if (topbar) topbar.classList.add('is-active');
+    movePill(pBtn);
+  }
+
+  function closePartners(){
+    clearTimeout(closeTimer);
+    if (!pBtn || !pMenu) return;
+    pMenu.classList.remove('is-open');
+    pBtn.setAttribute('aria-expanded', 'false');
+    if (topbar) topbar.classList.remove('is-active');
+    if (pill && nav && !nav.matches(':hover')) hidePill();
+  }
+
+  if (pDrop && pBtn && pMenu) {
+    pDrop.addEventListener('mouseenter', openPartners);
+    pDrop.addEventListener('mouseleave', function(){
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(closePartners, 120);
+    });
+    // На тач-устройствах клик тоже сработает как фолбэк
+    pBtn.addEventListener('click', function(e){
+      if (e.pointerType === 'mouse') return;
+      e.stopPropagation();
+      if (pMenu.classList.contains('is-open')) closePartners();
+      else openPartners();
+    });
+    document.addEventListener('click', function(e){
+      if (pMenu.classList.contains('is-open') && !e.target.closest('.np-tb-drop')) closePartners();
+    });
+  }
+
+  function openFaq(){
+    closePartners();
+    if (faqModal) faqModal.classList.add('is-open');
+  }
+  function closeFaq(){
+    if (faqModal) faqModal.classList.remove('is-open');
+  }
+
+  
+  if (faqClose) faqClose.addEventListener('click', closeFaq);
+  if (faqModal) faqModal.addEventListener('mousedown', function(e){ if (e.target === faqModal) closeFaq(); });
+
+  window.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (faqModal && faqModal.classList.contains('is-open')) {
+      e.preventDefault(); e.stopImmediatePropagation(); closeFaq();
+    } else if (pMenu && pMenu.classList.contains('is-open')) {
+      e.preventDefault(); e.stopImmediatePropagation(); closePartners();
+    }
+  }, true);
+})();
+</script>
+<!-- np-tb-scroll:start -->
+<script>
+(function(){
+  var tb = document.getElementById('np-topbar');
+  if (!tb) return;
+  function syncScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    tb.classList.toggle('is-scrolled', y > 8);
+  }
+  syncScroll();
+  window.addEventListener('scroll', syncScroll, { passive: true });
+})();
+</script>
+<!-- np-tb-scroll:end -->
+<!-- np-topbar:body:end -->
+<div id="np-curtain" aria-hidden="true"></div>
+<div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
+<div id="starfield" aria-hidden="true"><canvas id="starfield-canvas"></canvas></div>
+
+<main class="faq-shell">
+  <section class="faq-hero" aria-label="Как попасть в топ 10">
+    <div class="faq-hero-text">
+      <h1 class="faq-hero-title">Как попасть в топ 10?</h1>
+      <p class="faq-hero-desc">Зайди в Discord-сервер. В канале <strong>«access»</strong> нажми <strong>«Create a Ticket»</strong>. <strong>Важно!</strong> Для получения доступа к </strong>Top 10 LT3+</strong> вы должны иметь </strong>LT3</strong> или </strong>HT3</strong> в MyTiers.ru или CISTiers.com, а если вы </strong>LT2</strong> или выше в CISTiers.com или MyTiers.ru, то вы можете получить доступ к </strong>Top 10 Overall</strong>.</p>
+      <a class="faq-discord-btn" href="https://discord.com/invite/qeaUtAtmzH" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.6 15.6 0 0 0-5.14 0A11 11 0 0 0 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.1 9.28 1.39 13.13 1.74 16.93A17.1 17.1 0 0 0 6.86 19.5c.41-.56.78-1.16 1.1-1.79-.6-.23-1.18-.51-1.72-.84.14-.11.29-.22.42-.33a12.1 12.1 0 0 0 10.68 0c.14.11.28.22.42.33-.54.33-1.12.61-1.72.84.32.63.69 1.23 1.1 1.79a17.1 17.1 0 0 0 5.12-2.57c.41-4.4-.7-8.21-2.97-11.6zM8.68 14.59c-1 0-1.82-.93-1.82-2.06s.8-2.07 1.82-2.07 1.83.93 1.82 2.07c0 1.13-.81 2.06-1.82 2.06zm6.64 0c-1 0-1.82-.93-1.82-2.06s.81-2.07 1.82-2.07c1.02 0 1.83.93 1.82 2.07 0 1.13-.8 2.06-1.82 2.06z"/>
+        </svg>
+        <span>Discord</span>
+      </a>
+    </div>
+
+    <div class="faq-hero-skin-slot" aria-hidden="true">
+      <div class="faq-skin-wrap">
+        <canvas id="faqSkinCanvas" width="360" height="390"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="rulesTitle">
+    <h2 class="faq-section-title" id="rulesTitle">Правила лидерборда</h2>
+    <div class="rules-box">
+      <ol class="rules-list">
+        <li><span class="rule-num">01</span><span>Задержка между тестами составляет 7 дней. Тесты на первые, вторые и третьи места составляет 14 дней.</span></li>
+        <li><span class="rule-num">02</span><span>Открывать тикеты на повышение, если на ваше место уже открыт тикет, запрещено.</span></li>
+        <li><span class="rule-num">03</span><span>Если вы заняли топ 10 по свободному слоту (без файта), то для бриджа на топ 9 необходимо провести 2 защиты (на места топ 9 и выше правило не распространяется).</span></li>
+        <li><span class="rule-num">04</span><span>Для бриджа необходим результат 4-2 или лучше.</span></li>
+        <li><span class="rule-num">05</span><span>Игрок с уровнем LT2 или выше может играть ТОЛЬКО в Overall.</span></li>
+        <li><span class="rule-num">06</span><span>Запрещено использовать любого вида читы (TriggerBot, Aim Assist и т.д.).</span></li>
+        <li><span class="rule-num">07</span><span>Запрещено использовать .bat, regedit / настройки интернета.</span></li>
+        <li><span class="rule-num">08</span><span>Запрещено использовать другие аккаунты.</span></li>
+        <li><span class="rule-num">09</span><span>Запрещена передача аккаунта третьим лицам.</span></li>
+        <li><span class="rule-num">10</span><span>Запрещено мешать другим игрокам во время теста.</span></li>
+        <li><span class="rule-num">11</span><span>Запрещено абузить рельеф карты.</span></li>
+        <li><span class="rule-num">12</span><span>Запрещён дрейн баффов (больше 20 секунд бегать нельзя).</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="qaTitle">
+    <h2 class="faq-section-title" id="qaTitle">Часто задаваемые вопросы</h2>
+    <div class="qa-box" id="qaBox">
+      <div class="qa-item is-open">
+        <button type="button" class="qa-trigger" aria-expanded="true">
+          <span>Из каких тирлистов я могу перенести свой тир?</span>
+          <svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="qa-panel"><div class="qa-panel-inner">
+          <p class="qa-answer">Перенести тир можно только из MyTiers.ru и CISTiers.com, другие тир-листы не подлежат переносу тира.</p>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" aria-expanded="false">
+          <span>Как работает топ 10 игроков?</span>
+          <svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="qa-panel"><div class="qa-panel-inner">
+          <p class="qa-answer">Игроки файтятся за места выше, к примеру, если игрок #7, то чтобы ему занять #6, ему надо выиграть оппонента, который стоит на #6.</p>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" aria-expanded="false">
+          <span>Как сократить КД на тестирование?</span>
+          <svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="qa-panel"><div class="qa-panel-inner">
+          <p class="qa-answer">Сократить КД на 1 день можно, поставив тег дискорд-сервера «HT3+».</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="faq-footer">
+    <a class="faq-back" href="/"><span class="esc-key">ESC</span> <span>На главную</span></a>
+    <span>C.I.S NetherPot</span>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const PIXEL_BUDGET=2.4e6,TAU=Math.PI*2;
+const ORIGINS={"top-right":{flipX:0,flipY:0,side:0}};
+const VERTEX=`#version 300 es
+const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+void main() { gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0); }`;
+const FRAGMENT=`#version 300 es
+precision highp float;
+uniform vec2 uResolution;uniform float uTime;uniform vec3 uColorA;uniform vec3 uColorB;uniform float uBlend;uniform float uIntensity;uniform float uSpread;uniform float uDensity;uniform float uSharpness;uniform float uFalloff;uniform float uGlow;uniform float uSaturation;uniform float uDust;uniform float uOpacity;uniform float uReveal;uniform float uLight;uniform vec3 uFrame;uniform float uAim;uniform vec3 uFocus;uniform float uSway;
+out vec4 fragColor;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=p-i,w=f*f*f*(f*(f*6.0-15.0)+10.0);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),w.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),w.x),w.y);}
+float shafts(float u,float t,float seed,float aa){float sway=(0.4*sin(t*0.31+seed)+0.24*sin(t*0.17+seed*2.3))*uSway;float n=0.7*noise(vec2(u+sway+seed,t*0.3))+0.3*noise(vec2(u*2.4+sway*1.5+seed*1.7,t*0.45+3.0));float width=mix(0.5,0.1,uSharpness);return mix(0.05,1.0,mix(smoothstep(0.5-width,0.5+width,n),0.5,aa));}
+void main(){
+  float aspect=uResolution.x/uResolution.y;vec2 q=(gl_FragCoord.xy-0.5*uResolution)/uResolution.y;
+  vec2 source=vec2(aspect*0.5+0.1,0.62);
+  float heading=-2.48+uAim+0.035*sin(uTime*0.21)*uSway;vec2 v=q-source;float r=length(v);
+  float angle=mod(atan(v.y,v.x)-heading+3.14159265,6.28318531)-3.14159265;
+  float u=angle*uDensity,aa=smoothstep(0.12,0.45,fwidth(u)),offset=uSpread*0.22;
+  float fanA=exp(-pow((angle+offset)/uSpread,2.0)*1.4),fanB=exp(-pow((angle-offset)/(uSpread*1.15),2.0)*1.4);
+  float focus=1.0+uFocus.z*exp(-pow((angle-uFocus.x)/uFocus.y,2.0));
+  float lightA=fanA*shafts(u,uTime,0.0,aa)*focus,lightB=fanB*shafts(u*0.83,uTime*0.6,17.0,aa)*focus;
+  float reach=1.0/(1.0+pow(r/0.4,uFalloff));vec3 glowColor=mix(uColorA,uColorB,uBlend);
+  vec3 light=(uColorA*lightA*(1.0-uBlend)+uColorB*lightB*uBlend)*2.0*reach+glowColor*uGlow*exp(-pow(r/0.4,2.0));
+  light*=uIntensity*(1.0-smoothstep(uReveal*2.6-0.45,uReveal*2.6,r))*smoothstep(0.0,0.35,uReveal);
+  float gray=dot(light,vec3(0.2126,0.7152,0.0722));light=max(mix(vec3(gray),light,uSaturation),0.0);
+  float peak=max(light.r,max(light.g,light.b)),grain=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5)/255.0;
+  float mapped=1.0-exp(-peak);vec3 tone=mix(light*(mapped/max(peak,1e-4)),vec3(mapped),smoothstep(0.7,1.0,mapped)*0.55);
+  vec3 shown=clamp(tone*uOpacity,0.0,1.0);float alpha=max(shown.r,max(shown.g,shown.b));vec3 color=clamp(shown*alpha+grain,0.0,1.0);
+  fragColor=vec4(min(color,vec3(alpha)),alpha);
+}`;
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)),wrapAngle=a=>((((a+Math.PI)%TAU)+TAU)%TAU)-Math.PI;
+function parseColor(value){const t=String(value||"").trim(),h=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t);if(h){const f=h[1].length===3?h[1].replace(/./g,d=>d+d):h[1];return[0,2,4].map(i=>parseInt(f.slice(i,i+2),16)/255)}return[1,1,1]}
+function compile(gl,type,source){const sh=gl.createShader(type);if(!sh)return null;gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null}return sh}
+function link(gl){const v=compile(gl,gl.VERTEX_SHADER,VERTEX),f=compile(gl,gl.FRAGMENT_SHADER,FRAGMENT),p=v&&f?gl.createProgram():null;if(!v||!f||!p){if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);return null}gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl.deleteProgram(p);return null}const uniforms={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const info=gl.getActiveUniform(p,i);if(info)uniforms[info.name]=gl.getUniformLocation(p,info.name)}return{program:p,uniforms}}
+function initSideRays(){
+  const container=document.getElementById("side-rays"),canvas=document.getElementById("rays-canvas");
+  const gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
+  if(!gl){container.style.background="radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.08),transparent 38%),#0A0A0C";return}
+  const shader=link(gl);if(!shader)return;
+  // Мягкое светло-зелёное свечение
+  const settings={colorA:parseColor("#FFFFFF"),colorB:parseColor("#71717A"),blend:.5,speed:.8,intensity:1.08,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.7,glow:1.15,saturation:.35,dust:0,followMouse:true,mouseInfluence:.4,opacity:.82,maxRatio:2};
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,vao=gl.createVertexArray(),size={width:1,height:1},pointer={x:0,y:0,inside:false},aim={value:0,velocity:0},focus={angle:0,strength:0};
+  let time=Math.random()*100,reveal=reduced?1:0,raf=0,last=0,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
+  function applyResize(){const rect=container.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,settings.maxRatio,Math.sqrt(PIXEL_BUDGET/(w*h))),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}size.width=w;size.height=h}
+  function resize(){resizePending=true;wake()}
+  function pointerAngle(){const x=(pointer.x-size.width/2)/size.height,y=(size.height/2-pointer.y)/size.height,aspect=size.width/size.height;return wrapAngle(Math.atan2(y-0.62,x-(aspect*.5+.1))+2.48-settings.tilt)}
+  function frame(now){raf=0;if(resizePending){resizePending=false;applyResize()}if(lost)return;const dt=clamp((now-last)/1000||0,0,.05);last=Math.max(last,now);time+=dt*settings.speed*(reduced?.3:1);if(reveal<1)reveal=Math.min(1,reveal+dt/1.6);
+  const tracking=settings.followMouse&&pointer.inside&&!reduced,pointed=tracking?pointerAngle():0,target=tracking?clamp(pointed,-settings.spread,settings.spread)*settings.mouseInfluence:0,focusTarget=tracking?settings.mouseInfluence:0,ease=1-Math.exp(-dt*6);
+  if(tracking)focus.angle+=(clamp(pointed-aim.value,-settings.spread*1.5,settings.spread*1.5)-focus.angle)*ease;
+  focus.strength+=(focusTarget-focus.strength)*ease;const stiffness=18,damping=2*Math.sqrt(stiffness);aim.velocity+=((target-aim.value)*stiffness-aim.velocity*damping)*dt;aim.value+=aim.velocity*dt;
+  gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(shader.program);gl.bindVertexArray(vao);const u=shader.uniforms;
+  gl.uniform2f(u.uResolution,canvas.width,canvas.height);gl.uniform1f(u.uTime,time);gl.uniform3f(u.uColorA,...settings.colorA);gl.uniform3f(u.uColorB,...settings.colorB);gl.uniform1f(u.uBlend,settings.blend);gl.uniform1f(u.uIntensity,settings.intensity);gl.uniform1f(u.uSpread,settings.spread);gl.uniform1f(u.uDensity,settings.density);gl.uniform1f(u.uSharpness,settings.sharpness);gl.uniform1f(u.uFalloff,settings.falloff);gl.uniform1f(u.uGlow,settings.glow);gl.uniform1f(u.uSaturation,settings.saturation);gl.uniform1f(u.uDust,settings.dust);gl.uniform1f(u.uOpacity,settings.opacity);gl.uniform1f(u.uReveal,1-Math.pow(1-reveal,3));gl.uniform1f(u.uLight,0);gl.uniform3f(u.uFrame,0,0,0);gl.uniform1f(u.uAim,settings.tilt+aim.value);gl.uniform3f(u.uFocus,focus.angle,Math.max(.06,settings.spread*.25),focus.strength*1.4);gl.uniform1f(u.uSway,reduced?0:1);gl.drawArrays(gl.TRIANGLES,0,3);
+  if((settings.speed>0&&!reduced)||reveal<1)raf=requestAnimationFrame(frame)}
+  function wake(){if(raf||lost||!pageVisible)return;last=performance.now();raf=requestAnimationFrame(frame)}
+  window.addEventListener("pointermove",e=>{const r=container.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.inside=true;wake()},{passive:true});
+  document.documentElement.addEventListener("pointerleave",()=>{pointer.inside=false;wake()});
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0});
+  new ResizeObserver(()=>resize()).observe(container);
+  document.addEventListener("visibilitychange",()=>{pageVisible=document.visibilityState!=="hidden";wake()});
+  window.addEventListener("resize",resize);resize();wake();
+}
+initSideRays();
+</script>
+<script>
+(function(){
+  var canvas=document.getElementById('starfield-canvas');if(!canvas)return;
+  var ctx=canvas.getContext('2d'),W=1,H=1,DPR=Math.min(window.devicePixelRatio||1,2),flakes=[],mx=0,my=0,tx=0,ty=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rgb='232,242,255';
+  var sprites=[];
+  function makeFlake(kind){
+    var c=document.createElement('canvas'),S=44,cx=S/2,g=c.getContext('2d');
+    c.width=S;c.height=S;g.strokeStyle='rgb('+rgb+')';g.fillStyle='rgb('+rgb+')';g.lineCap='round';
+    g.lineWidth=kind===0?2.1:1.7;var R=16;
+    for(var a=0;a<6;a++){
+      var ang=a*Math.PI/3,ca=Math.cos(ang),sa=Math.sin(ang);
+      g.beginPath();g.moveTo(cx,cx);g.lineTo(cx+ca*R,cx+sa*R);g.stroke();
+      if(kind>0){
+        var b1=R*0.56,len=R*(kind===1?0.34:0.26);
+        for(var s=-1;s<=1;s+=2){var ba=ang+s*0.65;g.beginPath();g.moveTo(cx+ca*b1,cx+sa*b1);g.lineTo(cx+ca*b1+Math.cos(ba)*len,cx+sa*b1+Math.sin(ba)*len);g.stroke();}
+      }
+      if(kind===2){
+        var b2=R*0.32,aNext=(a+1)*Math.PI/3;g.beginPath();g.moveTo(cx+ca*b2,cx+sa*b2);g.lineTo(cx+Math.cos(aNext)*b2,cx+Math.sin(aNext)*b2);g.stroke();
+      }
+    }
+    g.beginPath();g.arc(cx,cx,1.6,0,Math.PI*2);g.fill();return c;
+  }
+  for(var k=0;k<3;k++)sprites.push(makeFlake(k));
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);
+    var count=Math.min(54,Math.max(24,Math.round((W*H)/28000)));
+    flakes=new Array(count).fill(0).map(function(_,i){var z=Math.random()*0.75+0.25;return{x:Math.random()*W,y:Math.random()*H,z:z,sz:6+z*9.5,rot:Math.random()*Math.PI*2,spin:(Math.random()<0.5?-1:1)*(0.22+Math.random()*0.48),tw:Math.random()*Math.PI*2,sp:sprites[i%3]};});
+  }
+  function onMove(e){tx=(e.touches?e.touches[0].clientX:e.clientX)/W-0.5;ty=(e.touches?e.touches[0].clientY:e.clientY)/H-0.5;}
+  window.addEventListener('resize',resize);window.addEventListener('mousemove',onMove,{passive:true});window.addEventListener('touchmove',onMove,{passive:true});resize();
+  function draw(t){
+    mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;ctx.clearRect(0,0,W,H);var sec=reduced?0:t*0.001;
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i],d=f.z,sway=Math.sin(sec*0.55+f.tw)*24*d;
+      var wx=(((f.x+sway-mx*34*d)%W)+W)%W,wy=(((f.y+sec*(14+22*d)-my*24*d)%H)+H)%H;
+      var a=(0.16+0.36*d)*(0.8+0.2*Math.sin(sec*1.1+f.tw));
+      ctx.save();ctx.globalAlpha=a;ctx.translate(wx,wy);ctx.rotate(f.rot+sec*f.spin);ctx.drawImage(f.sp,-f.sz*0.5,-f.sz*0.5,f.sz,f.sz);ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+<script>
+// Аккордеон FAQ
+(function(){
+  var box = document.getElementById('qaBox');
+  if (!box) return;
+  box.addEventListener('click', function(e){
+    var btn = e.target.closest('.qa-trigger');
+    if (!btn) return;
+    var item = btn.closest('.qa-item');
+    if (!item) return;
+    var open = item.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function(){
+  var doc=document.documentElement,leaving=false,reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(doc.classList.contains('np-entering')){requestAnimationFrame(function(){requestAnimationFrame(function(){doc.classList.remove('np-entering');});});}
+  window.addEventListener('pageshow',function(){leaving=false;doc.classList.remove('np-leaving','np-entering');});
+  window.__npGo=function(url){
+    if(!url||leaving)return;
+    if(reduced){window.location.href=url;return;}
+    leaving=true;
+    try{sessionStorage.setItem('np_tr',String(Date.now()));}catch(e){}
+    doc.classList.add('np-leaving');
+    setTimeout(function(){window.location.href=url;},290);
+  };
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+    var href=a.getAttribute('href');
+    if(!href||href.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/i.test(href))return;
+    try{if(window.location.protocol!=='file:'){var u=new URL(href,window.location.href);if(u.origin!==window.location.origin)return;}else if(/^https?:/i.test(href))return;}catch(_){}
+    e.preventDefault();
+    window.__npGo(href);
+  });
+  window.addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('input, textarea, select'))return;
+    if(e.key==='Escape')window.__npGo('/');
+  });
+})();
+</script>
+<script src="/skinview3d.bundle.js"></script>
+<script>
+// Статичный 3D-скин LEONID_CHOPPER
+(function(){
+  var canvas = document.getElementById('faqSkinCanvas');
+  if (!canvas || !window.skinview3d || !window.skinview3d.SkinViewer) return;
+
+  var nick = 'LEONID_CHOPPER';
+  var viewer = new window.skinview3d.SkinViewer({
+    canvas: canvas,
+    width: canvas.clientWidth || 360,
+    height: canvas.clientHeight || 390,
+    renderPaused: true
+  });
+  viewer.fov = 38;
+  viewer.animation = null;
+  viewer.controls.enabled = false;
+  viewer.controls.target.set(0, 7, 0);
+  viewer.camera.position.set(0, 7, 36);
+  viewer.controls.update();
+
+  // Статичная поза в 3/4, без вращения и анимаций
+  viewer.playerObject.rotation.y = -0.28;
+  var sk = viewer.playerObject.skin;
+  if (sk) {
+    sk.head.innerLayer.visible = true;
+    sk.head.outerLayer.visible = true;
+    sk.head.rotation.set(0.04, 0.16, 0);
+    sk.rightArm.rotation.set(-0.22, 0, -0.14);
+    sk.leftArm.rotation.set(0.14, 0, 0.16);
+  }
+
+  new ResizeObserver(function(){
+    var w = Math.max(1, canvas.clientWidth || 360);
+    var h = Math.max(1, canvas.clientHeight || 390);
+    viewer.setSize(w, h);
+    viewer.render();
+  }).observe(canvas);
+
+  async function loadStaticSkin(){
+    var key = 'https://minotar.net/skin/' + encodeURIComponent(nick);
+    var candidates = [
+      'https://mc-heads.net/skin/' + encodeURIComponent(nick),
+      key
+    ];
+    var cache = null;
+    if ('caches' in window) {
+      try {
+        cache = await caches.open('nethpot-skin-textures-v1');
+        var hit = await cache.match(key);
+        if (hit) {
+          await viewer.loadSkin(URL.createObjectURL(await hit.blob()));
+          viewer.render();
+          return;
+        }
+      } catch (_) {}
+    }
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        var ctrl = new AbortController();
+        var t = setTimeout(function(){ ctrl.abort(); }, 4500);
+        var res = await fetch(candidates[i], { mode: 'cors', cache: 'force-cache', signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok || res.type === 'opaque') continue;
+        if (cache) { try { await cache.put(key, res.clone()); } catch (_) {} }
+        await viewer.loadSkin(URL.createObjectURL(await res.blob()));
+        viewer.render();
+        return;
+      } catch (_) {}
+    }
+    try { await viewer.loadSkin(candidates[0]); viewer.render(); }
+    catch (_) { try { await viewer.loadSkin(candidates[1]); viewer.render(); } catch (__) {} }
+  }
+  loadStaticSkin();
+})();
+</script>
+</body>
+</html>
