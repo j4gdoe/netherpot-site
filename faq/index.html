@@ -459,6 +459,80 @@ html,body{
   }
 }
 /* np-faq-patch:end */
+/* np-faq-v2:start */
+#faqSkinCanvas{
+  image-rendering:auto!important;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));
+}
+.faq-shell{
+  padding-top:152px!important;
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns:minmax(0,1.35fr) 440px!important;
+    padding:48px 26px 48px 50px!important;
+  }
+  .faq-skin-wrap{
+    left:auto!important;
+    right:-8px!important;
+    transform:none!important;
+    bottom:-48px!important;
+    width:440px!important;
+    height:420px!important;
+  }
+  #faqSkinCanvas{
+    width:440px!important;
+    height:420px!important;
+  }
+}
+@keyframes npFaqRise{
+  from{opacity:0;transform:translateY(32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes npFaqRiseSkin{
+  from{opacity:0;transform:translateY(42px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.faq-hero{
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .06s both;
+}
+.faq-hero-text{
+  animation:npFaqRise .52s cubic-bezier(.16,1,.3,1) .14s both;
+}
+.faq-skin-wrap{
+  animation:npFaqRiseSkin .62s cubic-bezier(.16,1,.3,1) .2s both;
+}
+.faq-section:nth-of-type(2){
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .26s both;
+}
+.rules-list li{
+  animation:npFaqRise .44s cubic-bezier(.16,1,.3,1) both;
+}
+.rules-list li:nth-child(1){animation-delay:.30s}
+.rules-list li:nth-child(2){animation-delay:.33s}
+.rules-list li:nth-child(3){animation-delay:.36s}
+.rules-list li:nth-child(4){animation-delay:.39s}
+.rules-list li:nth-child(5){animation-delay:.42s}
+.rules-list li:nth-child(6){animation-delay:.45s}
+.rules-list li:nth-child(7){animation-delay:.48s}
+.rules-list li:nth-child(8){animation-delay:.51s}
+.rules-list li:nth-child(9){animation-delay:.54s}
+.rules-list li:nth-child(10){animation-delay:.57s}
+.rules-list li:nth-child(11){animation-delay:.60s}
+.rules-list li:nth-child(12){animation-delay:.63s}
+.faq-section:nth-of-type(3){
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .36s both;
+}
+.faq-footer{
+  animation:npFaqRise .5s cubic-bezier(.16,1,.3,1) .44s both;
+}
+@media (max-width:640px){
+  .faq-shell{padding-top:96px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq-hero,.faq-hero-text,.faq-skin-wrap,.faq-section,.rules-list li,.faq-footer{animation:none!important}
+}
+/* np-faq-v2:end */
 </style>
 <!-- np-topbar:head:start -->
 <style id="np-topbar-style">
@@ -918,6 +992,80 @@ html,body{
   }
 }
 /* np-faq-patch:end */
+/* np-faq-v2:start */
+#faqSkinCanvas{
+  image-rendering:auto!important;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));
+}
+.faq-shell{
+  padding-top:152px!important;
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns:minmax(0,1.35fr) 440px!important;
+    padding:48px 26px 48px 50px!important;
+  }
+  .faq-skin-wrap{
+    left:auto!important;
+    right:-8px!important;
+    transform:none!important;
+    bottom:-48px!important;
+    width:440px!important;
+    height:420px!important;
+  }
+  #faqSkinCanvas{
+    width:440px!important;
+    height:420px!important;
+  }
+}
+@keyframes npFaqRise{
+  from{opacity:0;transform:translateY(32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes npFaqRiseSkin{
+  from{opacity:0;transform:translateY(42px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.faq-hero{
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .06s both;
+}
+.faq-hero-text{
+  animation:npFaqRise .52s cubic-bezier(.16,1,.3,1) .14s both;
+}
+.faq-skin-wrap{
+  animation:npFaqRiseSkin .62s cubic-bezier(.16,1,.3,1) .2s both;
+}
+.faq-section:nth-of-type(2){
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .26s both;
+}
+.rules-list li{
+  animation:npFaqRise .44s cubic-bezier(.16,1,.3,1) both;
+}
+.rules-list li:nth-child(1){animation-delay:.30s}
+.rules-list li:nth-child(2){animation-delay:.33s}
+.rules-list li:nth-child(3){animation-delay:.36s}
+.rules-list li:nth-child(4){animation-delay:.39s}
+.rules-list li:nth-child(5){animation-delay:.42s}
+.rules-list li:nth-child(6){animation-delay:.45s}
+.rules-list li:nth-child(7){animation-delay:.48s}
+.rules-list li:nth-child(8){animation-delay:.51s}
+.rules-list li:nth-child(9){animation-delay:.54s}
+.rules-list li:nth-child(10){animation-delay:.57s}
+.rules-list li:nth-child(11){animation-delay:.60s}
+.rules-list li:nth-child(12){animation-delay:.63s}
+.faq-section:nth-of-type(3){
+  animation:npFaqRise .56s cubic-bezier(.16,1,.3,1) .36s both;
+}
+.faq-footer{
+  animation:npFaqRise .5s cubic-bezier(.16,1,.3,1) .44s both;
+}
+@media (max-width:640px){
+  .faq-shell{padding-top:96px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq-hero,.faq-hero-text,.faq-skin-wrap,.faq-section,.rules-list li,.faq-footer{animation:none!important}
+}
+/* np-faq-v2:end */
 </style>
 <!-- np-topbar:head:end -->
 </head>
@@ -962,41 +1110,71 @@ html,body{
         </svg>
       </button>
       <div class="np-tb-menu" id="npPartnersMenu" role="menu">
-        <!-- Вставь свои ссылки в href -->
-        <a href="#" role="menuitem">
+        <a href="https://discord.gg/t6y876YaBj" target="_blank" rel="noopener noreferrer" role="menuitem">
           <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="4" y="2" width="8" height="1" fill="#312b2f"/>
-            <rect x="3" y="3" width="10" height="1" fill="#4f464b"/>
-            <rect x="2" y="4" width="12" height="1" fill="#5e5358"/>
-            <rect x="2" y="5" width="12" height="2" fill="#453d41"/>
-            <rect x="3" y="4" width="2" height="1" fill="#7c7076"/>
-            <rect x="6" y="3" width="4" height="1" fill="#7c7076"/>
-            <rect x="7" y="5" width="2" height="4" fill="#62575c"/>
-            <rect x="2" y="7" width="3" height="5" fill="#3a3337"/>
-            <rect x="11" y="7" width="3" height="5" fill="#3a3337"/>
-            <rect x="3" y="7" width="1" height="4" fill="#5e5358"/>
-            <rect x="12" y="7" width="1" height="4" fill="#5e5358"/>
-            <rect x="2" y="12" width="2" height="1" fill="#262124"/>
-            <rect x="12" y="12" width="2" height="1" fill="#262124"/>
-            <rect x="6" y="8" width="4" height="1" fill="#262124"/>
+            <rect x="4" y="2" width="8" height="1" fill="#321f57"/>
+            <rect x="3" y="3" width="10" height="1" fill="#4b327a"/>
+            <rect x="2" y="4" width="12" height="1" fill="#6b509f"/>
+            <rect x="2" y="5" width="12" height="2" fill="#593f8c"/>
+            <rect x="4" y="2" width="3" height="1" fill="#6d50a1"/>
+            <rect x="7" y="2" width="3" height="1" fill="#3d2666"/>
+            <rect x="5" y="3" width="4" height="1" fill="#8f75c4"/>
+            <rect x="3" y="4" width="3" height="1" fill="#9a82cc"/>
+            <rect x="9" y="4" width="2" height="1" fill="#442d70"/>
+            <rect x="7" y="5" width="2" height="4" fill="#7c62b3"/>
+            <rect x="6" y="6" width="1" height="2" fill="#947bc7"/>
+            <rect x="9" y="6" width="1" height="2" fill="#472f75"/>
+            <rect x="2" y="7" width="3" height="5" fill="#4a3178"/>
+            <rect x="11" y="7" width="3" height="5" fill="#4a3178"/>
+            <rect x="2" y="7" width="1" height="3" fill="#6f55a6"/>
+            <rect x="3" y="7" width="2" height="2" fill="#7d63b5"/>
+            <rect x="3" y="10" width="2" height="2" fill="#36215c"/>
+            <rect x="11" y="7" width="2" height="2" fill="#3c2666"/>
+            <rect x="12" y="9" width="1" height="3" fill="#8e74c2"/>
+            <rect x="13" y="7" width="1" height="4" fill="#634a99"/>
+            <rect x="2" y="12" width="2" height="1" fill="#241540"/>
+            <rect x="12" y="12" width="2" height="1" fill="#241540"/>
+            <rect x="11" y="11" width="1" height="1" fill="#2d1a4f"/>
+            <rect x="4" y="11" width="1" height="1" fill="#2d1a4f"/>
+            <rect x="6" y="8" width="4" height="1" fill="#2b194d"/>
           </svg>
           <span>LT2-HT1 NethPot Settings</span>
         </a>
-        <a href="#" role="menuitem">
+        <a href="https://discord.gg/M99W7bGfjK" target="_blank" rel="noopener noreferrer" role="menuitem">
           <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="5" y="1" width="6" height="1" fill="#063830"/>
-            <rect x="3" y="2" width="10" height="1" fill="#0b4d42"/>
-            <rect x="2" y="3" width="12" height="2" fill="#105f52"/>
-            <rect x="1" y="5" width="14" height="6" fill="#0b4d42"/>
-            <rect x="2" y="11" width="12" height="2" fill="#083d35"/>
-            <rect x="3" y="13" width="10" height="1" fill="#063830"/>
-            <rect x="5" y="14" width="6" height="1" fill="#042923"/>
-            <rect x="4" y="4" width="8" height="8" fill="#1b796a"/>
-            <rect x="5" y="5" width="6" height="6" fill="#2da18e"/>
-            <rect x="6" y="6" width="4" height="4" fill="#6fe0cc"/>
-            <rect x="5" y="4" width="2" height="2" fill="#a8fff0"/>
-            <rect x="7" y="7" width="2" height="2" fill="#0b4d42"/>
-            <rect x="10" y="10" width="2" height="1" fill="#0a4037"/>
+            <rect x="6" y="1" width="4" height="1" fill="#0c332d"/>
+            <rect x="4" y="2" width="8" height="1" fill="#0c332d"/>
+            <rect x="6" y="2" width="2" height="1" fill="#1d6f62"/>
+            <rect x="8" y="2" width="2" height="1" fill="#135046"/>
+            <rect x="3" y="3" width="10" height="1" fill="#0c332d"/>
+            <rect x="4" y="3" width="2" height="1" fill="#185b50"/>
+            <rect x="6" y="3" width="4" height="1" fill="#114b42"/>
+            <rect x="10" y="3" width="2" height="1" fill="#0d4239"/>
+            <rect x="2" y="4" width="12" height="2" fill="#0c332d"/>
+            <rect x="3" y="4" width="10" height="2" fill="#135046"/>
+            <rect x="5" y="4" width="1" height="1" fill="#8cf7e6"/>
+            <rect x="6" y="4" width="1" height="1" fill="#45ccb7"/>
+            <rect x="4" y="5" width="1" height="1" fill="#9af9ea"/>
+            <rect x="5" y="5" width="1" height="1" fill="#32bba5"/>
+            <rect x="7" y="5" width="3" height="1" fill="#082924"/>
+            <rect x="1" y="6" width="14" height="4" fill="#0c332d"/>
+            <rect x="2" y="6" width="12" height="4" fill="#114b42"/>
+            <rect x="4" y="6" width="1" height="1" fill="#2ec2aa"/>
+            <rect x="5" y="6" width="5" height="3" fill="#06231e"/>
+            <rect x="11" y="6" width="1" height="2" fill="#1e7668"/>
+            <rect x="9" y="9" width="1" height="1" fill="#27ad97"/>
+            <rect x="2" y="10" width="12" height="2" fill="#0c332d"/>
+            <rect x="3" y="10" width="10" height="2" fill="#0f423a"/>
+            <rect x="8" y="10" width="1" height="1" fill="#32bba5"/>
+            <rect x="9" y="10" width="1" height="1" fill="#8cf7e6"/>
+            <rect x="10" y="10" width="1" height="1" fill="#238f7e"/>
+            <rect x="7" y="11" width="1" height="1" fill="#299f8c"/>
+            <rect x="8" y="11" width="1" height="1" fill="#1c7567"/>
+            <rect x="3" y="12" width="10" height="1" fill="#0c332d"/>
+            <rect x="4" y="12" width="6" height="1" fill="#0f443c"/>
+            <rect x="4" y="13" width="8" height="1" fill="#0c332d"/>
+            <rect x="6" y="13" width="4" height="1" fill="#114b42"/>
+            <rect x="6" y="14" width="4" height="1" fill="#0c332d"/>
           </svg>
           <span>LT2-HT1 OP Settings</span>
         </a>
@@ -1189,7 +1367,7 @@ html,body{
 
     <div class="faq-hero-skin-slot" aria-hidden="true">
       <div class="faq-skin-wrap">
-        <canvas id="faqSkinCanvas" width="360" height="390"></canvas>
+        <canvas id="faqSkinCanvas" width="440" height="420"></canvas>
       </div>
     </div>
   </section>
@@ -1411,7 +1589,7 @@ initSideRays();
 </script>
 <script src="/skinview3d.bundle.js"></script>
 <script>
-// Статичный 3D-скин LEONID_CHOPPER
+// Статичный 3D-скин LEONID_CHOPPER: незеритовый шлем, меч в поднятой правой руке, золотые яблоки в левой
 (function(){
   var canvas = document.getElementById('faqSkinCanvas');
   if (!canvas || !window.skinview3d || !window.skinview3d.SkinViewer) return;
@@ -1419,31 +1597,194 @@ initSideRays();
   var nick = 'LEONID_CHOPPER';
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
-    width: canvas.clientWidth || 360,
-    height: canvas.clientHeight || 390,
+    width: canvas.clientWidth || 440,
+    height: canvas.clientHeight || 420,
     renderPaused: true
   });
-  viewer.fov = 38;
+  viewer.fov = 36;
   viewer.animation = null;
   viewer.controls.enabled = false;
-  viewer.controls.target.set(0, 7, 0);
-  viewer.camera.position.set(0, 7, 36);
+  viewer.controls.target.set(-2, 9.5, 0);
+  viewer.camera.position.set(-2, 9.5, 45);
   viewer.controls.update();
 
-  // Статичная поза в 3/4, без вращения и анимаций
-  viewer.playerObject.rotation.y = -0.28;
+  // Студийный свет ("шейдеры")
+  viewer.globalLight.intensity = 1.45;
+  viewer.cameraLight.intensity = 0;
+  try {
+    var PointLightCls = viewer.cameraLight.constructor;
+    var keyLight = new PointLightCls(0xfffaf0, 2.45, 0, 0);
+    keyLight.position.set(24, 22, 26);
+    viewer.scene.add(keyLight);
+
+    var rimLight = new PointLightCls(0xdceeff, 0.95, 0, 0);
+    rimLight.position.set(-24, 14, -16);
+    viewer.scene.add(rimLight);
+  } catch (_) {
+    viewer.globalLight.intensity = 2.6;
+    viewer.cameraLight.intensity = 0.8;
+  }
+
+  // Лёгкий наклон к тексту (влево) и разворот в 3/4
+  viewer.playerObject.rotation.set(0, -0.32, 0.08);
   var sk = viewer.playerObject.skin;
   if (sk) {
     sk.head.innerLayer.visible = true;
     sk.head.outerLayer.visible = true;
-    sk.head.rotation.set(0.04, 0.16, 0);
-    sk.rightArm.rotation.set(-0.22, 0, -0.14);
-    sk.leftArm.rotation.set(0.14, 0, 0.16);
+    sk.head.rotation.set(0.06, -0.14, 0.07);
+    if (sk.body) sk.body.rotation.z = 0.03;
+
+    // Правая рука высоко поднята (выше заголовка "Как попасть в топ 10?")
+    sk.rightArm.rotation.order = 'XYZ';
+    sk.rightArm.rotation.set(-2.65, 0, -0.34);
+
+    // Левая рука чуть выдвинута вперёд с золотыми яблоками
+    sk.leftArm.rotation.order = 'XYZ';
+    sk.leftArm.rotation.set(-0.68, 0.12, 0.24);
   }
 
+  // Собираем 3D-воксельную экипировку через конструкторы Three.js из skinview3d
+  try {
+    var headObj = sk.head;
+    var refMesh = headObj.innerLayer;
+    var GroupCls = viewer.playerWrapper.constructor;
+    var BoxGeom  = refMesh.geometry.constructor;
+    var StdMat   = refMesh.material.constructor;
+    var MeshCls  = refMesh.constructor;
+
+    function buildVoxelItem(rows, palette, px, pz, cx, cy) {
+      var grp = new GroupCls();
+      var mats = {};
+      var geom = new BoxGeom(px, px, pz);
+      for (var k in palette) {
+        var spec = palette[k];
+        mats[k] = new StdMat(typeof spec === 'number'
+          ? { color: spec, roughness: 0.48, metalness: 0.35 }
+          : spec);
+      }
+      for (var y = 0; y < rows.length; y++) {
+        var row = rows[y];
+        for (var x = 0; x < row.length; x++) {
+          var ch = row[x];
+          if (ch === '.' || !mats[ch]) continue;
+          var m = new MeshCls(geom, mats[ch]);
+          m.position.set((x - cx) * px, (cy - y) * px, 0);
+          grp.add(m);
+        }
+      }
+      return grp;
+    }
+
+    // 1) Незеритовый шлем на голову
+    var mNethDark = new StdMat({ color: 0x2a2327, roughness: 0.5, metalness: 0.4 });
+    var mNethMid  = new StdMat({ color: 0x453b40, roughness: 0.45, metalness: 0.45 });
+    var mNethHi   = new StdMat({ color: 0x675b61, roughness: 0.38, metalness: 0.5 });
+    var mNethEdge = new StdMat({ color: 0x372e32, roughness: 0.48, metalness: 0.4 });
+
+    var helm = new GroupCls();
+    helm.name = 'npNethHelmet';
+    var hParts = [
+      // Верхняя корона
+      [10.2, 1.5, 10.2,  0,    8.75,  0,    mNethMid],
+      [8.6,  0.6,  8.6,  0,    9.6,   0,    mNethHi],
+      // Затылок
+      [10.2, 7.6,  1.2,  0,    4.6,  -4.6,  mNethDark],
+      // Боковые щитки
+      [1.2,  7.6, 10.2, -4.6,  4.6,   0,    mNethEdge],
+      [1.2,  7.6, 10.2,  4.6,  4.6,   0,    mNethEdge],
+      // Лобная пластина (над глазами)
+      [10.2, 2.7,  1.2,  0,    7.05,  4.6,  mNethMid],
+      [6.4,  0.8,  0.5,  0,    7.95,  5.15, mNethHi],
+      // Переносица
+      [2.2,  2.5,  1.2,  0,    5.1,   4.65, mNethHi],
+      // Щёки
+      [2.2,  3.2,  1.2, -3.9,  2.4,   4.6,  mNethMid],
+      [2.2,  3.2,  1.2,  3.9,  2.4,   4.6,  mNethMid],
+      // Нижние акценты
+      [1.4,  0.8,  1.4, -4.3,  0.5,   4.3,  mNethDark],
+      [1.4,  0.8,  1.4,  4.3,  0.5,   4.3,  mNethDark]
+    ];
+    for (var hi = 0; hi < hParts.length; hi++) {
+      var p = hParts[hi];
+      var hm = new MeshCls(new BoxGeom(p[0], p[1], p[2]), p[6]);
+      hm.position.set(p[3], p[4], p[5]);
+      helm.add(hm);
+    }
+    headObj.add(helm);
+
+    // 2) Незеритовый меч в правой поднятой руке
+    var swordRows = [
+      '.............ddD',
+      '............dLLD',
+      '...........dLLmD',
+      '..........dLLmD.',
+      '.........dLLmD..',
+      '........dLLmD...',
+      '..dd...dLLmD....',
+      '..dmd.dLLmD.....',
+      '...dmdLLmD......',
+      '....dLLmD.......',
+      '....dMMd........',
+      '...wHdMMd.......',
+      '..wHw.ddmd......',
+      'ddMw...dmd......',
+      'dMd.....d.......',
+      'ddd.............'
+    ];
+    var swordPal = {
+      d: { color: 0x262023, roughness: 0.45, metalness: 0.45 },
+      D: { color: 0x393035, roughness: 0.42, metalness: 0.48 },
+      m: { color: 0x4b4045, roughness: 0.4,  metalness: 0.5 },
+      M: { color: 0x5c5056, roughness: 0.38, metalness: 0.5 },
+      L: { color: 0x72656c, roughness: 0.34, metalness: 0.56 },
+      w: { color: 0x4a321f, roughness: 0.85, metalness: 0.05 },
+      H: { color: 0x6c4a2e, roughness: 0.85, metalness: 0.05 }
+    };
+    var sword = buildVoxelItem(swordRows, swordPal, 0.82, 0.82, 2.5, 13.0);
+    // Ориентируем лезвием вверх-наружу из правой кисти
+    sword.position.set(0.2, -9.8, 1.4);
+    sword.rotation.set(Math.PI, 0.65, -0.42);
+    sk.rightArm.add(sword);
+
+    // 3) Золотые яблоки (2 шт. стопкой) в левой руке
+    var appleRows = [
+      '......ss....',
+      '.....sll....',
+      '....s.g.....',
+      '..ooYYYYoo..',
+      '.oYYWWWYYYo.',
+      'oYYWWYYYYYYo',
+      'oYYYYYYYYGGo',
+      'oYYYYYYYYGGo',
+      'oYYYYYYGGGoo',
+      '.oYYYYGGGGd.',
+      '..ooGGGGdd..',
+      '....dddd....'
+    ];
+    var applePal = {
+      s: { color: 0x6b3e1b, roughness: 0.9,  metalness: 0.05 },
+      l: { color: 0x7a4a22, roughness: 0.9,  metalness: 0.05 },
+      g: { color: 0xb45309, roughness: 0.6,  metalness: 0.25 },
+      o: { color: 0xca8a04, roughness: 0.36, metalness: 0.55 },
+      G: { color: 0xeab308, roughness: 0.32, metalness: 0.6 },
+      Y: { color: 0xfacc15, roughness: 0.28, metalness: 0.62 },
+      W: { color: 0xfef9c3, roughness: 0.22, metalness: 0.45 },
+      d: { color: 0x92400e, roughness: 0.45, metalness: 0.45 }
+    };
+    var apples = new GroupCls();
+    var apple1 = buildVoxelItem(appleRows, applePal, 0.48, 0.9, 5.5, 5.5);
+    var apple2 = buildVoxelItem(appleRows, applePal, 0.44, 0.85, 5.5, 5.5);
+    apple2.position.set(1.5, -0.7, -1.05);
+    apple2.rotation.z = -0.22;
+    apples.add(apple1, apple2);
+    apples.position.set(0.3, -10.3, 2.3);
+    apples.rotation.set(0.68, -0.28, -0.14);
+    sk.leftArm.add(apples);
+  } catch (_) {}
+
   new ResizeObserver(function(){
-    var w = Math.max(1, canvas.clientWidth || 360);
-    var h = Math.max(1, canvas.clientHeight || 390);
+    var w = Math.max(1, canvas.clientWidth || 440);
+    var h = Math.max(1, canvas.clientHeight || 420);
     viewer.setSize(w, h);
     viewer.render();
   }).observe(canvas);

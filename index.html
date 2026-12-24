@@ -338,6 +338,20 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
   }
 }
 /* np-btn-scale:end */
+/* np-hero-bust-fix:start */
+#hero-skin-canvas{
+  image-rendering:auto!important;
+  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
+  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  transition:opacity .3s ease!important;
+}
+#hero-skin-canvas.is-switching{
+  opacity:0!important;
+  transform:none!important;
+}
+.np-showcase-meta{display:none!important}
+/* np-hero-bust-fix:end */
 </style>
 <!-- np-welcome:head:start -->
 <style id="np-welcome-style">
@@ -424,6 +438,20 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
   }
 }
 /* np-btn-scale:end */
+/* np-hero-bust-fix:start */
+#hero-skin-canvas{
+  image-rendering:auto!important;
+  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
+  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  transition:opacity .3s ease!important;
+}
+#hero-skin-canvas.is-switching{
+  opacity:0!important;
+  transform:none!important;
+}
+.np-showcase-meta{display:none!important}
+/* np-hero-bust-fix:end */
 </style>
 <script>
 try {
@@ -849,6 +877,20 @@ try {
   .np-tb-menu a { transition: none !important; opacity: 1; transform: none; }
 }
 /* np-tb-patch:end */
+/* np-hero-bust-fix:start */
+#hero-skin-canvas{
+  image-rendering:auto!important;
+  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
+  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
+  transition:opacity .3s ease!important;
+}
+#hero-skin-canvas.is-switching{
+  opacity:0!important;
+  transform:none!important;
+}
+.np-showcase-meta{display:none!important}
+/* np-hero-bust-fix:end */
 </style>
 <!-- np-topbar:head:end -->
 </head>
@@ -893,41 +935,71 @@ try {
         </svg>
       </button>
       <div class="np-tb-menu" id="npPartnersMenu" role="menu">
-        <!-- Вставь свои ссылки в href -->
-        <a href="#" role="menuitem">
+        <a href="https://discord.gg/t6y876YaBj" target="_blank" rel="noopener noreferrer" role="menuitem">
           <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="4" y="2" width="8" height="1" fill="#312b2f"/>
-            <rect x="3" y="3" width="10" height="1" fill="#4f464b"/>
-            <rect x="2" y="4" width="12" height="1" fill="#5e5358"/>
-            <rect x="2" y="5" width="12" height="2" fill="#453d41"/>
-            <rect x="3" y="4" width="2" height="1" fill="#7c7076"/>
-            <rect x="6" y="3" width="4" height="1" fill="#7c7076"/>
-            <rect x="7" y="5" width="2" height="4" fill="#62575c"/>
-            <rect x="2" y="7" width="3" height="5" fill="#3a3337"/>
-            <rect x="11" y="7" width="3" height="5" fill="#3a3337"/>
-            <rect x="3" y="7" width="1" height="4" fill="#5e5358"/>
-            <rect x="12" y="7" width="1" height="4" fill="#5e5358"/>
-            <rect x="2" y="12" width="2" height="1" fill="#262124"/>
-            <rect x="12" y="12" width="2" height="1" fill="#262124"/>
-            <rect x="6" y="8" width="4" height="1" fill="#262124"/>
+            <rect x="4" y="2" width="8" height="1" fill="#321f57"/>
+            <rect x="3" y="3" width="10" height="1" fill="#4b327a"/>
+            <rect x="2" y="4" width="12" height="1" fill="#6b509f"/>
+            <rect x="2" y="5" width="12" height="2" fill="#593f8c"/>
+            <rect x="4" y="2" width="3" height="1" fill="#6d50a1"/>
+            <rect x="7" y="2" width="3" height="1" fill="#3d2666"/>
+            <rect x="5" y="3" width="4" height="1" fill="#8f75c4"/>
+            <rect x="3" y="4" width="3" height="1" fill="#9a82cc"/>
+            <rect x="9" y="4" width="2" height="1" fill="#442d70"/>
+            <rect x="7" y="5" width="2" height="4" fill="#7c62b3"/>
+            <rect x="6" y="6" width="1" height="2" fill="#947bc7"/>
+            <rect x="9" y="6" width="1" height="2" fill="#472f75"/>
+            <rect x="2" y="7" width="3" height="5" fill="#4a3178"/>
+            <rect x="11" y="7" width="3" height="5" fill="#4a3178"/>
+            <rect x="2" y="7" width="1" height="3" fill="#6f55a6"/>
+            <rect x="3" y="7" width="2" height="2" fill="#7d63b5"/>
+            <rect x="3" y="10" width="2" height="2" fill="#36215c"/>
+            <rect x="11" y="7" width="2" height="2" fill="#3c2666"/>
+            <rect x="12" y="9" width="1" height="3" fill="#8e74c2"/>
+            <rect x="13" y="7" width="1" height="4" fill="#634a99"/>
+            <rect x="2" y="12" width="2" height="1" fill="#241540"/>
+            <rect x="12" y="12" width="2" height="1" fill="#241540"/>
+            <rect x="11" y="11" width="1" height="1" fill="#2d1a4f"/>
+            <rect x="4" y="11" width="1" height="1" fill="#2d1a4f"/>
+            <rect x="6" y="8" width="4" height="1" fill="#2b194d"/>
           </svg>
           <span>LT2-HT1 NethPot Settings</span>
         </a>
-        <a href="#" role="menuitem">
+        <a href="https://discord.gg/M99W7bGfjK" target="_blank" rel="noopener noreferrer" role="menuitem">
           <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="5" y="1" width="6" height="1" fill="#063830"/>
-            <rect x="3" y="2" width="10" height="1" fill="#0b4d42"/>
-            <rect x="2" y="3" width="12" height="2" fill="#105f52"/>
-            <rect x="1" y="5" width="14" height="6" fill="#0b4d42"/>
-            <rect x="2" y="11" width="12" height="2" fill="#083d35"/>
-            <rect x="3" y="13" width="10" height="1" fill="#063830"/>
-            <rect x="5" y="14" width="6" height="1" fill="#042923"/>
-            <rect x="4" y="4" width="8" height="8" fill="#1b796a"/>
-            <rect x="5" y="5" width="6" height="6" fill="#2da18e"/>
-            <rect x="6" y="6" width="4" height="4" fill="#6fe0cc"/>
-            <rect x="5" y="4" width="2" height="2" fill="#a8fff0"/>
-            <rect x="7" y="7" width="2" height="2" fill="#0b4d42"/>
-            <rect x="10" y="10" width="2" height="1" fill="#0a4037"/>
+            <rect x="6" y="1" width="4" height="1" fill="#0c332d"/>
+            <rect x="4" y="2" width="8" height="1" fill="#0c332d"/>
+            <rect x="6" y="2" width="2" height="1" fill="#1d6f62"/>
+            <rect x="8" y="2" width="2" height="1" fill="#135046"/>
+            <rect x="3" y="3" width="10" height="1" fill="#0c332d"/>
+            <rect x="4" y="3" width="2" height="1" fill="#185b50"/>
+            <rect x="6" y="3" width="4" height="1" fill="#114b42"/>
+            <rect x="10" y="3" width="2" height="1" fill="#0d4239"/>
+            <rect x="2" y="4" width="12" height="2" fill="#0c332d"/>
+            <rect x="3" y="4" width="10" height="2" fill="#135046"/>
+            <rect x="5" y="4" width="1" height="1" fill="#8cf7e6"/>
+            <rect x="6" y="4" width="1" height="1" fill="#45ccb7"/>
+            <rect x="4" y="5" width="1" height="1" fill="#9af9ea"/>
+            <rect x="5" y="5" width="1" height="1" fill="#32bba5"/>
+            <rect x="7" y="5" width="3" height="1" fill="#082924"/>
+            <rect x="1" y="6" width="14" height="4" fill="#0c332d"/>
+            <rect x="2" y="6" width="12" height="4" fill="#114b42"/>
+            <rect x="4" y="6" width="1" height="1" fill="#2ec2aa"/>
+            <rect x="5" y="6" width="5" height="3" fill="#06231e"/>
+            <rect x="11" y="6" width="1" height="2" fill="#1e7668"/>
+            <rect x="9" y="9" width="1" height="1" fill="#27ad97"/>
+            <rect x="2" y="10" width="12" height="2" fill="#0c332d"/>
+            <rect x="3" y="10" width="10" height="2" fill="#0f423a"/>
+            <rect x="8" y="10" width="1" height="1" fill="#32bba5"/>
+            <rect x="9" y="10" width="1" height="1" fill="#8cf7e6"/>
+            <rect x="10" y="10" width="1" height="1" fill="#238f7e"/>
+            <rect x="7" y="11" width="1" height="1" fill="#299f8c"/>
+            <rect x="8" y="11" width="1" height="1" fill="#1c7567"/>
+            <rect x="3" y="12" width="10" height="1" fill="#0c332d"/>
+            <rect x="4" y="12" width="6" height="1" fill="#0f443c"/>
+            <rect x="4" y="13" width="8" height="1" fill="#0c332d"/>
+            <rect x="6" y="13" width="4" height="1" fill="#114b42"/>
+            <rect x="6" y="14" width="4" height="1" fill="#0c332d"/>
           </svg>
           <span>LT2-HT1 OP Settings</span>
         </a>
@@ -1112,10 +1184,6 @@ try {
   <section class="np-skin-col" aria-label="3D-витрина лучших игроков">
     <div class="np-showcase-stage" id="npShowcaseStage" role="button" tabindex="0" aria-label="Открыть рейтинг выбранного игрока">
       <canvas id="hero-skin-canvas" width="420" height="520" aria-label="3D-скин игрока из топ 3"></canvas>
-    </div>
-    <div class="np-showcase-meta">
-      <p class="np-showcase-caption" id="npShowcaseCaption">&nbsp;</p>
-      <div class="np-showcase-dots" id="npShowcaseDots" aria-label="Переключение игроков"></div>
     </div>
   </section>
 
@@ -1509,55 +1577,55 @@ initSideRays();
 (function(){
   var canvas = document.getElementById('hero-skin-canvas');
   var stage = document.getElementById('npShowcaseStage');
-  var caption = document.getElementById('npShowcaseCaption');
-  var dotsEl = document.getElementById('npShowcaseDots');
   if (!canvas || !stage || !window.skinview3d || !window.skinview3d.SkinViewer) return;
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var okNick = function(n){ return typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n); };
 
+  // Статичный студийный 3D-бюст (выглядит как чёткая PNG-картинка с шейдерами по пояс)
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
     width: 420,
-    height: 520
+    height: 520,
+    renderPaused: true
   });
-  viewer.zoom = 1.4;
+  viewer.fov = 32;
   viewer.animation = null;
-  viewer.controls.enableRotate = false;
-  viewer.controls.enableZoom = false;
-  viewer.controls.enablePan = false;
-  viewer.playerObject.position.y = -6;
-  if (viewer.playerObject && viewer.playerObject.skin) {
-    viewer.playerObject.skin.head.innerLayer.visible = true;
-    viewer.playerObject.skin.head.outerLayer.visible = true;
+  viewer.controls.enabled = false;
+  viewer.controls.target.set(0, 6.2, 0);
+  viewer.camera.position.set(0, 6.2, 42);
+  viewer.controls.update();
+
+  // Студийный свет ("шейдеры"): мягкий амбиент + тёплый рисующий + холодный контровой
+  viewer.globalLight.intensity = 1.45;
+  viewer.cameraLight.intensity = 0;
+  try {
+    var PointLightCls = viewer.cameraLight.constructor;
+    var keyLight = new PointLightCls(0xfffaf0, 2.35, 0, 0);
+    keyLight.position.set(22, 20, 24);
+    viewer.scene.add(keyLight);
+
+    var rimLight = new PointLightCls(0xdceeff, 0.95, 0, 0);
+    rimLight.position.set(-22, 10, -14);
+    viewer.scene.add(rimLight);
+  } catch (_) {
+    viewer.globalLight.intensity = 2.6;
+    viewer.cameraLight.intensity = 0.8;
   }
 
-  var baseYaw = 0.34;
-  function poseLoop(now){
-    var t = now || performance.now();
-    var obj = viewer.playerObject;
-    if (obj) {
-      obj.position.y = -6 + (reduced ? 0 : Math.sin(t * 0.0014) * 0.28);
-      obj.rotation.y = baseYaw + (reduced ? 0 : Math.sin(t * 0.0009) * 0.08);
-      var sk = obj.skin;
-      if (sk) {
-        if (sk.head) {
-          sk.head.rotation.y = -0.2 + (reduced ? 0 : Math.sin(t * 0.0011) * 0.05);
-          sk.head.rotation.x = reduced ? 0 : Math.sin(t * 0.0013) * 0.03;
-        }
-        if (sk.rightArm) {
-          sk.rightArm.rotation.z = -0.06;
-          sk.rightArm.rotation.x = reduced ? 0 : Math.sin(t * 0.002) * 0.04;
-        }
-        if (sk.leftArm) {
-          sk.leftArm.rotation.z = 0.06;
-          sk.leftArm.rotation.x = reduced ? 0 : -Math.sin(t * 0.002) * 0.04;
-        }
-      }
-    }
-    requestAnimationFrame(poseLoop);
+  // Статичная поза по пояс (ровный лёгкий разворот 3/4, без дёрганий и анимации)
+  viewer.playerObject.position.y = 0;
+  viewer.playerObject.rotation.set(0, 0.34, 0);
+  var sk = viewer.playerObject.skin;
+  if (sk) {
+    sk.head.innerLayer.visible = true;
+    sk.head.outerLayer.visible = true;
+    sk.head.rotation.set(0.03, -0.1, 0);
+    sk.rightArm.rotation.set(0, 0, -0.13);
+    sk.leftArm.rotation.set(0, 0, 0.13);
+    sk.rightLeg.visible = false;
+    sk.leftLeg.visible = false;
   }
-  requestAnimationFrame(poseLoop);
 
   var SKIN_CACHE = 'nethpot-skin-textures-v1';
   var skinPromises = new Map();
@@ -1573,10 +1641,7 @@ initSideRays();
           if (hit) return URL.createObjectURL(await hit.blob());
         } catch (_) {}
       }
-      var urls = [
-        'https://mc-heads.net/skin/' + encodeURIComponent(nick),
-        key
-      ];
+      var urls = ['https://mc-heads.net/skin/' + encodeURIComponent(nick), key];
       for (var i = 0; i < urls.length; i++) {
         try {
           var ctrl = new AbortController();
@@ -1601,40 +1666,15 @@ initSideRays();
   var isHovered = false;
   var firstRender = true;
 
-  function renderDots(){
-    if (!dotsEl) return;
-    dotsEl.innerHTML = '';
-    items.forEach(function(it, i){
-      var b = document.createElement('button');
-      b.type = 'button';
-      if (i === idx) b.className = 'is-active';
-      b.setAttribute('aria-label', it.boardLabel + ' #' + it.rank + ': ' + it.nick);
-      b.addEventListener('click', function(e){
-        e.stopPropagation();
-        if (i !== idx) showAt(i, true);
-      });
-      dotsEl.appendChild(b);
-    });
-  }
-
-  function updateCaption(item){
-    if (!caption) return;
-    var num = '#' + String(item.rank).padStart(2, '0');
-    caption.innerHTML = '<span class="np-cap-board">' + num + ' ' + item.boardLabel + '</span> — ' + item.nick;
-  }
-
   async function showAt(nextIdx, animate){
     if (!items.length) return;
     idx = ((nextIdx % items.length) + items.length) % items.length;
     var item = items[idx];
     var token = ++loadToken;
 
-    updateCaption(item);
-    renderDots();
-
     if (!firstRender && animate && !reduced) {
       canvas.classList.add('is-switching');
-      await new Promise(function(r){ setTimeout(r, 150); });
+      await new Promise(function(r){ setTimeout(r, 140); });
       if (token !== loadToken) return;
     }
 
@@ -1676,12 +1716,12 @@ initSideRays();
     autoTimer = setInterval(function(){ showAt(idx + 1, true); }, 4500);
   }
 
-  canvas.addEventListener('mouseenter', function(){
+  stage.addEventListener('mouseenter', function(){
     isHovered = true;
     clearInterval(autoTimer);
     if (items.length > 1) showAt(idx + 1, true);
   });
-  canvas.addEventListener('mouseleave', function(){
+  stage.addEventListener('mouseleave', function(){
     isHovered = false;
     startAuto();
   });
@@ -1701,11 +1741,11 @@ initSideRays();
   function buildItems(d){
     var list = [];
     if (!d) return list;
-    (Array.isArray(d.overall) ? d.overall : []).filter(okNick).slice(0, 3).forEach(function(n, i){
-      list.push({ nick: n, boardLabel: 'OVERALL', rank: i + 1, href: '/overall/' });
+    (Array.isArray(d.overall) ? d.overall : []).filter(okNick).slice(0, 3).forEach(function(n){
+      list.push({ nick: n, href: '/overall/' });
     });
-    (Array.isArray(d.lt3) ? d.lt3 : []).filter(okNick).slice(0, 3).forEach(function(n, i){
-      list.push({ nick: n, boardLabel: 'LT3+', rank: i + 1, href: '/lt3/' });
+    (Array.isArray(d.lt3) ? d.lt3 : []).filter(okNick).slice(0, 3).forEach(function(n){
+      list.push({ nick: n, href: '/lt3/' });
     });
     return list;
   }
@@ -1714,7 +1754,7 @@ initSideRays();
     var next = buildItems(d);
     if (!next.length) return;
     var same = next.length === items.length && next.every(function(x, i){
-      return items[i].nick === x.nick && items[i].boardLabel === x.boardLabel;
+      return items[i].nick === x.nick && items[i].href === x.href;
     });
     if (same) return;
     items = next;
@@ -1723,25 +1763,16 @@ initSideRays();
     startAuto();
   }
 
-  // Мгновенный старт: кеш -> временный тестовый массив -> живой API
   var initialData = null;
-  try {
-    initialData = JSON.parse(localStorage.getItem('np_cache') || 'null');
-  } catch (_) {}
+  try { initialData = JSON.parse(localStorage.getItem('np_cache') || 'null'); } catch (_) {}
   if (!buildItems(initialData).length) {
     try {
       var sc = JSON.parse(localStorage.getItem('np_seasons_cache') || 'null');
       if (sc && sc.current) initialData = sc.current;
     } catch (_) {}
   }
-  if (buildItems(initialData).length) {
-    applyData(initialData);
-  } else {
-    applyData({
-      overall: ['192Tenzo', 'Steve', 'Alex'],
-      lt3: ['192Tenzo', 'Steve', 'Alex']
-    });
-  }
+  if (buildItems(initialData).length) applyData(initialData);
+  else applyData({ overall: ['192Tenzo', 'LEONID_CHOPPER'], lt3: ['192Tenzo'] });
 
   fetch('https://api.netherpot.fun/api/players', { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
@@ -1771,9 +1802,7 @@ initSideRays();
           pc.textContent = st;
         }
       } catch (e) {}
-      if (d.current && (!items.length || items[0].nick === '192Tenzo')) {
-        applyData(d.current);
-      }
+      if (d.current && (!items.length || items[0].nick === '192Tenzo')) applyData(d.current);
       var list = [];
       if (Array.isArray(d.past) && d.past.length) {
         var def = d.past[d.past.length - 1];
