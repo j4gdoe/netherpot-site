@@ -339,18 +339,100 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
 }
 /* np-btn-scale:end */
 /* np-hero-bust-fix:start */
+#npShowcaseStage{
+  --glow-rgb: 234, 179, 8;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 420px;
+  height: auto;
+  min-height: 556px;
+}
+#npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
+#npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
+#npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
+
+/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+#npShowcaseStage::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 460px;
+  height: 440px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 45%,
+    rgba(var(--glow-rgb), 0.24) 0%,
+    rgba(var(--glow-rgb), 0.08) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity .36s ease;
+}
+#npShowcaseStage.is-dimmed::before{
+  opacity: 0.22;
+}
+
+/* Minecraft-неймтег сверху скина */
+.np-mc-nametag{
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  margin-bottom: -14px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.44);
+  font-family: "Pixelify Sans", "Geist Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .32s ease, filter .32s ease;
+}
+.np-mc-nametag:empty{ opacity: 0; }
+.np-mc-nametag .np-nt-tier{
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#npShowcaseStage.is-dimmed .np-mc-nametag{
+  opacity: 0.16;
+  filter: brightness(0.45);
+}
+
 #hero-skin-canvas{
-  image-rendering:auto!important;
-  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
-  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  transition:opacity .3s ease!important;
+  position: relative;
+  z-index: 2;
+  image-rendering: auto!important;
+  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
+  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  opacity: 1;
+  transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
-#hero-skin-canvas.is-switching{
-  opacity:0!important;
-  transform:none!important;
+#npShowcaseStage.is-dimmed #hero-skin-canvas{
+  opacity: 0.14!important;
+  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  transition: opacity .22s ease, filter .22s ease!important;
 }
-.np-showcase-meta{display:none!important}
+.np-showcase-meta{ display: none!important; }
+
+@media (max-width: 960px){
+  #npShowcaseStage{ width: 300px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 340px; height: 340px; }
+  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
+  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+}
 /* np-hero-bust-fix:end */
 </style>
 <!-- np-welcome:head:start -->
@@ -439,18 +521,100 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
 }
 /* np-btn-scale:end */
 /* np-hero-bust-fix:start */
+#npShowcaseStage{
+  --glow-rgb: 234, 179, 8;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 420px;
+  height: auto;
+  min-height: 556px;
+}
+#npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
+#npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
+#npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
+
+/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+#npShowcaseStage::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 460px;
+  height: 440px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 45%,
+    rgba(var(--glow-rgb), 0.24) 0%,
+    rgba(var(--glow-rgb), 0.08) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity .36s ease;
+}
+#npShowcaseStage.is-dimmed::before{
+  opacity: 0.22;
+}
+
+/* Minecraft-неймтег сверху скина */
+.np-mc-nametag{
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  margin-bottom: -14px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.44);
+  font-family: "Pixelify Sans", "Geist Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .32s ease, filter .32s ease;
+}
+.np-mc-nametag:empty{ opacity: 0; }
+.np-mc-nametag .np-nt-tier{
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#npShowcaseStage.is-dimmed .np-mc-nametag{
+  opacity: 0.16;
+  filter: brightness(0.45);
+}
+
 #hero-skin-canvas{
-  image-rendering:auto!important;
-  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
-  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  transition:opacity .3s ease!important;
+  position: relative;
+  z-index: 2;
+  image-rendering: auto!important;
+  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
+  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  opacity: 1;
+  transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
-#hero-skin-canvas.is-switching{
-  opacity:0!important;
-  transform:none!important;
+#npShowcaseStage.is-dimmed #hero-skin-canvas{
+  opacity: 0.14!important;
+  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  transition: opacity .22s ease, filter .22s ease!important;
 }
-.np-showcase-meta{display:none!important}
+.np-showcase-meta{ display: none!important; }
+
+@media (max-width: 960px){
+  #npShowcaseStage{ width: 300px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 340px; height: 340px; }
+  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
+  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+}
 /* np-hero-bust-fix:end */
 </style>
 <script>
@@ -878,21 +1042,104 @@ try {
 }
 /* np-tb-patch:end */
 /* np-hero-bust-fix:start */
+#npShowcaseStage{
+  --glow-rgb: 234, 179, 8;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 420px;
+  height: auto;
+  min-height: 556px;
+}
+#npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
+#npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
+#npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
+
+/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+#npShowcaseStage::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 460px;
+  height: 440px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 45%,
+    rgba(var(--glow-rgb), 0.24) 0%,
+    rgba(var(--glow-rgb), 0.08) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity .36s ease;
+}
+#npShowcaseStage.is-dimmed::before{
+  opacity: 0.22;
+}
+
+/* Minecraft-неймтег сверху скина */
+.np-mc-nametag{
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  margin-bottom: -14px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.44);
+  font-family: "Pixelify Sans", "Geist Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .32s ease, filter .32s ease;
+}
+.np-mc-nametag:empty{ opacity: 0; }
+.np-mc-nametag .np-nt-tier{
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#npShowcaseStage.is-dimmed .np-mc-nametag{
+  opacity: 0.16;
+  filter: brightness(0.45);
+}
+
 #hero-skin-canvas{
-  image-rendering:auto!important;
-  filter:drop-shadow(0 20px 38px rgba(0,0,0,0.48));
-  -webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  mask-image:linear-gradient(to bottom,black 76%,transparent 100%)!important;
-  transition:opacity .3s ease!important;
+  position: relative;
+  z-index: 2;
+  image-rendering: auto!important;
+  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
+  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  opacity: 1;
+  transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
-#hero-skin-canvas.is-switching{
-  opacity:0!important;
-  transform:none!important;
+#npShowcaseStage.is-dimmed #hero-skin-canvas{
+  opacity: 0.14!important;
+  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  transition: opacity .22s ease, filter .22s ease!important;
 }
-.np-showcase-meta{display:none!important}
+.np-showcase-meta{ display: none!important; }
+
+@media (max-width: 960px){
+  #npShowcaseStage{ width: 300px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 340px; height: 340px; }
+  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
+  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+}
 /* np-hero-bust-fix:end */
 </style>
 <!-- np-topbar:head:end -->
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <!-- np-topbar:body:start -->
@@ -936,71 +1183,11 @@ try {
       </button>
       <div class="np-tb-menu" id="npPartnersMenu" role="menu">
         <a href="https://discord.gg/t6y876YaBj" target="_blank" rel="noopener noreferrer" role="menuitem">
-          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="4" y="2" width="8" height="1" fill="#321f57"/>
-            <rect x="3" y="3" width="10" height="1" fill="#4b327a"/>
-            <rect x="2" y="4" width="12" height="1" fill="#6b509f"/>
-            <rect x="2" y="5" width="12" height="2" fill="#593f8c"/>
-            <rect x="4" y="2" width="3" height="1" fill="#6d50a1"/>
-            <rect x="7" y="2" width="3" height="1" fill="#3d2666"/>
-            <rect x="5" y="3" width="4" height="1" fill="#8f75c4"/>
-            <rect x="3" y="4" width="3" height="1" fill="#9a82cc"/>
-            <rect x="9" y="4" width="2" height="1" fill="#442d70"/>
-            <rect x="7" y="5" width="2" height="4" fill="#7c62b3"/>
-            <rect x="6" y="6" width="1" height="2" fill="#947bc7"/>
-            <rect x="9" y="6" width="1" height="2" fill="#472f75"/>
-            <rect x="2" y="7" width="3" height="5" fill="#4a3178"/>
-            <rect x="11" y="7" width="3" height="5" fill="#4a3178"/>
-            <rect x="2" y="7" width="1" height="3" fill="#6f55a6"/>
-            <rect x="3" y="7" width="2" height="2" fill="#7d63b5"/>
-            <rect x="3" y="10" width="2" height="2" fill="#36215c"/>
-            <rect x="11" y="7" width="2" height="2" fill="#3c2666"/>
-            <rect x="12" y="9" width="1" height="3" fill="#8e74c2"/>
-            <rect x="13" y="7" width="1" height="4" fill="#634a99"/>
-            <rect x="2" y="12" width="2" height="1" fill="#241540"/>
-            <rect x="12" y="12" width="2" height="1" fill="#241540"/>
-            <rect x="11" y="11" width="1" height="1" fill="#2d1a4f"/>
-            <rect x="4" y="11" width="1" height="1" fill="#2d1a4f"/>
-            <rect x="6" y="8" width="4" height="1" fill="#2b194d"/>
-          </svg>
+          <img class="np-partner-icon" src="/partners-nethpot.png" alt="" width="20" height="20" style="width:20px;height:20px;object-fit:contain;image-rendering:pixelated;border-radius:4px;flex-shrink:0">
           <span>LT2-HT1 NethPot Settings</span>
         </a>
         <a href="https://discord.gg/M99W7bGfjK" target="_blank" rel="noopener noreferrer" role="menuitem">
-          <svg class="np-partner-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="6" y="1" width="4" height="1" fill="#0c332d"/>
-            <rect x="4" y="2" width="8" height="1" fill="#0c332d"/>
-            <rect x="6" y="2" width="2" height="1" fill="#1d6f62"/>
-            <rect x="8" y="2" width="2" height="1" fill="#135046"/>
-            <rect x="3" y="3" width="10" height="1" fill="#0c332d"/>
-            <rect x="4" y="3" width="2" height="1" fill="#185b50"/>
-            <rect x="6" y="3" width="4" height="1" fill="#114b42"/>
-            <rect x="10" y="3" width="2" height="1" fill="#0d4239"/>
-            <rect x="2" y="4" width="12" height="2" fill="#0c332d"/>
-            <rect x="3" y="4" width="10" height="2" fill="#135046"/>
-            <rect x="5" y="4" width="1" height="1" fill="#8cf7e6"/>
-            <rect x="6" y="4" width="1" height="1" fill="#45ccb7"/>
-            <rect x="4" y="5" width="1" height="1" fill="#9af9ea"/>
-            <rect x="5" y="5" width="1" height="1" fill="#32bba5"/>
-            <rect x="7" y="5" width="3" height="1" fill="#082924"/>
-            <rect x="1" y="6" width="14" height="4" fill="#0c332d"/>
-            <rect x="2" y="6" width="12" height="4" fill="#114b42"/>
-            <rect x="4" y="6" width="1" height="1" fill="#2ec2aa"/>
-            <rect x="5" y="6" width="5" height="3" fill="#06231e"/>
-            <rect x="11" y="6" width="1" height="2" fill="#1e7668"/>
-            <rect x="9" y="9" width="1" height="1" fill="#27ad97"/>
-            <rect x="2" y="10" width="12" height="2" fill="#0c332d"/>
-            <rect x="3" y="10" width="10" height="2" fill="#0f423a"/>
-            <rect x="8" y="10" width="1" height="1" fill="#32bba5"/>
-            <rect x="9" y="10" width="1" height="1" fill="#8cf7e6"/>
-            <rect x="10" y="10" width="1" height="1" fill="#238f7e"/>
-            <rect x="7" y="11" width="1" height="1" fill="#299f8c"/>
-            <rect x="8" y="11" width="1" height="1" fill="#1c7567"/>
-            <rect x="3" y="12" width="10" height="1" fill="#0c332d"/>
-            <rect x="4" y="12" width="6" height="1" fill="#0f443c"/>
-            <rect x="4" y="13" width="8" height="1" fill="#0c332d"/>
-            <rect x="6" y="13" width="4" height="1" fill="#114b42"/>
-            <rect x="6" y="14" width="4" height="1" fill="#0c332d"/>
-          </svg>
+          <img class="np-partner-icon" src="/partners-op.png" alt="" width="20" height="20" style="width:20px;height:20px;object-fit:contain;image-rendering:pixelated;border-radius:4px;flex-shrink:0">
           <span>LT2-HT1 OP Settings</span>
         </a>
       </div>
@@ -1011,10 +1198,6 @@ try {
         <path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.6 15.6 0 0 0-5.14 0A11 11 0 0 0 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.1 9.28 1.39 13.13 1.74 16.93A17.1 17.1 0 0 0 6.86 19.5c.41-.56.78-1.16 1.1-1.79-.6-.23-1.18-.51-1.72-.84.14-.11.29-.22.42-.33a12.1 12.1 0 0 0 10.68 0c.14.11.28.22.42.33-.54.33-1.12.61-1.72.84.32.63.69 1.23 1.1 1.79a17.1 17.1 0 0 0 5.12-2.57c.41-4.4-.7-8.21-2.97-11.6zM8.68 14.59c-1 0-1.82-.93-1.82-2.06s.8-2.07 1.82-2.07 1.83.93 1.82 2.07c0 1.13-.81 2.06-1.82 2.06zm6.64 0c-1 0-1.82-.93-1.82-2.06s.81-2.07 1.82-2.07c1.02 0 1.83.93 1.82 2.07 0 1.13-.8 2.06-1.82 2.06z"/>
       </svg>
       <span>Discord</span>
-      <svg class="np-tb-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 17 17 7"/>
-        <path d="M7 7h10v10"/>
-      </svg>
     </a>
   </nav>
 </header>
@@ -1182,7 +1365,8 @@ try {
 
 <main class="np-hero">
   <section class="np-skin-col" aria-label="3D-витрина лучших игроков">
-    <div class="np-showcase-stage" id="npShowcaseStage" role="button" tabindex="0" aria-label="Открыть рейтинг выбранного игрока">
+    <div class="np-showcase-stage" id="npShowcaseStage" data-rank="1" role="button" tabindex="0" aria-label="Открыть рейтинг выбранного игрока">
+      <div class="np-mc-nametag" id="npHeroNametag" aria-live="polite"></div>
       <canvas id="hero-skin-canvas" width="420" height="520" aria-label="3D-скин игрока из топ 3"></canvas>
     </div>
   </section>
@@ -1577,12 +1761,76 @@ initSideRays();
 (function(){
   var canvas = document.getElementById('hero-skin-canvas');
   var stage = document.getElementById('npShowcaseStage');
+  var nametagEl = document.getElementById('npHeroNametag');
   if (!canvas || !stage || !window.skinview3d || !window.skinview3d.SkinViewer) return;
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var okNick = function(n){ return typeof n === 'string' && /^[A-Za-z0-9_]{3,16}$/.test(n); };
 
-  // Статичный студийный 3D-бюст (выглядит как чёткая PNG-картинка с шейдерами по пояс)
+  var TIER_COLORS = {
+    HT1:'#E8BA3A', LT1:'#D5B355',
+    HT2:'#C4D3E7', LT2:'#A0A7B2',
+    HT3:'#F89F5A', LT3:'#C67B42',
+    HT4:'#B1749A', LT4:'#7E7296',
+    HT5:'#8F82A8', LT5:'#7E7296'
+  };
+  function tierColor(label){
+    var s = String(label || '').toUpperCase().trim();
+    if (!s) return '#FFFFFF';
+    if (/\bR[- ]?(HT|LT)[1-5]\b|RETIRED|\bRET\b/.test(s)) return '#A2D6FF';
+    var m = s.match(/(HT|LT)\s*([1-5])/);
+    return (m && TIER_COLORS[m[1] + m[2]]) ? TIER_COLORS[m[1] + m[2]] : '#D4D4D8';
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+
+  // Читаем кеш тиров, если пользователь уже открывал /overall или /lt3
+  var cisMap = Object.create(null);
+  var myMap = Object.create(null);
+  try {
+    var cc = JSON.parse(localStorage.getItem('np_cistiers_netherite_v4') || 'null');
+    if (cc && cc.players) cisMap = cc.players;
+  } catch (_) {}
+  try {
+    var mc = JSON.parse(localStorage.getItem('np_mytiers_netherpot_v1') || 'null');
+    if (mc && mc.players) myMap = mc.players;
+  } catch (_) {}
+
+  function renderNametag(nick){
+    if (!nametagEl || !nick) return;
+    var k = nick.toLowerCase();
+    var cis = cisMap[k] && cisMap[k].label ? String(cisMap[k].label).trim() : '';
+    var my  = myMap[k]  && myMap[k].label  ? String(myMap[k].label).trim()  : '';
+    var parts = [];
+    if (cis) parts.push('<span class="np-nt-tier" style="color:' + tierColor(cis) + '">' + esc(cis) + '</span>');
+    parts.push('<span class="np-nt-nick">' + esc(nick) + '</span>');
+    if (my)  parts.push('<span class="np-nt-tier" style="color:' + tierColor(my) + '">' + esc(my) + '</span>');
+    nametagEl.innerHTML = parts.join('');
+  }
+
+  function fetchTiers(nicks){
+    if (!nicks.length) return;
+    var q = encodeURIComponent(nicks.join(','));
+    fetch('https://api.netherpot.fun/api/cistiers?nicks=' + q)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.ok || !d.players) return;
+        cisMap = Object.assign(Object.create(null), cisMap, d.players);
+        try { localStorage.setItem('np_cistiers_netherite_v4', JSON.stringify({ ts: Date.now(), players: cisMap })); } catch (_) {}
+        if (items[idx]) renderNametag(items[idx].nick);
+      }).catch(function(){});
+    fetch('https://api.netherpot.fun/api/mytiers?nicks=' + q)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.ok || !d.players) return;
+        myMap = Object.assign(Object.create(null), myMap, d.players);
+        try { localStorage.setItem('np_mytiers_netherpot_v1', JSON.stringify({ ts: Date.now(), players: myMap })); } catch (_) {}
+        if (items[idx]) renderNametag(items[idx].nick);
+      }).catch(function(){});
+  }
+
+  // Статичный студийный 3D-бюст по пояс
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
     width: 420,
@@ -1596,7 +1844,6 @@ initSideRays();
   viewer.camera.position.set(0, 6.2, 42);
   viewer.controls.update();
 
-  // Студийный свет ("шейдеры"): мягкий амбиент + тёплый рисующий + холодный контровой
   viewer.globalLight.intensity = 1.45;
   viewer.cameraLight.intensity = 0;
   try {
@@ -1613,7 +1860,6 @@ initSideRays();
     viewer.cameraLight.intensity = 0.8;
   }
 
-  // Статичная поза по пояс (ровный лёгкий разворот 3/4, без дёрганий и анимации)
   viewer.playerObject.position.y = 0;
   viewer.playerObject.rotation.set(0, 0.34, 0);
   var sk = viewer.playerObject.skin;
@@ -1672,11 +1918,16 @@ initSideRays();
     var item = items[idx];
     var token = ++loadToken;
 
+    // 1) Лёгкое потемнение
     if (!firstRender && animate && !reduced) {
-      canvas.classList.add('is-switching');
-      await new Promise(function(r){ setTimeout(r, 140); });
+      stage.classList.add('is-dimmed');
+      await new Promise(function(r){ setTimeout(r, 230); });
       if (token !== loadToken) return;
     }
+
+    // 2) Меняем скин, свечение по месту и неймтег
+    stage.dataset.rank = String(item.rank || 1);
+    renderNametag(item.nick);
 
     var loaded = false;
     try {
@@ -1706,7 +1957,13 @@ initSideRays();
 
     if (token !== loadToken) return;
     if (loaded) viewer.render();
-    requestAnimationFrame(function(){ canvas.classList.remove('is-switching'); });
+
+    // 3) Плавное "включение" нового скина и свечения
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        stage.classList.remove('is-dimmed');
+      });
+    });
     firstRender = false;
   }
 
@@ -1741,11 +1998,11 @@ initSideRays();
   function buildItems(d){
     var list = [];
     if (!d) return list;
-    (Array.isArray(d.overall) ? d.overall : []).filter(okNick).slice(0, 3).forEach(function(n){
-      list.push({ nick: n, href: '/overall/' });
+    (Array.isArray(d.overall) ? d.overall : []).filter(okNick).slice(0, 3).forEach(function(n, i){
+      list.push({ nick: n, rank: i + 1, href: '/overall/' });
     });
-    (Array.isArray(d.lt3) ? d.lt3 : []).filter(okNick).slice(0, 3).forEach(function(n){
-      list.push({ nick: n, href: '/lt3/' });
+    (Array.isArray(d.lt3) ? d.lt3 : []).filter(okNick).slice(0, 3).forEach(function(n, i){
+      list.push({ nick: n, rank: i + 1, href: '/lt3/' });
     });
     return list;
   }
@@ -1754,11 +2011,16 @@ initSideRays();
     var next = buildItems(d);
     if (!next.length) return;
     var same = next.length === items.length && next.every(function(x, i){
-      return items[i].nick === x.nick && items[i].href === x.href;
+      return items[i].nick === x.nick && items[i].rank === x.rank && items[i].href === x.href;
     });
     if (same) return;
     items = next;
     items.forEach(function(it){ getSkinSrc(it.nick).catch(function(){}); });
+    var uniqueNicks = [];
+    items.forEach(function(it){
+      if (uniqueNicks.indexOf(it.nick) === -1) uniqueNicks.push(it.nick);
+    });
+    fetchTiers(uniqueNicks);
     showAt(0, false);
     startAuto();
   }
