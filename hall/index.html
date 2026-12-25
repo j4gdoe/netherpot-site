@@ -867,6 +867,7 @@ function initSideRays(){
   const tracking=settings.followMouse&&pointer.inside&&!reduced,pointed=tracking?pointerAngle():0,target=tracking?clamp(pointed,-settings.spread,settings.spread)*settings.mouseInfluence:0,focusTarget=tracking?settings.mouseInfluence:0,ease=1-Math.exp(-dt*6);
   if(tracking)focus.angle+=(clamp(pointed-aim.value,-settings.spread*1.5,settings.spread*1.5)-focus.angle)*ease;
   focus.strength+=(focusTarget-focus.strength)*ease;const stiffness=18,damping=2*Math.sqrt(stiffness);aim.velocity+=((target-aim.value)*stiffness-aim.velocity*damping)*dt;aim.value+=aim.velocity*dt;
+  window.__npRay={aim:aim.value,t:time};
   gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(shader.program);gl.bindVertexArray(vao);const u=shader.uniforms;
   gl.uniform2f(u.uResolution,canvas.width,canvas.height);gl.uniform1f(u.uTime,time);gl.uniform3f(u.uColorA,...settings.colorA);gl.uniform3f(u.uColorB,...settings.colorB);gl.uniform1f(u.uBlend,settings.blend);gl.uniform1f(u.uIntensity,settings.intensity);gl.uniform1f(u.uSpread,settings.spread);gl.uniform1f(u.uDensity,settings.density);gl.uniform1f(u.uSharpness,settings.sharpness);gl.uniform1f(u.uFalloff,settings.falloff);gl.uniform1f(u.uGlow,settings.glow);gl.uniform1f(u.uSaturation,settings.saturation);gl.uniform1f(u.uDust,settings.dust);gl.uniform1f(u.uOpacity,settings.opacity);gl.uniform1f(u.uReveal,1-Math.pow(1-reveal,3));gl.uniform1f(u.uLight,0);gl.uniform3f(u.uFrame,settings.frame.flipX,settings.frame.flipY,settings.frame.side);gl.uniform1f(u.uAim,settings.tilt+aim.value);gl.uniform3f(u.uFocus,focus.angle,Math.max(.06,settings.spread*.25),focus.strength*1.4);gl.uniform1f(u.uSway,reduced?0:1);gl.drawArrays(gl.TRIANGLES,0,3);
   if((settings.speed>0&&!reduced)||reveal<1)raf=requestAnimationFrame(frame)}
@@ -1005,6 +1006,61 @@ initSideRays();
   viewer.controls.enableRotate = false; viewer.controls.enableZoom = false; viewer.controls.enablePan = false;
   viewer.playerObject.skin.head.innerLayer.visible = true; viewer.playerObject.skin.head.outerLayer.visible = true;
 
+  // Свет на скине от свечения в правом верхнем углу (как на главной)
+  function npSkinShader(viewer, reducedMotion){
+    viewer.globalLight.intensity = 1.55;
+    viewer.cameraLight.intensity = 0;
+    var LightCtor = viewer.cameraLight.constructor;
+    function addLight(color, power, x, y, z){
+      var light = new LightCtor(color, power);
+      light.decay = 0; light.distance = 0;
+      light.position.set(x, y, z);
+      viewer.scene.add(light);
+      return light;
+    }
+    var key = addLight(0xf4f6ff, 2.0, 30, 28, 24);
+    // Контровой свет из угла свечения: даёт настоящее отражение на гранях
+    var rim = addLight(0xe6ebff, 3.2, 24, 14, -10);
+    addLight(0x9da2b5, 0.9, -28, 6, 22);
+
+    viewer.renderer.shadowMap.enabled = true;
+    viewer.renderer.shadowMap.type = 1;      // PCF с размытием краёв
+    key.castShadow = true;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.radius = 6;
+    key.shadow.bias = -0.002;
+    key.shadow.normalBias = 0.12;
+
+    // Глянец даёт сам материал: блик считается от источников света и пропадает в тени
+    viewer.playerObject.traverse(function(o){
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      [].concat(o.material).forEach(function(m){
+        m.roughness = 0.42; m.metalness = 0; m.needsUpdate = true;
+      });
+    });
+
+    var raf = 0, stopped = false;
+    function follow(){
+      if (stopped) return;
+      var ray = window.__npRay;
+      if (ray && !reducedMotion) {
+        var breath = 1 + 0.08 * Math.sin(ray.t * 0.9);
+        var near = Math.min(1.5, Math.max(0.7, 1 - ray.aim * 5)); // курсор у скина: aim < 0
+        key.position.set(30 + ray.aim * 45, 28 - ray.aim * 25, 24);
+        key.intensity = 2.0 * breath * near;
+        rim.position.set(24 + ray.aim * 30, 14 - ray.aim * 20, -10);
+        rim.intensity = 3.2 * breath * near;
+      }
+      raf = requestAnimationFrame(follow);
+    }
+    follow();
+    return function(){ stopped = true; cancelAnimationFrame(raf); };
+  }
+  npSkinShader(viewer, reducedMotion);
+
+  // Ноги у всех игроков стоят как у топ-1
+  const LEG_GAP = 2.05, LEG_SPREAD = 0.04;
   const DEG20 = (20 * Math.PI) / 180;
   const DEG80 = (80 * Math.PI) / 180;
   const INTRO_SPIN_MS = 650;
@@ -1027,7 +1083,7 @@ initSideRays();
   window.addEventListener('pointerup', endDrag, { passive: true });
   window.addEventListener('pointercancel', endDrag, { passive: true });
 
-            const npPose = { raX: 0, raY: 0, raZ: -0.06, laX: 0, laY: 0, laZ: 0.06, rlX: 0, rlZ: 0, llX: 0, llZ: 0, bX: 0 };
+            const npPose = { raX: 0, raY: 0, raZ: -0.06, laX: 0, laY: 0, laZ: 0.06, bX: 0 };
   let npLastT = performance.now();
   let npHatScale = 0;
 
@@ -1060,6 +1116,7 @@ initSideRays();
       for (const [w, h, d, x, y, z, mat] of parts) {
         const mesh = new MeshCls(new BoxGeom(w, h, d), mat);
         mesh.position.set(x, y, z);
+        mesh.castShadow = true; mesh.receiveShadow = true;
         hat.add(mesh);
       }
       hat.rotation.z = -0.05;
@@ -1085,33 +1142,28 @@ initSideRays();
     const b = reducedMotion ? 0 : Math.sin(now * 0.0022);
     let tRaX = b * 0.035, tRaY = 0, tRaZ = -0.065 - b * 0.015;
     let tLaX = -b * 0.035, tLaY = 0, tLaZ = 0.065 + b * 0.015;
-    let tRlX = 0, tRlZ = 0, tLlX = 0, tLlZ = 0, tBX = 0;
+    let tBX = 0;
 
     if (rank === 1) {
       // #1: руки V-образно вверх
       tRaX = -2.62 + b * 0.045; tRaZ = -0.44 - b * 0.025;
       tLaX = -2.62 + b * 0.045; tLaZ =  0.44 + b * 0.025;
       tBX = -0.035;
-      tRlZ = -0.04; tLlZ = 0.04;
     } else if (rank === 2) {
       // #2: спокойный приветственный взмах правой рукой
       tRaX = -2.20;
       tRaZ = -0.50 + (reducedMotion ? 0 : Math.sin(now * 0.0042) * 0.14);
       tLaX = 0.06 + b * 0.025; tLaZ = 0.10 + b * 0.015;
-      tRlX = -0.05; tLlX = 0.05;
     } else if (rank === 3) {
       // #3: руки ниже (~25° от тела) и вывернуты ладонями вперёд к зрителю
       tRaX = -0.18 + b * 0.025; tRaY = -1.15; tRaZ = -0.44 - b * 0.025;
       tLaX = -0.18 + b * 0.025; tLaY =  1.15; tLaZ =  0.44 + b * 0.025;
       tBX = -0.04;
-      tRlZ = -0.05; tLlZ = 0.05;
     }
 
     const k = 1 - Math.exp(-dt * 7.5);
     npPose.raX += (tRaX - npPose.raX) * k; npPose.raY += (tRaY - npPose.raY) * k; npPose.raZ += (tRaZ - npPose.raZ) * k;
     npPose.laX += (tLaX - npPose.laX) * k; npPose.laY += (tLaY - npPose.laY) * k; npPose.laZ += (tLaZ - npPose.laZ) * k;
-    npPose.rlX += (tRlX - npPose.rlX) * k; npPose.rlZ += (tRlZ - npPose.rlZ) * k;
-    npPose.llX += (tLlX - npPose.llX) * k; npPose.llZ += (tLlZ - npPose.llZ) * k;
     npPose.bX  += (tBX  - npPose.bX)  * k;
 
     const hasHat = rank <= 3;
@@ -1147,8 +1199,8 @@ initSideRays();
         sk.leftArm.innerLayer.visible = true;
         sk.leftArm.outerLayer.visible = true;
       }
-      if (sk.rightLeg) { sk.rightLeg.rotation.x = npPose.rlX; sk.rightLeg.rotation.z = npPose.rlZ; }
-      if (sk.leftLeg)  { sk.leftLeg.rotation.x  = npPose.llX; sk.leftLeg.rotation.z  = npPose.llZ; }
+      if (sk.rightLeg) { sk.rightLeg.position.x = -LEG_GAP; sk.rightLeg.rotation.set(0, 0, -LEG_SPREAD); }
+      if (sk.leftLeg)  { sk.leftLeg.position.x = LEG_GAP; sk.leftLeg.rotation.set(0, 0, LEG_SPREAD); }
     }
     if (viewer?.playerObject) {
       viewer.playerObject.rotation.x = currentX * 0.08;
