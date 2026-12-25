@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://minotar.net" crossorigin>
 <link rel="prefetch" href="/" as="document">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/minecraft-3" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#0A0A0C">
 <meta property="og:type" content="website">
@@ -118,6 +118,58 @@ html.np-leaving .faq-shell{transform:translateY(-8px) scale(.99);opacity:0;filte
   .faq-hero,.faq-hero-text,.faq-skin-wrap,.faq-section,.rules-list li,.faq-footer{animation:none!important}
   .faq-shell,.qa-panel,.qa-chev,.faq-discord-btn{transition:none!important}
 }
+/* np-christmas:start */
+body:not(.christmas-theme) .np-garland{
+  display:none!important;
+}
+body.christmas-theme .rules-box{
+  position:relative;
+  padding-top:18px;
+}
+.np-garland{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:24px;
+  pointer-events:none;
+  z-index:2;
+  overflow:visible;
+  transition:filter .3s ease;
+}
+.np-garland svg{
+  display:block;
+  width:100%;
+  height:24px;
+  overflow:visible;
+}
+.np-garland-wire{
+  fill:none;
+  stroke:rgba(255,255,255,0.15);
+  stroke-width:1.5;
+  stroke-linecap:round;
+}
+.np-garland-socket{
+  fill:rgba(255,255,255,0.22);
+}
+.np-garland-bulb{
+  fill:#ffe29a;
+  filter:drop-shadow(0 0 6px rgba(255, 226, 154, 0.7));
+  animation:npBulbTwinkle 3.4s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes npBulbTwinkle{
+  0%, 100%{ opacity:0.92; filter:drop-shadow(0 0 6px rgba(255, 226, 154, 0.7)); }
+  45%     { opacity:0.46; filter:drop-shadow(0 0 2px rgba(255, 226, 154, 0.28)); }
+  72%     { opacity:1;    filter:drop-shadow(0 0 7px rgba(255, 226, 154, 0.82)); }
+}
+body.christmas-theme .rules-box:hover .np-garland{
+  filter:brightness(1.22) drop-shadow(0 0 5px rgba(255, 226, 154, 0.38));
+}
+@media (prefers-reduced-motion:reduce){
+  .np-garland-bulb{ animation:none!important; opacity:0.9; }
+  .np-garland{ transition:none!important; }
+}
+/* np-christmas:end */
 </style>
 <!-- np-topbar:head:start -->
 <style id="np-topbar-style">
@@ -678,7 +730,7 @@ html.np-leaving-soft #npBtn.np-authed{
 </style>
 <!-- np-topbar:head:end -->
 </head>
-<body data-page="faq">
+<body data-page="faq" class="christmas-theme">
 <svg id="np-liquid-svg" width="0" height="0" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden" aria-hidden="true">
   <defs>
     <filter id="np-liquid-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -967,7 +1019,7 @@ html.np-leaving-soft #npBtn.np-authed{
   <section class="faq-hero" aria-label="Как попасть в топ 10">
     <div class="faq-hero-text">
       <h1 class="faq-hero-title">Как попасть в топ 10?</h1>
-      <p class="faq-hero-desc">Зайди в Discord-сервер. В канале <strong>«access»</strong> нажми <strong>«Create a Ticket»</strong> и перешли результат своего тира. После того, как тебе выдадут твой тир ты сможешь открывать тикеты в Overall или LT3. <strong>Важно!</strong> Для получения доступа к Top 10 LT3+ вы должны иметь LT3 или HT3 в MyTiers.ru или CISTiers.com, а если вы LT2 или выше в CISTiers.com или MyTiers.ru, то вы можете получить доступ к Top 10 Overall.</p>
+      <p class="faq-hero-desc">Зайди в Discord-сервер. В канале <strong>«access»</strong> нажми <strong>«Create a Ticket»</strong>. <strong>Важно!</strong> Для получения доступа к Top 10 LT3+ вы должны иметь LT3 или HT3 в MyTiers.ru или CISTiers.com, а если вы LT2 или выше в CISTiers.com или MyTiers.ru, то вы можете получить доступ к Top 10 Overall.</p>
       <a class="faq-discord-btn" href="https://discord.com/invite/qeaUtAtmzH" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.6 15.6 0 0 0-5.14 0A11 11 0 0 0 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.1 9.28 1.39 13.13 1.74 16.93A17.1 17.1 0 0 0 6.86 19.5c.41-.56.78-1.16 1.1-1.79-.6-.23-1.18-.51-1.72-.84.14-.11.29-.22.42-.33a12.1 12.1 0 0 0 10.68 0c.14.11.28.22.42.33-.54.33-1.12.61-1.72.84.32.63.69 1.23 1.1 1.79a17.1 17.1 0 0 0 5.12-2.57c.41-4.4-.7-8.21-2.97-11.6zM8.68 14.59c-1 0-1.82-.93-1.82-2.06s.8-2.07 1.82-2.07 1.83.93 1.82 2.07c0 1.13-.81 2.06-1.82 2.06zm6.64 0c-1 0-1.82-.93-1.82-2.06s.81-2.07 1.82-2.07c1.02 0 1.83.93 1.82 2.07 0 1.13-.8 2.06-1.82 2.06z"/>
@@ -986,12 +1038,13 @@ html.np-leaving-soft #npBtn.np-authed{
   <section class="faq-section" aria-labelledby="rulesTitle">
     <h2 class="faq-section-title" id="rulesTitle">Правила лидерборда</h2>
     <div class="rules-box">
+      <div class="np-garland" id="npFaqGarland" aria-hidden="true"></div>
       <ol class="rules-list">
         <li><span class="rule-num">01</span><span>Задержка между тестами составляет 7 дней, для тестов на первые, вторые и третьи места составляет 14 дней.</span></li>
-        <li><span class="rule-num">02</span><span>Вы не можете открывать тикеты на повышение, если на ваше место уже открыт тикет. </span></li>
+        <li><span class="rule-num">02</span><span>Открывать тикеты на повышение, если на ваше место уже открыт тикет, запрещено.</span></li>
         <li><span class="rule-num">03</span><span>Если вы заняли топ 10 по свободному слоту (без файта), то для бриджа на топ 9 необходимо провести 2 защиты (на места топ 9 и выше правило не распространяется).</span></li>
         <li><span class="rule-num">04</span><span>Для бриджа необходим результат 4-2 или лучше.</span></li>
-        <li><span class="rule-num">05</span><span>Игрок с уровнем LT2 или выше может играть только в Overall.</span></li>
+        <li><span class="rule-num">05</span><span>Игрок с уровнем LT2 или выше может играть ТОЛЬКО в Overall.</span></li>
         <li><span class="rule-num">06</span><span>Запрещено использовать любого вида читы (TriggerBot, Aim Assist и т.д.).</span></li>
         <li><span class="rule-num">07</span><span>Запрещено использовать .bat, regedit / настройки интернета.</span></li>
         <li><span class="rule-num">08</span><span>Запрещено использовать другие аккаунты.</span></li>
@@ -1032,7 +1085,7 @@ html.np-leaving-soft #npBtn.np-authed{
           <svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="qa-panel"><div class="qa-panel-inner">
-          <p class="qa-answer">Сократить КД на 1 день можно, поставив тег дискорд-сервера.</p>
+          <p class="qa-answer">Сократить КД на 1 день можно, поставив тег дискорд-сервера «HT3+».</p>
         </div></div>
       </div>
     </div>
@@ -1250,6 +1303,7 @@ html.np-leaving-soft #npBtn.np-authed{
     }
     document.title=parsed.title||document.title;
     document.body.dataset.page=nextKind==='faq'?'faq':'';
+    document.body.classList.toggle('christmas-theme',parsed.body.classList.contains('christmas-theme'));
     window.scrollTo(0,0);
 
     if(push){
@@ -1335,6 +1389,51 @@ window.__npMountFaq = function(){
   var ac = new AbortController();
   var sig = ac.signal;
 
+  // np-garland-init:start
+  var garlandHost = document.getElementById('npFaqGarland');
+  var rulesBox = garlandHost ? garlandHost.closest('.rules-box') : null;
+  var garlandRo = null, prevGarlandW = 0;
+  function buildGarland(){
+    if (!garlandHost || !rulesBox) return;
+    var w = Math.round(rulesBox.clientWidth);
+    if (w < 40 || w === prevGarlandW) return;
+    prevGarlandW = w;
+    var swags = Math.max(2, Math.round(w / 210));
+    var swagW = w / swags;
+    var yTop = 2, yCtrl = 20;
+    var d = 'M 0 ' + yTop;
+    var bulbs = [];
+    var bi = 0;
+    for (var i = 0; i < swags; i++) {
+      var x0 = i * swagW, x1 = (i + 1) * swagW, cx = (x0 + x1) * 0.5;
+      d += ' Q ' + cx.toFixed(1) + ' ' + yCtrl + ' ' + x1.toFixed(1) + ' ' + yTop;
+      var ts = [0.17, 0.50, 0.83];
+      for (var k = 0; k < ts.length; k++) {
+        var t = ts[k], mt = 1 - t;
+        var bx = mt * mt * x0 + 2 * mt * t * cx + t * t * x1;
+        var by = mt * mt * yTop + 2 * mt * t * yCtrl + t * t * yTop;
+        var delay = ((bi * 0.6180339887) % 1 * 2.8).toFixed(2) + 's';
+        bulbs.push(
+          '<g transform="translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ')">' +
+            '<rect class="np-garland-socket" x="-1.25" y="-0.5" width="2.5" height="2.2" rx="0.6"/>' +
+            '<ellipse class="np-garland-bulb" style="--d:' + delay + '" cx="0" cy="4.2" rx="2.1" ry="3.1"/>' +
+          '</g>'
+        );
+        bi++;
+      }
+    }
+    garlandHost.innerHTML =
+      '<svg viewBox="0 0 ' + w + ' 24" preserveAspectRatio="none">' +
+        '<path class="np-garland-wire" d="' + d + '"/>' +
+        bulbs.join('') +
+      '</svg>';
+  }
+  if (garlandHost && rulesBox) {
+    buildGarland();
+    garlandRo = new ResizeObserver(buildGarland);
+    garlandRo.observe(rulesBox);
+  }
+  // np-garland-init:end
   var box = document.getElementById('qaBox');
   if (box) {
     box.addEventListener('click', function(e){
@@ -1445,6 +1544,7 @@ window.__npMountFaq = function(){
     alive = false;
     ac.abort();
     if (ro) ro.disconnect();
+    if (garlandRo) garlandRo.disconnect();
     if (viewer) try { viewer.dispose(); } catch (_) {}
     viewer = null;
   };
