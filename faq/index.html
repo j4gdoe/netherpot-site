@@ -465,7 +465,7 @@ html,body{
   filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));
 }
 .faq-shell{
-  padding-top:128px!important;
+  padding-top:138px!important;
 }
 @media (min-width:981px){
   .faq-hero{
@@ -536,7 +536,7 @@ html,body{
 /* np-faq-v3:start */
 #faqSkinCanvas{
   width: 480px!important;
-  height: 420px!important;
+  height: 440px!important;
   filter: none!important;
   image-rendering: auto!important;
 }
@@ -554,7 +554,7 @@ html,body{
     transform: none!important;
     bottom: -48px!important;
     width: 480px!important;
-    height: 420px!important;
+    height: 440px!important;
     overflow: hidden!important;
     border-radius: 0 0 22px 0;
   }
@@ -1036,7 +1036,7 @@ html,body{
   filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));
 }
 .faq-shell{
-  padding-top:128px!important;
+  padding-top:138px!important;
 }
 @media (min-width:981px){
   .faq-hero{
@@ -1107,7 +1107,7 @@ html,body{
 /* np-faq-v3:start */
 #faqSkinCanvas{
   width: 480px!important;
-  height: 420px!important;
+  height: 440px!important;
   filter: none!important;
   image-rendering: auto!important;
 }
@@ -1125,7 +1125,7 @@ html,body{
     transform: none!important;
     bottom: -48px!important;
     width: 480px!important;
-    height: 420px!important;
+    height: 440px!important;
     overflow: hidden!important;
     border-radius: 0 0 22px 0;
   }
@@ -1431,7 +1431,7 @@ html,body{
 
     <div class="faq-hero-skin-slot" aria-hidden="true">
       <div class="faq-skin-wrap">
-        <canvas id="faqSkinCanvas" width="480" height="420"></canvas>
+        <canvas id="faqSkinCanvas" width="480" height="440"></canvas>
       </div>
     </div>
   </section>
@@ -1653,26 +1653,38 @@ initSideRays();
 </script>
 <script src="/skinview3d.bundle.js"></script>
 <script>
-// Статичный 3D-скин LEONID_CHOPPER: без шлема, с ногами, без обрезанных рук и головы
+// Статичный 3D-скин LEONID_CHOPPER: без шлема, по пояс с просветом ног, удобная настройка FAQ_SKIN_CFG
 (function(){
+  var FAQ_SKIN_CFG = {
+    fov: 32,
+    camX: -1.8,
+    camY: 7.2,
+    camZ: 46,
+    bodyRot:     { x: 0.04,  y: -0.24, z: 0.12 },
+    headRot:     { x: -0.04, y: 0.12,  z: 0.05 },
+    rightArmRot: { x: -2.25, y: 0,     z: -0.54 },
+    leftArmRot:  { x: -0.06, y: 0,     z: 0.34 },
+    legGap: 2.35,
+    rightLegRot: { x: 0.14,  y: 0,     z: -0.06 },
+    leftLegRot:  { x: -0.14, y: 0,     z: 0.06 }
+  };
+
   var canvas = document.getElementById('faqSkinCanvas');
   if (!canvas || !window.skinview3d || !window.skinview3d.SkinViewer) return;
 
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
     width: canvas.clientWidth || 480,
-    height: canvas.clientHeight || 420,
+    height: canvas.clientHeight || 440,
     renderPaused: true
   });
-  viewer.fov = 34;
+  viewer.fov = FAQ_SKIN_CFG.fov;
   viewer.animation = null;
   viewer.controls.enabled = false;
-  // Запас спереди, сверху и по бокам, чтобы поднятая рука и макушка не касались границ канваса
-  viewer.controls.target.set(-1.6, 5.4, 0);
-  viewer.camera.position.set(-1.6, 5.4, 53);
+  viewer.controls.target.set(FAQ_SKIN_CFG.camX, FAQ_SKIN_CFG.camY, 0);
+  viewer.camera.position.set(FAQ_SKIN_CFG.camX, FAQ_SKIN_CFG.camY, FAQ_SKIN_CFG.camZ);
   viewer.controls.update();
 
-  // Нормальная яркость, чтобы чёрные рукава не сливались в сплошное пятно
   viewer.globalLight.intensity = 2.65;
   viewer.cameraLight.intensity = 0;
   try {
@@ -1689,28 +1701,35 @@ initSideRays();
     viewer.cameraLight.intensity = 0.7;
   }
 
-  viewer.playerObject.position.set(0, 0, 0);
-  viewer.playerObject.rotation.set(0, -0.24, 0.12);
-  var sk = viewer.playerObject.skin;
-  if (sk) {
+  function applyPose(){
+    viewer.playerObject.position.set(0, 0, 0);
+    viewer.playerObject.rotation.set(FAQ_SKIN_CFG.bodyRot.x, FAQ_SKIN_CFG.bodyRot.y, FAQ_SKIN_CFG.bodyRot.z);
+    var sk = viewer.playerObject.skin;
+    if (!sk) return;
     sk.head.innerLayer.visible = true;
     sk.head.outerLayer.visible = true;
-    sk.head.rotation.set(-0.04, 0.12, 0.05);
+    sk.head.rotation.set(FAQ_SKIN_CFG.headRot.x, FAQ_SKIN_CFG.headRot.y, FAQ_SKIN_CFG.headRot.z);
 
     sk.rightArm.rotation.order = 'XYZ';
-    sk.rightArm.rotation.set(-2.25, 0, -0.56);
+    sk.rightArm.rotation.set(FAQ_SKIN_CFG.rightArmRot.x, FAQ_SKIN_CFG.rightArmRot.y, FAQ_SKIN_CFG.rightArmRot.z);
 
     sk.leftArm.rotation.order = 'XYZ';
-    sk.leftArm.rotation.set(-0.06, 0, 0.34);
+    sk.leftArm.rotation.set(FAQ_SKIN_CFG.leftArmRot.x, FAQ_SKIN_CFG.leftArmRot.y, FAQ_SKIN_CFG.leftArmRot.z);
 
-    // Ноги включены — уходят естественно за нижнюю границу плашки
     sk.rightLeg.visible = true;
     sk.leftLeg.visible = true;
+    sk.rightLeg.position.x = -FAQ_SKIN_CFG.legGap;
+    sk.leftLeg.position.x  =  FAQ_SKIN_CFG.legGap;
+    sk.rightLeg.rotation.order = 'XYZ';
+    sk.leftLeg.rotation.order  = 'XYZ';
+    sk.rightLeg.rotation.set(FAQ_SKIN_CFG.rightLegRot.x, FAQ_SKIN_CFG.rightLegRot.y, FAQ_SKIN_CFG.rightLegRot.z);
+    sk.leftLeg.rotation.set(FAQ_SKIN_CFG.leftLegRot.x, FAQ_SKIN_CFG.leftLegRot.y, FAQ_SKIN_CFG.leftLegRot.z);
   }
+  applyPose();
 
   new ResizeObserver(function(){
     var w = Math.max(1, canvas.clientWidth || 480);
-    var h = Math.max(1, canvas.clientHeight || 420);
+    var h = Math.max(1, canvas.clientHeight || 440);
     viewer.setSize(w, h);
     viewer.render();
   }).observe(canvas);
@@ -1753,6 +1772,7 @@ initSideRays();
       try { await viewer.loadSkin(candidates[0]); loaded = true; }
       catch (_) { try { await viewer.loadSkin(candidates[1]); loaded = true; } catch (__) {} }
     }
+    applyPose();
     viewer.render();
   }
   loadStaticSkin();
