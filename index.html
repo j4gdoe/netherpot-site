@@ -105,8 +105,8 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
 }
 /* np-hero-polish:start */
 #npShowcaseStage::before{
-  width: 390px!important;
-  height: 390px!important;
+  width: 430px!important;
+  height: 430px!important;
   top: 53%!important;
   background: radial-gradient(
     circle at 50% 50%,
@@ -124,17 +124,17 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
   transform: translate(-50%, -50%) scale(0.84)!important;
 }
 
-/* Неймтег: прямой тонкий Minecraftia (без жирного и без капса), прозрачный фон, отступ <=3px, чуть выше */
+/* Неймтеги чуть крупнее + ~34px свободного места над головой */
 .np-mc-nametag{
   font-family: "Minecraftia", "Pixelify Sans", monospace!important;
   font-style: normal!important;
   font-weight: 400!important;
-  font-size: 14px!important;
+  font-size: 16px!important;
   line-height: 1.15!important;
   letter-spacing: 0.02em!important;
-  padding: 2px 3px 1px!important;
-  gap: 7px!important;
-  margin-bottom: -26px!important;
+  padding: 3px 4px 2px!important;
+  gap: 8px!important;
+  margin-bottom: 2px!important;
   background: rgba(0, 0, 0, 0.28)!important;
   text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65)!important;
   transition: opacity .42s ease, transform .46s cubic-bezier(.16, 1, .3, 1), filter .32s ease!important;
@@ -144,13 +144,13 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
   font-weight: 400!important;
 }
 .np-nt-group{
-  font-size: 12.5px!important;
-  gap: 4px!important;
+  font-size: 14px!important;
+  gap: 5px!important;
 }
 .np-nt-group svg,
 .np-nt-group img{
-  width: 13px!important;
-  height: 13px!important;
+  width: 15px!important;
+  height: 15px!important;
 }
 #npShowcaseStage.is-entering .np-mc-nametag{
   opacity: 0!important;
@@ -172,11 +172,12 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
 
 @media (max-width: 960px){
   .np-mc-nametag{
-    font-size: 12px!important;
+    font-size: 13.5px!important;
     padding: 2px 3px 1px!important;
-    margin-bottom: -12px!important;
+    margin-bottom: -2px!important;
   }
-  .np-nt-group{ font-size: 11px!important; }
+  .np-nt-group{ font-size: 12px!important; }
+  .np-nt-group svg, .np-nt-group img{ width: 13px!important; height: 13px!important; }
 }
 /* np-hero-polish:end */
 </style>
@@ -1594,8 +1595,8 @@ window.__npMountHome = function(){
     var SKIN_CFG = {
       fov: 34,
       camX: 0,
-      camY: 6.4,
-      camZ: 46,
+      camY: 6.2,
+      camZ: 38.5,
       headRot: { x: -0.02, y: -0.08, z: 0 },
       legGap: 2.35,
       autoMs: 4500

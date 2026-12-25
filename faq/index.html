@@ -119,54 +119,108 @@ html.np-leaving .faq-shell{transform:translateY(-8px) scale(.99);opacity:0;filte
   .faq-shell,.qa-panel,.qa-chev,.faq-discord-btn{transition:none!important}
 }
 /* np-christmas:start */
-body:not(.christmas-theme) .np-garland{
+body:not(.christmas-theme) .np-garland,
+body:not(.christmas-theme) .np-corner-garland{
   display:none!important;
 }
-body.christmas-theme .rules-box{
+body.christmas-theme .rules-box,
+body.christmas-theme .qa-box{
   position:relative;
-  padding-top:18px;
+  overflow:visible!important;
 }
+body.christmas-theme .rules-box{
+  padding-top:20px;
+}
+body.christmas-theme .qa-box{
+  padding-top:10px;
+}
+body.christmas-theme .rules-list li:first-child{border-radius:18px 18px 0 0}
+body.christmas-theme .rules-list li:last-child{border-radius:0 0 18px 18px}
+body.christmas-theme .qa-item:first-child .qa-trigger{border-radius:18px 18px 0 0}
+body.christmas-theme .qa-item:last-child .qa-trigger{border-radius:0 0 18px 18px}
+
+/* Угловые гирлянды по краям экрана */
+.np-corner-garland{
+  position:fixed;
+  pointer-events:none;
+  z-index:35;
+  overflow:visible;
+}
+.np-corner-garland.cg-tl{top:54px;left:0;width:360px;height:185px}
+.np-corner-garland.cg-tr{top:54px;right:0;width:390px;height:195px}
+.np-corner-garland.cg-bl{bottom:0;left:0;width:330px;height:170px}
+.np-corner-garland.cg-br{bottom:0;right:0;width:350px;height:175px}
+.np-corner-garland svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Гирлянды на карточках */
 .np-garland{
   position:absolute;
   top:0;
   left:0;
   right:0;
-  height:24px;
+  height:32px;
   pointer-events:none;
-  z-index:2;
+  z-index:4;
   overflow:visible;
-  transition:filter .3s ease;
+  transition:filter .28s ease;
 }
-.np-garland svg{
-  display:block;
-  width:100%;
-  height:24px;
-  overflow:visible;
-}
+.np-garland.ng-hero{left:14px;right:340px;height:28px}
+.np-garland.ng-qa{left:40%;right:16px;height:28px}
+.np-garland svg{display:block;width:100%;height:100%;overflow:visible}
+
 .np-garland-wire{
   fill:none;
-  stroke:rgba(255,255,255,0.15);
-  stroke-width:1.5;
+  stroke:rgba(255,255,255,0.18);
+  stroke-width:1.6;
   stroke-linecap:round;
 }
+.np-garland-wire.is-sub{
+  stroke:rgba(255,255,255,0.12);
+  stroke-width:1.25;
+}
 .np-garland-socket{
-  fill:rgba(255,255,255,0.22);
+  fill:rgba(28,30,36,0.92);
+  stroke:rgba(255,255,255,0.22);
+  stroke-width:0.5;
 }
 .np-garland-bulb{
-  fill:#ffe29a;
-  filter:drop-shadow(0 0 6px rgba(255, 226, 154, 0.7));
-  animation:npBulbTwinkle 3.4s ease-in-out var(--d, 0s) infinite;
+  fill:var(--c, #ffe29a);
+  color:var(--c, #ffe29a);
+  filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 14px currentColor);
+  animation:npBulbFestive var(--dur, 2.8s) ease-in-out var(--d, 0s) infinite;
 }
-@keyframes npBulbTwinkle{
-  0%, 100%{ opacity:0.92; filter:drop-shadow(0 0 6px rgba(255, 226, 154, 0.7)); }
-  45%     { opacity:0.46; filter:drop-shadow(0 0 2px rgba(255, 226, 154, 0.28)); }
-  72%     { opacity:1;    filter:drop-shadow(0 0 7px rgba(255, 226, 154, 0.82)); }
+.np-garland-core{
+  fill:#ffffff;
+  opacity:0.85;
+  animation:npBulbCore var(--dur, 2.8s) ease-in-out var(--d, 0s) infinite;
 }
-body.christmas-theme .rules-box:hover .np-garland{
-  filter:brightness(1.22) drop-shadow(0 0 5px rgba(255, 226, 154, 0.38));
+@keyframes npBulbFestive{
+  0%, 100%{ opacity:0.98; filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor); }
+  45%     { opacity:0.42; filter:drop-shadow(0 0 2px currentColor); }
+  74%     { opacity:1;    filter:drop-shadow(0 0 10px currentColor) drop-shadow(0 0 18px currentColor); }
+}
+@keyframes npBulbCore{
+  0%, 100%{ opacity:0.85; }
+  45%     { opacity:0.30; }
+  74%     { opacity:0.95; }
+}
+
+body.christmas-theme .rules-box:hover .np-garland,
+body.christmas-theme .faq-hero:hover .np-garland,
+body.christmas-theme .qa-box:hover .np-garland{
+  filter:brightness(1.28) saturate(1.15);
+}
+
+@media (max-width:980px){
+  .np-garland.ng-hero{right:14px}
+  .np-corner-garland.cg-tl,.np-corner-garland.cg-tr{width:210px;height:125px}
+  .np-corner-garland.cg-bl,.np-corner-garland.cg-br{width:180px;height:110px}
+}
+@media (max-width:640px){
+  .np-corner-garland.cg-bl,.np-corner-garland.cg-br{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .np-garland-bulb{ animation:none!important; opacity:0.9; }
+  .np-garland-bulb,.np-garland-core{ animation:none!important; opacity:0.92; }
   .np-garland{ transition:none!important; }
 }
 /* np-christmas:end */
@@ -1016,7 +1070,12 @@ html.np-leaving-soft #npBtn.np-authed{
 <div id="starfield" aria-hidden="true"><canvas id="starfield-canvas"></canvas></div>
 
 <main class="faq-shell">
+  <div class="np-corner-garland cg-tl" id="npCgTl" aria-hidden="true"></div>
+  <div class="np-corner-garland cg-tr" id="npCgTr" aria-hidden="true"></div>
+  <div class="np-corner-garland cg-bl" id="npCgBl" aria-hidden="true"></div>
+  <div class="np-corner-garland cg-br" id="npCgBr" aria-hidden="true"></div>
   <section class="faq-hero" aria-label="Как попасть в топ 10">
+    <div class="np-garland ng-hero" id="npHeroGarland" aria-hidden="true"></div>
     <div class="faq-hero-text">
       <h1 class="faq-hero-title">Как попасть в топ 10?</h1>
       <p class="faq-hero-desc">Зайди в Discord-сервер. В канале <strong>«access»</strong> нажми <strong>«Create a Ticket»</strong>. <strong>Важно!</strong> Для получения доступа к Top 10 LT3+ вы должны иметь LT3 или HT3 в MyTiers.ru или CISTiers.com, а если вы LT2 или выше в CISTiers.com или MyTiers.ru, то вы можете получить доступ к Top 10 Overall.</p>
@@ -1038,7 +1097,7 @@ html.np-leaving-soft #npBtn.np-authed{
   <section class="faq-section" aria-labelledby="rulesTitle">
     <h2 class="faq-section-title" id="rulesTitle">Правила лидерборда</h2>
     <div class="rules-box">
-      <div class="np-garland" id="npFaqGarland" aria-hidden="true"></div>
+      <div class="np-garland ng-rules" id="npFaqGarland" aria-hidden="true"></div>
       <ol class="rules-list">
         <li><span class="rule-num">01</span><span>Задержка между тестами составляет 7 дней, для тестов на первые, вторые и третьи места составляет 14 дней.</span></li>
         <li><span class="rule-num">02</span><span>Открывать тикеты на повышение, если на ваше место уже открыт тикет, запрещено.</span></li>
@@ -1059,6 +1118,7 @@ html.np-leaving-soft #npBtn.np-authed{
   <section class="faq-section" aria-labelledby="qaTitle">
     <h2 class="faq-section-title" id="qaTitle">Часто задаваемые вопросы</h2>
     <div class="qa-box" id="qaBox">
+      <div class="np-garland ng-qa" id="npQaGarland" aria-hidden="true"></div>
       <div class="qa-item is-open">
         <button type="button" class="qa-trigger" aria-expanded="true">
           <span>Из каких тирлистов я могу перенести свой тир?</span>
@@ -1388,51 +1448,121 @@ window.__npMountFaq = function(){
   var alive = true;
   var ac = new AbortController();
   var sig = ac.signal;
-
   // np-garland-init:start
-  var garlandHost = document.getElementById('npFaqGarland');
-  var rulesBox = garlandHost ? garlandHost.closest('.rules-box') : null;
-  var garlandRo = null, prevGarlandW = 0;
-  function buildGarland(){
-    if (!garlandHost || !rulesBox) return;
-    var w = Math.round(rulesBox.clientWidth);
-    if (w < 40 || w === prevGarlandW) return;
-    prevGarlandW = w;
-    var swags = Math.max(2, Math.round(w / 210));
-    var swagW = w / swags;
-    var yTop = 2, yCtrl = 20;
-    var d = 'M 0 ' + yTop;
-    var bulbs = [];
-    var bi = 0;
-    for (var i = 0; i < swags; i++) {
-      var x0 = i * swagW, x1 = (i + 1) * swagW, cx = (x0 + x1) * 0.5;
-      d += ' Q ' + cx.toFixed(1) + ' ' + yCtrl + ' ' + x1.toFixed(1) + ' ' + yTop;
-      var ts = [0.17, 0.50, 0.83];
-      for (var k = 0; k < ts.length; k++) {
-        var t = ts[k], mt = 1 - t;
+  var BULB_COLORS = ['#ff4d5a', '#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#22d3ee', '#fb7185', '#ffe29a'];
+  var gSeed = 17;
+  function rand(){ gSeed = (gSeed * 1664525 + 1013904223) >>> 0; return gSeed / 4294967296; }
+
+  function renderBulbSvg(bx, by, tiltDeg, idx){
+    var col = BULB_COLORS[idx % BULB_COLORS.length];
+    var delay = (rand() * 2.8).toFixed(2) + 's';
+    var dur = (2.1 + rand() * 1.9).toFixed(2) + 's';
+    return (
+      '<g transform="translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ') rotate(' + tiltDeg.toFixed(1) + ')">' +
+        '<rect class="np-garland-socket" x="-1.5" y="-0.6" width="3" height="2.6" rx="0.7"/>' +
+        '<ellipse class="np-garland-bulb" style="--c:' + col + ';--d:' + delay + ';--dur:' + dur + '" cx="0" cy="5.0" rx="2.7" ry="4.0"/>' +
+        '<circle class="np-garland-core" style="--d:' + delay + ';--dur:' + dur + '" cx="0" cy="4.4" r="1.05"/>' +
+      '</g>'
+    );
+  }
+
+  function makeBezierChain(pts, stepPx, clsWire){
+    var pathD = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    var outBulbs = [];
+    var idx = Math.floor(rand() * BULB_COLORS.length);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var x0 = pts[i][0], y0 = pts[i][1];
+      var x1 = pts[i + 1][0], y1 = pts[i + 1][1];
+      var sag = pts[i][2] != null ? pts[i][2] : 16;
+      var cx = (x0 + x1) * 0.5;
+      var cy = Math.max(y0, y1) + sag;
+      pathD += ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+      var dist = Math.hypot(x1 - x0, y1 - y0);
+      var count = Math.max(2, Math.floor(dist / stepPx));
+      for (var k = 1; k <= count; k++) {
+        var t = (k - 0.35 + (rand() - 0.5) * 0.2) / (count + 0.3);
+        t = Math.max(0.08, Math.min(0.92, t));
+        var mt = 1 - t;
         var bx = mt * mt * x0 + 2 * mt * t * cx + t * t * x1;
-        var by = mt * mt * yTop + 2 * mt * t * yCtrl + t * t * yTop;
-        var delay = ((bi * 0.6180339887) % 1 * 2.8).toFixed(2) + 's';
-        bulbs.push(
-          '<g transform="translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ')">' +
-            '<rect class="np-garland-socket" x="-1.25" y="-0.5" width="2.5" height="2.2" rx="0.6"/>' +
-            '<ellipse class="np-garland-bulb" style="--d:' + delay + '" cx="0" cy="4.2" rx="2.1" ry="3.1"/>' +
-          '</g>'
-        );
-        bi++;
+        var by = mt * mt * y0 + 2 * mt * t * cy + t * t * y1;
+        var dx = 2 * mt * (cx - x0) + 2 * t * (x1 - cx);
+        var dy = 2 * mt * (cy - y0) + 2 * t * (y1 - cy);
+        var tangentDeg = Math.atan2(dy, dx) * 180 / Math.PI;
+        var tilt = tangentDeg * 0.35 + (rand() - 0.5) * 18;
+        outBulbs.push(renderBulbSvg(bx, by, tilt, idx++));
       }
     }
-    garlandHost.innerHTML =
-      '<svg viewBox="0 0 ' + w + ' 24" preserveAspectRatio="none">' +
-        '<path class="np-garland-wire" d="' + d + '"/>' +
-        bulbs.join('') +
+    return '<path class="' + (clsWire || 'np-garland-wire') + '" d="' + pathD + '"/>' + outBulbs.join('');
+  }
+
+  function buildCornerGarlands(){
+    gSeed = 42;
+    var tl = document.getElementById('npCgTl');
+    var tr = document.getElementById('npCgTr');
+    var bl = document.getElementById('npCgBl');
+    var br = document.getElementById('npCgBr');
+    if (tl) {
+      tl.innerHTML = '<svg viewBox="0 0 360 185">' +
+        makeBezierChain([[0,160,18],[78,74,24],[190,26,20],[340,2,10]], 38, 'np-garland-wire') +
+        makeBezierChain([[0,104,22],[112,24,18],[252,2,12]], 44, 'np-garland-wire is-sub') +
       '</svg>';
+    }
+    if (tr) {
+      tr.innerHTML = '<svg viewBox="0 0 390 195">' +
+        makeBezierChain([[20,2,14],[165,24,26],[295,84,22],[390,178,16]], 38, 'np-garland-wire') +
+        makeBezierChain([[115,2,16],[255,46,20],[390,118,16]], 44, 'np-garland-wire is-sub') +
+      '</svg>';
+    }
+    if (bl) {
+      bl.innerHTML = '<svg viewBox="0 0 330 170">' +
+        makeBezierChain([[0,20,18],[64,96,20],[162,142,16],[315,170,8]], 40, 'np-garland-wire') +
+        makeBezierChain([[0,72,16],[104,132,14],[228,170,6]], 46, 'np-garland-wire is-sub') +
+      '</svg>';
+    }
+    if (br) {
+      br.innerHTML = '<svg viewBox="0 0 350 175">' +
+        makeBezierChain([[25,175,12],[182,146,18],[280,92,20],[350,18,14]], 40, 'np-garland-wire') +
+        makeBezierChain([[118,175,10],[246,126,16],[350,74,12]], 46, 'np-garland-wire is-sub') +
+      '</svg>';
+    }
   }
-  if (garlandHost && rulesBox) {
-    buildGarland();
-    garlandRo = new ResizeObserver(buildGarland);
-    garlandRo.observe(rulesBox);
+
+  function buildStripGarland(el, seedOffset, stepPx){
+    if (!el) return;
+    var w = Math.round(el.clientWidth || (el.parentElement ? el.parentElement.clientWidth : 0));
+    if (w < 60) return;
+    gSeed = seedOffset + w;
+    var pts = [];
+    var segs = Math.max(3, Math.round(w / 145));
+    var segW = w / segs;
+    for (var i = 0; i <= segs; i++) {
+      var px = i * segW;
+      var py = (i === 0 || i === segs) ? 4 : (2 + rand() * 5);
+      var sag = 10 + rand() * 14;
+      pts.push([px, py, sag]);
+    }
+    el.innerHTML = '<svg viewBox="0 0 ' + w + ' 32">' + makeBezierChain(pts, stepPx || 44, 'np-garland-wire') + '</svg>';
   }
+
+  var garlandHost = document.getElementById('npFaqGarland');
+  var heroGarland = document.getElementById('npHeroGarland');
+  var qaGarland   = document.getElementById('npQaGarland');
+  var rulesBox = garlandHost ? garlandHost.closest('.rules-box') : null;
+  var garlandRo = null, prevGarlandW = 0;
+  function buildAllGarlands(){
+    buildCornerGarlands();
+    var w = rulesBox ? Math.round(rulesBox.clientWidth) : 0;
+    if (w >= 60 && w !== prevGarlandW) {
+      prevGarlandW = w;
+      buildStripGarland(garlandHost, 101, 42);
+      buildStripGarland(heroGarland, 202, 46);
+      buildStripGarland(qaGarland,   303, 46);
+    }
+  }
+  buildAllGarlands();
+  garlandRo = new ResizeObserver(buildAllGarlands);
+  if (rulesBox) garlandRo.observe(rulesBox);
+  if (heroGarland && heroGarland.parentElement) garlandRo.observe(heroGarland.parentElement);
   // np-garland-init:end
   var box = document.getElementById('qaBox');
   if (box) {
@@ -1452,7 +1582,7 @@ window.__npMountFaq = function(){
   }, { signal: sig });
 
   var FAQ_SKIN_CFG = {
-    fov: 32, camX: -1.8, camY: 7.2, camZ: 46,
+    fov: 34, camX: -1.6, camY: 6.6, camZ: 39,
     bodyRot:     { x: 0.04,  y: -0.24, z: 0.12 },
     headRot:     { x: -0.04, y: 0.12,  z: 0.05 },
     rightArmRot: { x: -2.25, y: 0,     z: -0.54 },
