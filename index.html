@@ -232,6 +232,15 @@ html body #npShowcaseStage::before{
   html body #npShowcaseStage{width:660px!important}
   html body #hero-skin-canvas{width:660px!important}
 }
+/* крупнее скин; на низких экранах не меньше прежнего */
+@media (min-width:961px){
+  html body #npShowcaseStage{width:700px!important}
+  html body #hero-skin-canvas{width:700px!important;height:max(580px,min(670px,calc(100svh - 150px)))!important}
+}
+@media (max-width:960px){
+  html body #npShowcaseStage{width:360px!important}
+  html body #hero-skin-canvas{width:360px!important;height:460px!important}
+}
 /* np-hero-v2:end */
 </style>
 <!-- np-welcome:head:start -->
@@ -1683,10 +1692,11 @@ window.__npMountHome = function(){
       var ray = window.__npRay;
       if (ray && !reducedMotion) {
         var breath = 1 + 0.08 * Math.sin(ray.t * 0.9);
-        key.position.set(30 - ray.aim * 45, 28 + ray.aim * 25, 24);
-        key.intensity = 2.0 * breath;
-        rim.position.set(24 - ray.aim * 30, 14 + ray.aim * 20, -10);
-        rim.intensity = 3.2 * breath;
+        var near = Math.min(1.5, Math.max(0.7, 1 - ray.aim * 5)); // курсор у скина: aim < 0
+        key.position.set(30 + ray.aim * 45, 28 - ray.aim * 25, 24);
+        key.intensity = 2.0 * breath * near;
+        rim.position.set(24 + ray.aim * 30, 14 - ray.aim * 20, -10);
+        rim.intensity = 3.2 * breath * near;
       }
       raf = requestAnimationFrame(follow);
     }
