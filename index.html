@@ -1910,10 +1910,28 @@ window.__npMountHome = function(){
       firstRender = false;
     }
 
+    var base = [], listKey = '';
+    // Случайный порядок: за круг каждый показывается один раз, один ник не идёт дважды подряд (если это возможно)
+    function shuffle(list, prevNick){
+      var best;
+      for (var attempt = 0; attempt < 30; attempt++) {
+        best = list.slice();
+        for (var i = best.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = best[i]; best[i] = best[j]; best[j] = t;
+        }
+        var prev = prevNick, ok = best.every(function(x){ var fine = x.nick !== prev; prev = x.nick; return fine; });
+        if (ok) break;
+      }
+      return best;
+    }
+
     function startAuto(){
       clearInterval(autoTimer);
       if (items.length <= 1) return;
-      autoTimer = setInterval(function(){ showAt(idx + 1, true); }, SKIN_CFG.autoMs);
+      autoTimer = setInterval(function(){
+        if (idx + 1 >= items.length) { items = shuffle(base, items[idx].nick); showAt(0, true); }
+        else showAt(idx + 1, true);
+      }, SKIN_CFG.autoMs);
     }
 
     function buildItems(d){
@@ -1928,9 +1946,11 @@ window.__npMountHome = function(){
       if (!alive) return;
       var next = buildItems(d);
       if (!next.length) return;
-      var same = next.length === items.length && next.every(function(x, i){ return items[i].nick === x.nick && items[i].rank === x.rank && items[i].board === x.board; });
-      if (same) return;
-      items = next;
+      var key = JSON.stringify(next);
+      if (key === listKey) return;
+      listKey = key;
+      base = next;
+      items = shuffle(next, items[idx] ? items[idx].nick : '');
       items.forEach(function(it){ getSkinSrc(it.nick).catch(function(){}); });
       var uniqueNicks = [];
       items.forEach(function(it){ if (uniqueNicks.indexOf(it.nick) === -1) uniqueNicks.push(it.nick); });
@@ -1970,7 +1990,7 @@ window.__npMountHome = function(){
             pc.setAttribute('aria-label', st); pc.textContent = st;
           }
         } catch (e) {}
-        if (d.current && (!items.length || items[0].nick === '192Tenzo')) applyData(d.current);
+        if (d.current && (!items.length || base[0].nick === '192Tenzo')) applyData(d.current);
       }).catch(function(){});
 
     cleanups.push(function(){
