@@ -705,6 +705,58 @@ html.np-leaving .showcase-shell{transform:scale(.985) translateY(-8px);opacity:0
 })();
 </script>
 <!-- np-tb-scroll:end -->
+<!-- np-tb-active:start -->
+<script>
+(function(){
+  var nav = document.getElementById('npTbNav');
+  var pill = document.getElementById('npTbPill');
+  if (!nav || !pill) return;
+  var active = nav.querySelector('.np-tb-item[aria-current="page"]');
+  if (!active && /^\/faq(\/|$)/i.test(location.pathname)) {
+    active = document.getElementById('npFaqBtn');
+    if (active) active.setAttribute('aria-current', 'page');
+  }
+  if (!active) return;
+
+  var pMenu = document.getElementById('npPartnersMenu');
+  var pBtn = document.getElementById('npPartnersBtn');
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.np-tb-item'));
+
+  function pinTo(el, instant){
+    if (!el) return;
+    var nr = nav.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    if (!er.width) return;
+    if (instant) pill.classList.add('no-move');
+    pill.style.width = er.width + 'px';
+    pill.style.height = er.height + 'px';
+    pill.style.transform = 'translate3d(' + (er.left - nr.left) + 'px,' + (er.top - nr.top) + 'px,0)';
+    pill.style.opacity = '1';
+    if (instant) { void pill.offsetWidth; pill.classList.remove('no-move'); }
+  }
+
+  function restore(){
+    if (pMenu && pMenu.classList.contains('is-open') && pBtn) pinTo(pBtn, false);
+    else pinTo(active, false);
+  }
+
+  pinTo(active, true);
+  window.addEventListener('load', function(){ pinTo(active, true); });
+  window.addEventListener('resize', function(){ restore(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ pinTo(active, true); });
+  }
+
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ pinTo(el, false); });
+    el.addEventListener('focus', function(){ pinTo(el, false); });
+  });
+  nav.addEventListener('mouseleave', function(){
+    setTimeout(function(){ if (!nav.matches(':hover')) restore(); }, 10);
+  });
+})();
+</script>
+<!-- np-tb-active:end -->
 <!-- np-topbar:body:end -->
 <div id="np-curtain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">

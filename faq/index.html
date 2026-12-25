@@ -533,6 +533,44 @@ html,body{
   .faq-hero,.faq-hero-text,.faq-skin-wrap,.faq-section,.rules-list li,.faq-footer{animation:none!important}
 }
 /* np-faq-v2:end */
+/* np-faq-v3:start */
+#faqSkinCanvas{
+  width: 480px!important;
+  height: 420px!important;
+  filter: none!important;
+  image-rendering: auto!important;
+}
+.faq-hero{
+  overflow: visible!important;
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns: minmax(0, 1.32fr) 440px!important;
+    padding: 48px 24px 48px 50px!important;
+  }
+  .faq-skin-wrap{
+    left: auto!important;
+    right: -14px!important;
+    transform: none!important;
+    bottom: -48px!important;
+    width: 480px!important;
+    height: 420px!important;
+    overflow: hidden!important;
+    border-radius: 0 0 22px 0;
+  }
+}
+@media (max-width:980px){
+  .faq-skin-wrap{
+    width: 320px!important;
+    height: 290px!important;
+    overflow: hidden!important;
+  }
+  #faqSkinCanvas{
+    width: 320px!important;
+    height: 290px!important;
+  }
+}
+/* np-faq-v3:end */
 </style>
 <!-- np-topbar:head:start -->
 <style id="np-topbar-style">
@@ -1066,6 +1104,44 @@ html,body{
   .faq-hero,.faq-hero-text,.faq-skin-wrap,.faq-section,.rules-list li,.faq-footer{animation:none!important}
 }
 /* np-faq-v2:end */
+/* np-faq-v3:start */
+#faqSkinCanvas{
+  width: 480px!important;
+  height: 420px!important;
+  filter: none!important;
+  image-rendering: auto!important;
+}
+.faq-hero{
+  overflow: visible!important;
+}
+@media (min-width:981px){
+  .faq-hero{
+    grid-template-columns: minmax(0, 1.32fr) 440px!important;
+    padding: 48px 24px 48px 50px!important;
+  }
+  .faq-skin-wrap{
+    left: auto!important;
+    right: -14px!important;
+    transform: none!important;
+    bottom: -48px!important;
+    width: 480px!important;
+    height: 420px!important;
+    overflow: hidden!important;
+    border-radius: 0 0 22px 0;
+  }
+}
+@media (max-width:980px){
+  .faq-skin-wrap{
+    width: 320px!important;
+    height: 290px!important;
+    overflow: hidden!important;
+  }
+  #faqSkinCanvas{
+    width: 320px!important;
+    height: 290px!important;
+  }
+}
+/* np-faq-v3:end */
 </style>
 <!-- np-topbar:head:end -->
 </head>
@@ -1089,7 +1165,7 @@ html,body{
   <a class="np-tb-brand" href="/index.html" aria-label="netherpot.fun — главная"><span>netherpot.fun</span></a>
   <nav class="np-tb-nav" id="npTbNav">
     <span class="np-tb-pill" id="npTbPill" aria-hidden="true"></span>
-    <a class="np-tb-item" id="npFaqBtn" href="/faq/" style="color:#FFFFFF;font-weight:600" aria-current="page">
+    <a class="np-tb-item" id="npFaqBtn" href="/faq/" aria-current="page">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 7v14"/>
         <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
@@ -1283,6 +1359,58 @@ html,body{
 })();
 </script>
 <!-- np-tb-scroll:end -->
+<!-- np-tb-active:start -->
+<script>
+(function(){
+  var nav = document.getElementById('npTbNav');
+  var pill = document.getElementById('npTbPill');
+  if (!nav || !pill) return;
+  var active = nav.querySelector('.np-tb-item[aria-current="page"]');
+  if (!active && /^\/faq(\/|$)/i.test(location.pathname)) {
+    active = document.getElementById('npFaqBtn');
+    if (active) active.setAttribute('aria-current', 'page');
+  }
+  if (!active) return;
+
+  var pMenu = document.getElementById('npPartnersMenu');
+  var pBtn = document.getElementById('npPartnersBtn');
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.np-tb-item'));
+
+  function pinTo(el, instant){
+    if (!el) return;
+    var nr = nav.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    if (!er.width) return;
+    if (instant) pill.classList.add('no-move');
+    pill.style.width = er.width + 'px';
+    pill.style.height = er.height + 'px';
+    pill.style.transform = 'translate3d(' + (er.left - nr.left) + 'px,' + (er.top - nr.top) + 'px,0)';
+    pill.style.opacity = '1';
+    if (instant) { void pill.offsetWidth; pill.classList.remove('no-move'); }
+  }
+
+  function restore(){
+    if (pMenu && pMenu.classList.contains('is-open') && pBtn) pinTo(pBtn, false);
+    else pinTo(active, false);
+  }
+
+  pinTo(active, true);
+  window.addEventListener('load', function(){ pinTo(active, true); });
+  window.addEventListener('resize', function(){ restore(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ pinTo(active, true); });
+  }
+
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ pinTo(el, false); });
+    el.addEventListener('focus', function(){ pinTo(el, false); });
+  });
+  nav.addEventListener('mouseleave', function(){
+    setTimeout(function(){ if (!nav.matches(':hover')) restore(); }, 10);
+  });
+})();
+</script>
+<!-- np-tb-active:end -->
 <!-- np-topbar:body:end -->
 <div id="np-curtain" aria-hidden="true"></div>
 <div id="side-rays" aria-hidden="true"><canvas id="rays-canvas"></canvas></div>
@@ -1303,7 +1431,7 @@ html,body{
 
     <div class="faq-hero-skin-slot" aria-hidden="true">
       <div class="faq-skin-wrap">
-        <canvas id="faqSkinCanvas" width="410" height="390"></canvas>
+        <canvas id="faqSkinCanvas" width="480" height="420"></canvas>
       </div>
     </div>
   </section>
@@ -1525,167 +1653,70 @@ initSideRays();
 </script>
 <script src="/skinview3d.bundle.js"></script>
 <script>
-// Статичный 3D-скин LEONID_CHOPPER: поза как на скриншоте, пустая поднятая правая рука, аккуратный незеритовый шлем
+// Статичный 3D-скин LEONID_CHOPPER: без шлема, с ногами, без обрезанных рук и головы
 (function(){
   var canvas = document.getElementById('faqSkinCanvas');
   if (!canvas || !window.skinview3d || !window.skinview3d.SkinViewer) return;
 
-  var nick = 'LEONID_CHOPPER';
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
-    width: canvas.clientWidth || 410,
-    height: canvas.clientHeight || 390,
+    width: canvas.clientWidth || 480,
+    height: canvas.clientHeight || 420,
     renderPaused: true
   });
   viewer.fov = 34;
   viewer.animation = null;
   viewer.controls.enabled = false;
-  viewer.controls.target.set(-1.6, 6.2, 0);
-  viewer.camera.position.set(-1.6, 6.2, 41);
+  // Запас спереди, сверху и по бокам, чтобы поднятая рука и макушка не касались границ канваса
+  viewer.controls.target.set(-1.6, 5.4, 0);
+  viewer.camera.position.set(-1.6, 5.4, 53);
   viewer.controls.update();
 
-  // Студийный свет как на рендере
-  viewer.globalLight.intensity = 1.45;
+  // Нормальная яркость, чтобы чёрные рукава не сливались в сплошное пятно
+  viewer.globalLight.intensity = 2.65;
   viewer.cameraLight.intensity = 0;
   try {
     var PointLightCls = viewer.cameraLight.constructor;
-    var keyLight = new PointLightCls(0xfffaf0, 2.35, 0, 0);
-    keyLight.position.set(22, 20, 26);
+    var keyLight = new PointLightCls(0xfffaf0, 1.55, 0, 0);
+    keyLight.position.set(22, 22, 28);
     viewer.scene.add(keyLight);
 
-    var rimLight = new PointLightCls(0xdceeff, 0.9, 0, 0);
-    rimLight.position.set(-22, 12, -16);
+    var rimLight = new PointLightCls(0xe2eeff, 1.15, 0, 0);
+    rimLight.position.set(-24, 14, -14);
     viewer.scene.add(rimLight);
   } catch (_) {
-    viewer.globalLight.intensity = 2.6;
-    viewer.cameraLight.intensity = 0.8;
+    viewer.globalLight.intensity = 3.0;
+    viewer.cameraLight.intensity = 0.7;
   }
 
-  // Поза ровно как на скриншоте: лёгкий наклон влево, правая рука поднята в сторону (пустая), левая опущена вниз-вправо
   viewer.playerObject.position.set(0, 0, 0);
-  viewer.playerObject.rotation.set(0, -0.26, 0.14);
+  viewer.playerObject.rotation.set(0, -0.24, 0.12);
   var sk = viewer.playerObject.skin;
   if (sk) {
     sk.head.innerLayer.visible = true;
     sk.head.outerLayer.visible = true;
-    sk.head.rotation.set(-0.05, 0.14, 0.06);
+    sk.head.rotation.set(-0.04, 0.12, 0.05);
 
     sk.rightArm.rotation.order = 'XYZ';
-    sk.rightArm.rotation.set(-2.35, 0, -0.62);
+    sk.rightArm.rotation.set(-2.25, 0, -0.56);
 
     sk.leftArm.rotation.order = 'XYZ';
-    sk.leftArm.rotation.set(-0.08, 0, 0.36);
+    sk.leftArm.rotation.set(-0.06, 0, 0.34);
 
-    sk.rightLeg.visible = false;
-    sk.leftLeg.visible = false;
+    // Ноги включены — уходят естественно за нижнюю границу плашки
+    sk.rightLeg.visible = true;
+    sk.leftLeg.visible = true;
   }
 
-  // Аккуратный тонкий слой незеритового шлема прямо поверх головы (как настоящая броня в Minecraft)
-  try {
-    var headObj = sk.head;
-    var refMesh = headObj.innerLayer;
-    var BoxGeom = refMesh.geometry.constructor;
-    var StdMat  = refMesh.material.constructor;
-    var MeshCls = refMesh.constructor;
-    var TexCls  = viewer.skinTexture ? viewer.skinTexture.constructor : null;
-
-    // Если skinTexture ещё не создан, берём CanvasTexture через createElement
-    function makeArmorFace(rows, pal){
-      var c = document.createElement('canvas');
-      c.width = 8; c.height = 8;
-      var g = c.getContext('2d');
-      for (var y = 0; y < 8; y++) {
-        for (var x = 0; x < 8; x++) {
-          var ch = rows[y][x];
-          if (ch === '.' || !pal[ch]) continue;
-          g.fillStyle = pal[ch];
-          g.fillRect(x, y, 1, 1);
-        }
-      }
-      var matOpts = { transparent: true, alphaTest: 0.5, side: 2, roughness: 0.62, metalness: 0.28 };
-      var Ctor = viewer.skinTexture ? viewer.skinTexture.constructor : null;
-      if (Ctor) {
-        var tex = new Ctor(c);
-        tex.magFilter = 1003;
-        tex.minFilter = 1003;
-        tex.needsUpdate = true;
-        matOpts.map = tex;
-        return new StdMat(matOpts);
-      }
-      return null;
-    }
-
-    var pal = {
-      d: '#352c31',
-      m: '#4a3e44',
-      l: '#5e5058',
-      h: '#72626b'
-    };
-    var frontRows = [
-      'dmmhhmmd',
-      'dmmlmmmd',
-      'dmmmmmmm',
-      'dmlddmmm',
-      'd..dd..d',
-      'd......d',
-      '........',
-      '........'
-    ];
-    var sideRows = [
-      'dmmllmmd',
-      'dmmmmmmm',
-      'dlmmmmmd',
-      'dmmmmmmd',
-      'dmmmdd.d',
-      'dmd.....',
-      '........',
-      '........'
-    ];
-    var backRows = [
-      'dmmllmmd',
-      'dmmmmmmd',
-      'dmmllmmd',
-      'dmmmmmmd',
-      'dmdmmdmd',
-      'd......d',
-      '........',
-      '........'
-    ];
-    var topRows = [
-      'dmmmmmmd',
-      'mmllmmdm',
-      'mllhhhmm',
-      'mhhllmmm',
-      'mmllmmdm',
-      'mmmmmmmd',
-      'dmmmmmmm',
-      'dmmmmmmd'
-    ];
-    var helmMesh = null;
-    function attachHelmet(){
-      if (helmMesh || !viewer.skinTexture) return;
-      var mFront = makeArmorFace(frontRows, pal);
-      var mSide  = makeArmorFace(sideRows, pal);
-      var mBack  = makeArmorFace(backRows, pal);
-      var mTop   = makeArmorFace(topRows, pal);
-      var mEmpty = new StdMat({ transparent: true, opacity: 0, depthWrite: false });
-      if (!mFront || !mSide || !mBack || !mTop) return;
-      // Порядок граней BoxGeometry: +x, -x, +y, -y, +z, -z
-      helmMesh = new MeshCls(new BoxGeom(9.9, 9.9, 9.9), [mSide, mSide, mTop, mEmpty, mFront, mBack]);
-      helmMesh.position.set(0, 4.1, 0);
-      headObj.add(helmMesh);
-    }
-    window.__faqAttachHelm = attachHelmet;
-  } catch (_) {}
-
   new ResizeObserver(function(){
-    var w = Math.max(1, canvas.clientWidth || 410);
-    var h = Math.max(1, canvas.clientHeight || 390);
+    var w = Math.max(1, canvas.clientWidth || 480);
+    var h = Math.max(1, canvas.clientHeight || 420);
     viewer.setSize(w, h);
     viewer.render();
   }).observe(canvas);
 
   async function loadStaticSkin(){
+    var nick = 'LEONID_CHOPPER';
     var key = 'https://minotar.net/skin/' + encodeURIComponent(nick);
     var candidates = [
       'https://mc-heads.net/skin/' + encodeURIComponent(nick),
@@ -1722,7 +1753,6 @@ initSideRays();
       try { await viewer.loadSkin(candidates[0]); loaded = true; }
       catch (_) { try { await viewer.loadSkin(candidates[1]); loaded = true; } catch (__) {} }
     }
-    if (window.__faqAttachHelm) window.__faqAttachHelm();
     viewer.render();
   }
   loadStaticSkin();

@@ -344,94 +344,86 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 420px;
+  width: 440px;
   height: auto;
-  min-height: 556px;
+  min-height: 540px;
 }
 #npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
 #npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
 #npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
 
-/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+/* Еле-еле заметное фоновое свечение в цвет места */
 #npShowcaseStage::before{
   content: "";
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: 460px;
-  height: 440px;
+  top: 50%;
+  width: 420px;
+  height: 400px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 52% 48% at 50% 45%,
-    rgba(var(--glow-rgb), 0.24) 0%,
-    rgba(var(--glow-rgb), 0.08) 44%,
-    transparent 74%
+    ellipse 50% 48% at 50% 46%,
+    rgba(var(--glow-rgb), 0.065) 0%,
+    rgba(var(--glow-rgb), 0.02) 45%,
+    transparent 70%
   );
   pointer-events: none;
   z-index: 0;
   opacity: 1;
   transition: opacity .36s ease;
 }
-#npShowcaseStage.is-dimmed::before{
-  opacity: 0.22;
-}
+#npShowcaseStage.is-dimmed::before{ opacity: 0.15; }
 
-/* Minecraft-неймтег сверху скина */
+/* Настоящий Minecraft-неймтег как в игре */
 .np-mc-nametag{
   position: relative;
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px;
-  margin-bottom: -14px;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.44);
-  font-family: "Pixelify Sans", "Geist Mono", monospace;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  color: #FFFFFF;
-  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
-  white-space: nowrap;
+  justify-content: center;
+  padding: 4px 8px;
+  margin-bottom: -8px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
+  line-height: 0;
   transition: opacity .32s ease, filter .32s ease;
 }
 .np-mc-nametag:empty{ opacity: 0; }
-.np-mc-nametag .np-nt-tier{
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.np-mc-nametag canvas{
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 #npShowcaseStage.is-dimmed .np-mc-nametag{
-  opacity: 0.16;
-  filter: brightness(0.45);
+  opacity: 0.14;
+  filter: brightness(0.4);
 }
 
 #hero-skin-canvas{
   position: relative;
   z-index: 2;
+  width: 420px;
+  height: 520px;
   image-rendering: auto!important;
-  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
-  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
-  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  filter: brightness(1) drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.11));
+  /* Плавное растворение через бёдра, без резкого среза под ножницы */
+  -webkit-mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
   opacity: 1;
   transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
 #npShowcaseStage.is-dimmed #hero-skin-canvas{
   opacity: 0.14!important;
-  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  filter: brightness(0.32)!important;
   transition: opacity .22s ease, filter .22s ease!important;
 }
 .np-showcase-meta{ display: none!important; }
 
 @media (max-width: 960px){
-  #npShowcaseStage{ width: 300px; min-height: 400px; }
-  #npShowcaseStage::before{ width: 340px; height: 340px; }
-  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
-  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+  #npShowcaseStage{ width: 320px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 300px; height: 300px; }
 }
 /* np-hero-bust-fix:end */
 </style>
@@ -526,94 +518,86 @@ html.np-leaving #np-topbar{opacity:0!important;filter:blur(3px)}
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 420px;
+  width: 440px;
   height: auto;
-  min-height: 556px;
+  min-height: 540px;
 }
 #npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
 #npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
 #npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
 
-/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+/* Еле-еле заметное фоновое свечение в цвет места */
 #npShowcaseStage::before{
   content: "";
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: 460px;
-  height: 440px;
+  top: 50%;
+  width: 420px;
+  height: 400px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 52% 48% at 50% 45%,
-    rgba(var(--glow-rgb), 0.24) 0%,
-    rgba(var(--glow-rgb), 0.08) 44%,
-    transparent 74%
+    ellipse 50% 48% at 50% 46%,
+    rgba(var(--glow-rgb), 0.065) 0%,
+    rgba(var(--glow-rgb), 0.02) 45%,
+    transparent 70%
   );
   pointer-events: none;
   z-index: 0;
   opacity: 1;
   transition: opacity .36s ease;
 }
-#npShowcaseStage.is-dimmed::before{
-  opacity: 0.22;
-}
+#npShowcaseStage.is-dimmed::before{ opacity: 0.15; }
 
-/* Minecraft-неймтег сверху скина */
+/* Настоящий Minecraft-неймтег как в игре */
 .np-mc-nametag{
   position: relative;
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px;
-  margin-bottom: -14px;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.44);
-  font-family: "Pixelify Sans", "Geist Mono", monospace;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  color: #FFFFFF;
-  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
-  white-space: nowrap;
+  justify-content: center;
+  padding: 4px 8px;
+  margin-bottom: -8px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
+  line-height: 0;
   transition: opacity .32s ease, filter .32s ease;
 }
 .np-mc-nametag:empty{ opacity: 0; }
-.np-mc-nametag .np-nt-tier{
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.np-mc-nametag canvas{
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 #npShowcaseStage.is-dimmed .np-mc-nametag{
-  opacity: 0.16;
-  filter: brightness(0.45);
+  opacity: 0.14;
+  filter: brightness(0.4);
 }
 
 #hero-skin-canvas{
   position: relative;
   z-index: 2;
+  width: 420px;
+  height: 520px;
   image-rendering: auto!important;
-  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
-  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
-  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  filter: brightness(1) drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.11));
+  /* Плавное растворение через бёдра, без резкого среза под ножницы */
+  -webkit-mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
   opacity: 1;
   transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
 #npShowcaseStage.is-dimmed #hero-skin-canvas{
   opacity: 0.14!important;
-  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  filter: brightness(0.32)!important;
   transition: opacity .22s ease, filter .22s ease!important;
 }
 .np-showcase-meta{ display: none!important; }
 
 @media (max-width: 960px){
-  #npShowcaseStage{ width: 300px; min-height: 400px; }
-  #npShowcaseStage::before{ width: 340px; height: 340px; }
-  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
-  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+  #npShowcaseStage{ width: 320px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 300px; height: 300px; }
 }
 /* np-hero-bust-fix:end */
 </style>
@@ -1047,94 +1031,86 @@ try {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 420px;
+  width: 440px;
   height: auto;
-  min-height: 556px;
+  min-height: 540px;
 }
 #npShowcaseStage[data-rank="1"]{ --glow-rgb: 234, 179, 8; }
 #npShowcaseStage[data-rank="2"]{ --glow-rgb: 203, 213, 225; }
 #npShowcaseStage[data-rank="3"]{ --glow-rgb: 217, 154, 107; }
 
-/* Мягкое свечение вокруг скина в цвет места (без рамки и без чёрного ореола) */
+/* Еле-еле заметное фоновое свечение в цвет места */
 #npShowcaseStage::before{
   content: "";
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: 460px;
-  height: 440px;
+  top: 50%;
+  width: 420px;
+  height: 400px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 52% 48% at 50% 45%,
-    rgba(var(--glow-rgb), 0.24) 0%,
-    rgba(var(--glow-rgb), 0.08) 44%,
-    transparent 74%
+    ellipse 50% 48% at 50% 46%,
+    rgba(var(--glow-rgb), 0.065) 0%,
+    rgba(var(--glow-rgb), 0.02) 45%,
+    transparent 70%
   );
   pointer-events: none;
   z-index: 0;
   opacity: 1;
   transition: opacity .36s ease;
 }
-#npShowcaseStage.is-dimmed::before{
-  opacity: 0.22;
-}
+#npShowcaseStage.is-dimmed::before{ opacity: 0.15; }
 
-/* Minecraft-неймтег сверху скина */
+/* Настоящий Minecraft-неймтег как в игре */
 .np-mc-nametag{
   position: relative;
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px;
-  margin-bottom: -14px;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.44);
-  font-family: "Pixelify Sans", "Geist Mono", monospace;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  color: #FFFFFF;
-  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
-  white-space: nowrap;
+  justify-content: center;
+  padding: 4px 8px;
+  margin-bottom: -8px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
+  line-height: 0;
   transition: opacity .32s ease, filter .32s ease;
 }
 .np-mc-nametag:empty{ opacity: 0; }
-.np-mc-nametag .np-nt-tier{
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.np-mc-nametag canvas{
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 #npShowcaseStage.is-dimmed .np-mc-nametag{
-  opacity: 0.16;
-  filter: brightness(0.45);
+  opacity: 0.14;
+  filter: brightness(0.4);
 }
 
 #hero-skin-canvas{
   position: relative;
   z-index: 2;
+  width: 420px;
+  height: 520px;
   image-rendering: auto!important;
-  filter: brightness(1) drop-shadow(0 0 26px rgba(var(--glow-rgb), 0.34)) drop-shadow(0 14px 30px rgba(var(--glow-rgb), 0.14));
-  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
-  mask-image: linear-gradient(to bottom, black 76%, transparent 100%)!important;
+  filter: brightness(1) drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.11));
+  /* Плавное растворение через бёдра, без резкого среза под ножницы */
+  -webkit-mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
+  mask-image: linear-gradient(to bottom, black 56%, rgba(0,0,0,0.5) 76%, transparent 100%)!important;
   opacity: 1;
   transition: opacity .38s cubic-bezier(.16, 1, .3, 1), filter .38s cubic-bezier(.16, 1, .3, 1)!important;
 }
 #npShowcaseStage.is-dimmed #hero-skin-canvas{
   opacity: 0.14!important;
-  filter: brightness(0.28) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.12))!important;
+  filter: brightness(0.32)!important;
   transition: opacity .22s ease, filter .22s ease!important;
 }
 .np-showcase-meta{ display: none!important; }
 
 @media (max-width: 960px){
-  #npShowcaseStage{ width: 300px; min-height: 400px; }
-  #npShowcaseStage::before{ width: 340px; height: 340px; }
-  .np-mc-nametag{ font-size: 14px; margin-bottom: -10px; }
-  .np-mc-nametag .np-nt-tier{ font-size: 12px; }
+  #npShowcaseStage{ width: 320px; min-height: 400px; }
+  #npShowcaseStage::before{ width: 300px; height: 300px; }
 }
 /* np-hero-bust-fix:end */
 </style>
@@ -1355,6 +1331,58 @@ try {
 })();
 </script>
 <!-- np-tb-scroll:end -->
+<!-- np-tb-active:start -->
+<script>
+(function(){
+  var nav = document.getElementById('npTbNav');
+  var pill = document.getElementById('npTbPill');
+  if (!nav || !pill) return;
+  var active = nav.querySelector('.np-tb-item[aria-current="page"]');
+  if (!active && /^\/faq(\/|$)/i.test(location.pathname)) {
+    active = document.getElementById('npFaqBtn');
+    if (active) active.setAttribute('aria-current', 'page');
+  }
+  if (!active) return;
+
+  var pMenu = document.getElementById('npPartnersMenu');
+  var pBtn = document.getElementById('npPartnersBtn');
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.np-tb-item'));
+
+  function pinTo(el, instant){
+    if (!el) return;
+    var nr = nav.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    if (!er.width) return;
+    if (instant) pill.classList.add('no-move');
+    pill.style.width = er.width + 'px';
+    pill.style.height = er.height + 'px';
+    pill.style.transform = 'translate3d(' + (er.left - nr.left) + 'px,' + (er.top - nr.top) + 'px,0)';
+    pill.style.opacity = '1';
+    if (instant) { void pill.offsetWidth; pill.classList.remove('no-move'); }
+  }
+
+  function restore(){
+    if (pMenu && pMenu.classList.contains('is-open') && pBtn) pinTo(pBtn, false);
+    else pinTo(active, false);
+  }
+
+  pinTo(active, true);
+  window.addEventListener('load', function(){ pinTo(active, true); });
+  window.addEventListener('resize', function(){ restore(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ pinTo(active, true); });
+  }
+
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ pinTo(el, false); });
+    el.addEventListener('focus', function(){ pinTo(el, false); });
+  });
+  nav.addEventListener('mouseleave', function(){
+    setTimeout(function(){ if (!nav.matches(':hover')) restore(); }, 10);
+  });
+})();
+</script>
+<!-- np-tb-active:end -->
 <!-- np-topbar:body:end -->
 <div id="np-curtain" aria-hidden="true"></div>
 <!-- np-welcome:div:start -->
@@ -1781,11 +1809,107 @@ initSideRays();
     var m = s.match(/(HT|LT)\s*([1-5])/);
     return (m && TIER_COLORS[m[1] + m[2]]) ? TIER_COLORS[m[1] + m[2]] : '#D4D4D8';
   }
-  function esc(s){
-    return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  function hexToShadow(hex){
+    var h = hex.replace('#', '');
+    var r = Math.floor(parseInt(h.slice(0,2),16) * 0.25);
+    var g = Math.floor(parseInt(h.slice(2,4),16) * 0.25);
+    var b = Math.floor(parseInt(h.slice(4,6),16) * 0.25);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
   }
 
-  // Читаем кеш тиров, если пользователь уже открывал /overall или /lt3
+  // Настоящая 5x7 матрица пиксельного шрифта Minecraft (как на скриншоте)
+  var MC_FONT = {
+    'A':['01110','10001','10001','11111','10001','10001','10001'],
+    'B':['11110','10001','10001','11110','10001','10001','11110'],
+    'C':['01110','10001','10000','10000','10000','10001','01110'],
+    'D':['11110','10001','10001','10001','10001','10001','11110'],
+    'E':['11111','10000','10000','11110','10000','10000','11111'],
+    'F':['11111','10000','10000','11110','10000','10000','10000'],
+    'G':['01110','10001','10000','10111','10001','10001','01111'],
+    'H':['10001','10001','10001','11111','10001','10001','10001'],
+    'I':['111','010','010','010','010','010','111'],
+    'J':['00111','00010','00010','00010','10010','10010','01100'],
+    'K':['10001','10010','10100','11000','10100','10010','10001'],
+    'L':['10000','10000','10000','10000','10000','10000','11111'],
+    'M':['10001','11011','10101','10001','10001','10001','10001'],
+    'N':['10001','11001','10101','10011','10001','10001','10001'],
+    'O':['01110','10001','10001','10001','10001','10001','01110'],
+    'P':['11110','10001','10001','11110','10000','10000','10000'],
+    'Q':['01110','10001','10001','10001','10101','10010','01101'],
+    'R':['11110','10001','10001','11110','10100','10010','10001'],
+    'S':['01111','10000','10000','01110','00001','00001','11110'],
+    'T':['11111','00100','00100','00100','00100','00100','00100'],
+    'U':['10001','10001','10001','10001','10001','10001','01110'],
+    'V':['10001','10001','10001','10001','10001','01010','00100'],
+    'W':['10001','10001','10001','10001','10101','11011','10001'],
+    'X':['10001','10001','01010','00100','01010','10001','10001'],
+    'Y':['10001','10001','10001','01010','00100','00100','00100'],
+    'Z':['11111','00001','00010','00100','01000','10000','11111'],
+    '0':['01110','10001','10011','10101','11001','10001','01110'],
+    '1':['010','110','010','010','010','010','111'],
+    '2':['01110','10001','00001','00110','01000','10000','11111'],
+    '3':['11110','00001','00001','01110','00001','00001','11110'],
+    '4':['00010','00110','01010','10010','11111','00010','00010'],
+    '5':['11111','10000','10000','11110','00001','00001','11110'],
+    '6':['01110','10000','10000','11110','10001','10001','01110'],
+    '7':['11111','00001','00010','00100','01000','01000','01000'],
+    '8':['01110','10001','10001','01110','10001','10001','01110'],
+    '9':['01110','10001','10001','01111','00001','00001','01110'],
+    '_':['00000','00000','00000','00000','00000','00000','11111'],
+    '|':['1','1','1','1','1','1','1'],
+    '+':['00000','00100','00100','11111','00100','00100','00000'],
+    '-':['00000','00000','00000','11111','00000','00000','00000'],
+    ' ':['000','000','000','000','000','000','000']
+  };
+  var MC_SKULL = [
+    '0111110',
+    '1111111',
+    '1001001',
+    '1111111',
+    '0110110',
+    '0101010',
+    '0101010'
+  ];
+
+  function measureText(str){
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var g = MC_FONT[str[i].toUpperCase()] || MC_FONT[' '];
+      w += g[0].length + 1;
+    }
+    return Math.max(0, w - 1);
+  }
+
+  function drawBitmap(ctx, rows, ox, oy, scale, color, shadow){
+    if (shadow) {
+      ctx.fillStyle = shadow;
+      for (var y = 0; y < rows.length; y++) {
+        for (var x = 0; x < rows[y].length; x++) {
+          if (rows[y][x] === '1') ctx.fillRect((ox + x + 1) * scale, (oy + y + 1) * scale, scale, scale);
+        }
+      }
+    }
+    ctx.fillStyle = color;
+    for (var y2 = 0; y2 < rows.length; y2++) {
+      for (var x2 = 0; x2 < rows[y2].length; x2++) {
+        if (rows[y2][x2] === '1') ctx.fillRect((ox + x2) * scale, (oy + y2) * scale, scale, scale);
+      }
+    }
+  }
+
+  function drawMcText(ctx, str, ox, oy, scale, color){
+    var sh = hexToShadow(color);
+    var cx = ox;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i].toUpperCase();
+      var g = MC_FONT[ch] || MC_FONT[' '];
+      var dy = (ch === '_') ? 1 : 0;
+      drawBitmap(ctx, g, cx, oy + dy, scale, color, sh);
+      cx += g[0].length + 1;
+    }
+    return cx - ox - 1;
+  }
+
   var cisMap = Object.create(null);
   var myMap = Object.create(null);
   try {
@@ -1800,13 +1924,55 @@ initSideRays();
   function renderNametag(nick){
     if (!nametagEl || !nick) return;
     var k = nick.toLowerCase();
-    var cis = cisMap[k] && cisMap[k].label ? String(cisMap[k].label).trim() : '';
-    var my  = myMap[k]  && myMap[k].label  ? String(myMap[k].label).trim()  : '';
-    var parts = [];
-    if (cis) parts.push('<span class="np-nt-tier" style="color:' + tierColor(cis) + '">' + esc(cis) + '</span>');
-    parts.push('<span class="np-nt-nick">' + esc(nick) + '</span>');
-    if (my)  parts.push('<span class="np-nt-tier" style="color:' + tierColor(my) + '">' + esc(my) + '</span>');
-    nametagEl.innerHTML = parts.join('');
+    var cis = cisMap[k] && cisMap[k].label ? String(cisMap[k].label).toUpperCase().trim() : '';
+    var my  = myMap[k]  && myMap[k].label  ? String(myMap[k].label).toUpperCase().trim()  : '';
+
+    // Собираем сегменты точно как на скриншоте: [CISTiers |] NICK [| череп MyTiers]
+    var segs = [];
+    if (cis) {
+      segs.push({ type: 'icon', color: '#7c3aed' });
+      segs.push({ type: 'gap', w: 2 });
+      segs.push({ type: 'text', text: cis, color: tierColor(cis) });
+      segs.push({ type: 'gap', w: 3 });
+      segs.push({ type: 'text', text: '|', color: '#9ca3af' });
+      segs.push({ type: 'gap', w: 3 });
+    }
+    segs.push({ type: 'text', text: nick, color: '#FFFFFF' });
+    if (my) {
+      segs.push({ type: 'gap', w: 3 });
+      segs.push({ type: 'text', text: '|', color: '#9ca3af' });
+      segs.push({ type: 'gap', w: 3 });
+      segs.push({ type: 'icon', color: '#7c3aed' });
+      segs.push({ type: 'gap', w: 2 });
+      segs.push({ type: 'text', text: my, color: tierColor(my) });
+    }
+
+    var totalW = 0;
+    segs.forEach(function(s){
+      if (s.type === 'gap') totalW += s.w;
+      else if (s.type === 'icon') totalW += 7;
+      else totalW += measureText(s.text);
+    });
+
+    var scale = 2;
+    var c = document.createElement('canvas');
+    c.width = (totalW + 1) * scale;
+    c.height = 9 * scale;
+    var ctx = c.getContext('2d');
+    var x = 0;
+    segs.forEach(function(s){
+      if (s.type === 'gap') { x += s.w; return; }
+      if (s.type === 'icon') {
+        drawBitmap(ctx, MC_SKULL, x, 0, scale, s.color, hexToShadow(s.color));
+        x += 7;
+        return;
+      }
+      drawMcText(ctx, s.text, x, 0, scale, s.color);
+      x += measureText(s.text);
+    });
+
+    nametagEl.innerHTML = '';
+    nametagEl.appendChild(c);
   }
 
   function fetchTiers(nicks){
@@ -1830,34 +1996,35 @@ initSideRays();
       }).catch(function(){});
   }
 
-  // Статичный студийный 3D-бюст по пояс
+  // Статичный 3D-скин с ногами (плавно растворяется через бёдра, НЕ обрезан)
   var viewer = new window.skinview3d.SkinViewer({
     canvas: canvas,
     width: 420,
     height: 520,
     renderPaused: true
   });
-  viewer.fov = 32;
+  viewer.fov = 34;
   viewer.animation = null;
   viewer.controls.enabled = false;
-  viewer.controls.target.set(0, 6.2, 0);
-  viewer.camera.position.set(0, 6.2, 42);
+  viewer.controls.target.set(0, 4.2, 0);
+  viewer.camera.position.set(0, 4.2, 44);
   viewer.controls.update();
 
-  viewer.globalLight.intensity = 1.45;
+  // Ровное мягкое освещение, чтобы тёмные скины не проваливались в чёрный
+  viewer.globalLight.intensity = 2.35;
   viewer.cameraLight.intensity = 0;
   try {
     var PointLightCls = viewer.cameraLight.constructor;
-    var keyLight = new PointLightCls(0xfffaf0, 2.35, 0, 0);
-    keyLight.position.set(22, 20, 24);
+    var keyLight = new PointLightCls(0xfffaf0, 1.55, 0, 0);
+    keyLight.position.set(22, 20, 26);
     viewer.scene.add(keyLight);
 
-    var rimLight = new PointLightCls(0xdceeff, 0.95, 0, 0);
-    rimLight.position.set(-22, 10, -14);
+    var rimLight = new PointLightCls(0xe2eeff, 0.9, 0, 0);
+    rimLight.position.set(-22, 12, -16);
     viewer.scene.add(rimLight);
   } catch (_) {
-    viewer.globalLight.intensity = 2.6;
-    viewer.cameraLight.intensity = 0.8;
+    viewer.globalLight.intensity = 2.8;
+    viewer.cameraLight.intensity = 0.6;
   }
 
   viewer.playerObject.position.y = 0;
@@ -1867,10 +2034,10 @@ initSideRays();
     sk.head.innerLayer.visible = true;
     sk.head.outerLayer.visible = true;
     sk.head.rotation.set(0.03, -0.1, 0);
-    sk.rightArm.rotation.set(0, 0, -0.13);
-    sk.leftArm.rotation.set(0, 0, 0.13);
-    sk.rightLeg.visible = false;
-    sk.leftLeg.visible = false;
+    sk.rightArm.rotation.set(0, 0, -0.12);
+    sk.leftArm.rotation.set(0, 0, 0.12);
+    sk.rightLeg.visible = true;
+    sk.leftLeg.visible = true;
   }
 
   var SKIN_CACHE = 'nethpot-skin-textures-v1';
@@ -1918,14 +2085,12 @@ initSideRays();
     var item = items[idx];
     var token = ++loadToken;
 
-    // 1) Лёгкое потемнение
     if (!firstRender && animate && !reduced) {
       stage.classList.add('is-dimmed');
       await new Promise(function(r){ setTimeout(r, 230); });
       if (token !== loadToken) return;
     }
 
-    // 2) Меняем скин, свечение по месту и неймтег
     stage.dataset.rank = String(item.rank || 1);
     renderNametag(item.nick);
 
@@ -1957,8 +2122,6 @@ initSideRays();
 
     if (token !== loadToken) return;
     if (loaded) viewer.render();
-
-    // 3) Плавное "включение" нового скина и свечения
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
         stage.classList.remove('is-dimmed');
