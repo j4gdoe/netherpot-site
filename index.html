@@ -202,7 +202,7 @@ html body #hero-skin-canvas{
   mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.35) 84%,transparent 97%)!important;
 }
 html body #npShowcaseStage{min-height:640px!important}
-html body #npShowcaseStage #hero-skin-canvas{filter:contrast(1.08) saturate(1.1) drop-shadow(5px -4px 12px rgba(225,232,255,.22))!important}
+html body #npShowcaseStage #hero-skin-canvas{filter:contrast(1.08) saturate(1.1)!important}
 html body #npShowcaseStage.is-dimmed #hero-skin-canvas{filter:brightness(.32)!important}
 html body .np-hero-place{position:relative;z-index:3;margin-top:2px;min-height:19px;font:600 14px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;color:#fff;text-shadow:0 2px 8px #000;transition:opacity .3s ease}
 html body #npShowcaseStage.is-dimmed .np-hero-place,html body #npShowcaseStage.is-entering .np-hero-place{opacity:0}
@@ -211,6 +211,17 @@ html body #npShowcaseStage.is-dimmed .np-hero-place,html body #npShowcaseStage.i
   html body #npShowcaseStage{min-height:450px!important}
   html body .np-hero-place{font-size:12px;margin-top:2px}
 }
+/* мягкая двухслойная аура цвета места */
+html body #npShowcaseStage::before{
+  width:600px!important;height:640px!important;top:52%!important;border-radius:50%;
+  background:
+    radial-gradient(ellipse 28% 36% at 50% 46%,rgba(var(--glow-rgb),.17),rgba(var(--glow-rgb),.07) 55%,transparent 100%),
+    radial-gradient(ellipse 50% 50% at 56% 42%,rgba(var(--glow-rgb),.09),rgba(var(--glow-rgb),.03) 55%,transparent 100%)!important;
+  filter:blur(30px)!important;animation:np-aura 6s ease-in-out infinite alternate;
+}
+@keyframes np-aura{from{scale:.95}to{scale:1.05}}
+@media (max-width:960px){html body #npShowcaseStage::before{width:340px!important;height:440px!important}}
+@media (prefers-reduced-motion:reduce){html body #npShowcaseStage::before{animation:none}}
 /* np-hero-v2:end */
 </style>
 <!-- np-welcome:head:start -->
