@@ -124,19 +124,19 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
   transform: translate(-50%, -50%) scale(0.84)!important;
 }
 
-/* Неймтеги чуть крупнее + ~34px свободного места над головой */
+/* Неймтеги больше на 40% (22px) и выше на 20px */
 .np-mc-nametag{
   font-family: "Minecraftia", "Pixelify Sans", monospace!important;
   font-style: normal!important;
   font-weight: 400!important;
-  font-size: 16px!important;
+  font-size: 22px!important;
   line-height: 1.15!important;
   letter-spacing: 0.02em!important;
-  padding: 3px 4px 2px!important;
-  gap: 8px!important;
-  margin-bottom: 2px!important;
+  padding: 4px 5px 3px!important;
+  gap: 10px!important;
+  margin-bottom: 22px!important;
   background: rgba(0, 0, 0, 0.28)!important;
-  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65)!important;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7)!important;
   transition: opacity .42s ease, transform .46s cubic-bezier(.16, 1, .3, 1), filter .32s ease!important;
 }
 .np-mc-nametag *{
@@ -144,13 +144,13 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
   font-weight: 400!important;
 }
 .np-nt-group{
-  font-size: 14px!important;
-  gap: 5px!important;
+  font-size: 20px!important;
+  gap: 6px!important;
 }
 .np-nt-group svg,
 .np-nt-group img{
-  width: 15px!important;
-  height: 15px!important;
+  width: 21px!important;
+  height: 21px!important;
 }
 #npShowcaseStage.is-entering .np-mc-nametag{
   opacity: 0!important;
@@ -172,12 +172,13 @@ html.np-leaving .np-hero{transform:scale(.985) translateY(-8px);opacity:0;filter
 
 @media (max-width: 960px){
   .np-mc-nametag{
-    font-size: 13.5px!important;
-    padding: 2px 3px 1px!important;
-    margin-bottom: -2px!important;
+    font-size: 19px!important;
+    padding: 3px 4px 2px!important;
+    gap: 8px!important;
+    margin-bottom: 16px!important;
   }
-  .np-nt-group{ font-size: 12px!important; }
-  .np-nt-group svg, .np-nt-group img{ width: 13px!important; height: 13px!important; }
+  .np-nt-group{ font-size: 17px!important; gap: 5px!important; }
+  .np-nt-group svg, .np-nt-group img{ width: 18px!important; height: 18px!important; }
 }
 /* np-hero-polish:end */
 </style>
@@ -1286,7 +1287,6 @@ html.np-leaving-soft #npBtn.np-authed{
     }
     document.title=parsed.title||document.title;
     document.body.dataset.page=nextKind==='faq'?'faq':'';
-    document.body.classList.toggle('christmas-theme',parsed.body.classList.contains('christmas-theme'));
     window.scrollTo(0,0);
 
     if(push){
