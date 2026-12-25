@@ -222,6 +222,16 @@ html body #npShowcaseStage::before{
 @keyframes np-aura{from{scale:.95}to{scale:1.05}}
 @media (max-width:960px){html body #npShowcaseStage::before{width:340px!important;height:440px!important}}
 @media (prefers-reduced-motion:reduce){html body #npShowcaseStage::before{animation:none}}
+/* шире холст, чтобы отведённая рука не обрезалась; масштаб задаётся высотой и не меняется */
+@media (min-width:961px){
+  html body #npShowcaseStage{width:660px!important}
+  html body #hero-skin-canvas{width:660px!important}
+}
+/* холст шире, чтобы отведённая рука не обрезалась; масштаб задаёт высота */
+@media (min-width:961px){
+  html body #npShowcaseStage{width:660px!important}
+  html body #hero-skin-canvas{width:660px!important}
+}
 /* np-hero-v2:end */
 </style>
 <!-- np-welcome:head:start -->
@@ -1646,7 +1656,8 @@ window.__npMountHome = function(){
       return light;
     }
     var key = addLight(0xf4f6ff, 2.0, 30, 28, 24);
-    addLight(0xffffff, 1.0, 28, 14, -18);
+    // Контровой свет из угла свечения: даёт настоящее отражение на гранях
+    var rim = addLight(0xe6ebff, 3.2, 24, 14, -10);
     addLight(0x9da2b5, 0.9, -28, 6, 22);
 
     viewer.renderer.shadowMap.enabled = true;
@@ -1657,23 +1668,12 @@ window.__npMountHome = function(){
     key.shadow.bias = -0.002;
     key.shadow.normalBias = 0.12;
 
-    var dir = key.position.clone().set(0.76, 0.58, 0.3).normalize();
-    var uniforms = { uNpDir: { value: dir }, uNpSheen: { value: 0.45 } };
+    // Глянец даёт сам материал: блик считается от источников света и пропадает в тени
     viewer.playerObject.traverse(function(o){
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       [].concat(o.material).forEach(function(m){
-        m.onBeforeCompile = function(sh){
-          sh.uniforms.uNpDir = uniforms.uNpDir;
-          sh.uniforms.uNpSheen = uniforms.uNpSheen;
-          sh.fragmentShader = 'uniform vec3 uNpDir;\nuniform float uNpSheen;\n' + sh.fragmentShader.replace(
-            '#include <opaque_fragment>',
-            'float npLit = pow(clamp(dot(normal, uNpDir) * 0.85 + 0.15, 0.0, 1.0), 2.0);\n' +
-            'float npFall = smoothstep(-16.0, 20.0, -vViewPosition.x - vViewPosition.y);\n' +
-            'outgoingLight += vec3(0.88, 0.9, 1.0) * uNpSheen * npLit * (0.35 + 0.65 * npFall);\n' +
-            '#include <opaque_fragment>');
-        };
-        m.needsUpdate = true;
+        m.roughness = 0.42; m.metalness = 0; m.needsUpdate = true;
       });
     });
 
@@ -1683,10 +1683,10 @@ window.__npMountHome = function(){
       var ray = window.__npRay;
       if (ray && !reducedMotion) {
         var breath = 1 + 0.08 * Math.sin(ray.t * 0.9);
-        dir.set(0.76 - ray.aim * 1.2, 0.58 + ray.aim * 0.6, 0.3).normalize();
         key.position.set(30 - ray.aim * 45, 28 + ray.aim * 25, 24);
         key.intensity = 2.0 * breath;
-        uniforms.uNpSheen.value = 0.45 * breath;
+        rim.position.set(24 - ray.aim * 30, 14 + ray.aim * 20, -10);
+        rim.intensity = 3.2 * breath;
       }
       raf = requestAnimationFrame(follow);
     }
