@@ -202,7 +202,7 @@ html body #hero-skin-canvas{
   mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.35) 84%,transparent 97%)!important;
 }
 html body #npShowcaseStage{min-height:640px!important}
-html body #npShowcaseStage #hero-skin-canvas{filter:contrast(1.08) saturate(1.1)!important}
+html body #npShowcaseStage #hero-skin-canvas{filter:saturate(1.06)!important}
 html body #npShowcaseStage.is-dimmed #hero-skin-canvas{filter:brightness(.32)!important}
 html body .np-hero-place{position:relative;z-index:3;margin-top:2px;min-height:19px;font:600 14px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;color:#fff;text-shadow:0 2px 8px #000;transition:opacity .3s ease}
 html body #npShowcaseStage.is-dimmed .np-hero-place,html body #npShowcaseStage.is-entering .np-hero-place{opacity:0}
@@ -1633,6 +1633,67 @@ window.__npMountHome = function(){
     cleanups.push(function(){ if(rEl)cancelAnimationFrame(rEl._scRaf||0); if(pEl)cancelAnimationFrame(pEl._scRaf||0); });
   })();
 
+  // Мягкий свет от свечения: работает и на чёрных скинах, потому что добавляет белизну поверх текстуры
+  function npSkinShader(viewer, reducedMotion){
+    viewer.globalLight.intensity = 1.55;
+    viewer.cameraLight.intensity = 0;
+    var LightCtor = viewer.cameraLight.constructor;
+    function addLight(color, power, x, y, z){
+      var light = new LightCtor(color, power);
+      light.decay = 0; light.distance = 0;
+      light.position.set(x, y, z);
+      viewer.scene.add(light);
+      return light;
+    }
+    var key = addLight(0xf4f6ff, 2.0, 30, 28, 24);
+    addLight(0xffffff, 1.0, 28, 14, -18);
+    addLight(0x9da2b5, 0.9, -28, 6, 22);
+
+    viewer.renderer.shadowMap.enabled = true;
+    viewer.renderer.shadowMap.type = 1;      // PCF с размытием краёв
+    key.castShadow = true;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.radius = 6;
+    key.shadow.bias = -0.002;
+    key.shadow.normalBias = 0.12;
+
+    var dir = key.position.clone().set(0.76, 0.58, 0.3).normalize();
+    var uniforms = { uNpDir: { value: dir }, uNpSheen: { value: 0.45 } };
+    viewer.playerObject.traverse(function(o){
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      [].concat(o.material).forEach(function(m){
+        m.onBeforeCompile = function(sh){
+          sh.uniforms.uNpDir = uniforms.uNpDir;
+          sh.uniforms.uNpSheen = uniforms.uNpSheen;
+          sh.fragmentShader = 'uniform vec3 uNpDir;\nuniform float uNpSheen;\n' + sh.fragmentShader.replace(
+            '#include <opaque_fragment>',
+            'float npLit = pow(clamp(dot(normal, uNpDir) * 0.85 + 0.15, 0.0, 1.0), 2.0);\n' +
+            'float npFall = smoothstep(-16.0, 20.0, -vViewPosition.x - vViewPosition.y);\n' +
+            'outgoingLight += vec3(0.88, 0.9, 1.0) * uNpSheen * npLit * (0.35 + 0.65 * npFall);\n' +
+            '#include <opaque_fragment>');
+        };
+        m.needsUpdate = true;
+      });
+    });
+
+    var raf = 0, stopped = false;
+    function follow(){
+      if (stopped) return;
+      var ray = window.__npRay;
+      if (ray && !reducedMotion) {
+        var breath = 1 + 0.08 * Math.sin(ray.t * 0.9);
+        dir.set(0.76 - ray.aim * 1.2, 0.58 + ray.aim * 0.6, 0.3).normalize();
+        key.position.set(30 - ray.aim * 45, 28 + ray.aim * 25, 24);
+        key.intensity = 2.0 * breath;
+        uniforms.uNpSheen.value = 0.45 * breath;
+      }
+      raf = requestAnimationFrame(follow);
+    }
+    follow();
+    return function(){ stopped = true; cancelAnimationFrame(raf); };
+  }
+
   // 4) 3D-витрина скинов + Minecraft-неймтег (с preserveDrawingBuffer: true, никогда не пропадает)
   (function(){
     var SKIN_CFG = {
@@ -1728,41 +1789,7 @@ window.__npMountHome = function(){
     viewer.controls.target.set(SKIN_CFG.camX, SKIN_CFG.camY, 0);
     viewer.camera.position.set(SKIN_CFG.camX, SKIN_CFG.camY, SKIN_CFG.camZ);
     viewer.controls.update();
-    // "Шейдерный" свет: мягкая тень + яркий ключевой и контровой источники
-    viewer.globalLight.intensity = 1.05;
-    viewer.cameraLight.intensity = 0;
-    var LightCtor = viewer.cameraLight.constructor;
-    function addLight(color, power, x, y, z){
-      var light = new LightCtor(color, power);
-      light.decay = 0; light.distance = 0;
-      light.position.set(x, y, z);
-      viewer.scene.add(light);
-      return light;
-    }
-    // Главный свет идёт из свечения в правом верхнем углу и даёт тени
-    var glowLight = addLight(0xf4f6ff, 2.9, 24, 28, 20);
-    addLight(0xffffff, 1.9, 28, 14, -18);   // яркая кромка со стороны свечения
-    addLight(0x8d93a8, 1.0, -28, 6, 22);   // слабое заполнение слева
-    viewer.renderer.shadowMap.enabled = true;
-    viewer.renderer.shadowMap.type = 2;     // мягкие тени (PCFSoft)
-    glowLight.castShadow = true;
-    glowLight.shadow.mapSize.set(1024, 1024);
-    glowLight.shadow.bias = -0.002;
-    glowLight.shadow.normalBias = 0.06;
-    viewer.playerObject.traverse(function(o){ if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-
-    // Свет "дышит" и смещается вместе со свечением (оно следит за мышью)
-    var glowRaf = 0;
-    function followGlow(){
-      if (!alive) return;
-      var ray = window.__npRay;
-      if (ray && !reduced) {
-        glowLight.position.set(24 - ray.aim * 45, 28 + ray.aim * 25, 20);
-        glowLight.intensity = 2.9 * (1 + 0.12 * Math.sin(ray.t * 0.9) + 0.06 * Math.sin(ray.t * 2.1));
-      }
-      glowRaf = requestAnimationFrame(followGlow);
-    }
-    followGlow();
+    var stopShader = npSkinShader(viewer, reduced);
 
     var prevW = canvas.clientWidth || 560, prevH = canvas.clientHeight || 520;
     var ro = new ResizeObserver(function(){
@@ -1776,16 +1803,23 @@ window.__npMountHome = function(){
     });
     ro.observe(canvas);
 
-    var lastPoseByNick = Object.create(null), lastShownPose = -1;
-    function pickPoseForNick(nick){
-      var key = String(nick || '').toLowerCase();
-      var prevNickPose = (key in lastPoseByNick) ? lastPoseByNick[key] : -1;
-      var candidates = [];
-      for (var i = 0; i < POSES.length; i++) if (i !== prevNickPose && i !== lastShownPose) candidates.push(i);
-      if (!candidates.length) for (var j = 0; j < POSES.length; j++) if (j !== prevNickPose) candidates.push(j);
-      var chosen = candidates[Math.floor(Math.random() * candidates.length)] || 0;
-      lastPoseByNick[key] = chosen; lastShownPose = chosen;
-      return POSES[chosen];
+    function rand(){
+      if (window.crypto && crypto.getRandomValues) return crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+      return Math.random();
+    }
+    var lastPose = -1;
+    // Каждый показ: случайная поза, случайное зеркало и лёгкий разброс углов
+    function pickPose(){
+      var i = Math.floor(rand() * (POSES.length - (lastPose < 0 ? 0 : 1)));
+      if (lastPose >= 0 && i >= lastPose) i++;
+      lastPose = i;
+      var p = POSES[i], mirror = rand() < 0.5;
+      function v(o){ return { x: o.x + (rand() - 0.5) * 0.16, y: mirror ? -o.y : o.y, z: (mirror ? -o.z : o.z) + (rand() - 0.5) * 0.08 }; }
+      return {
+        body: { x: p.body.x, y: p.body.y + (rand() - 0.5) * 0.2, z: mirror ? -p.body.z : p.body.z },
+        ra: v(mirror ? p.la : p.ra), la: v(mirror ? p.ra : p.la),
+        rl: v(mirror ? p.ll : p.rl), ll: v(mirror ? p.rl : p.ll)
+      };
     }
 
     function applyPose(p){
@@ -1861,7 +1895,7 @@ window.__npMountHome = function(){
         }
       }
       if (!alive || token !== loadToken) return;
-      if (loaded) applyPose(pickPoseForNick(item.nick));
+      if (loaded) applyPose(pickPose());
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (alive) { stage.classList.remove('is-dimmed', 'is-entering'); } }); });
       firstRender = false;
     }
@@ -1932,7 +1966,7 @@ window.__npMountHome = function(){
     cleanups.push(function(){
       alive = false;
       clearInterval(autoTimer);
-      cancelAnimationFrame(glowRaf);
+      stopShader();
       ro.disconnect();
       try { viewer.dispose(); } catch (_) {}
     });

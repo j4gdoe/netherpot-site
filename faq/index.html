@@ -1349,6 +1349,67 @@ window.__npMountFaq = function(){
     if (e.key === 'Escape' && window.__npGo) window.__npGo('/');
   }, { signal: sig });
 
+  // Мягкий свет от свечения: работает и на чёрных скинах, потому что добавляет белизну поверх текстуры
+  function npSkinShader(viewer, reducedMotion){
+    viewer.globalLight.intensity = 1.55;
+    viewer.cameraLight.intensity = 0;
+    var LightCtor = viewer.cameraLight.constructor;
+    function addLight(color, power, x, y, z){
+      var light = new LightCtor(color, power);
+      light.decay = 0; light.distance = 0;
+      light.position.set(x, y, z);
+      viewer.scene.add(light);
+      return light;
+    }
+    var key = addLight(0xf4f6ff, 2.0, 30, 28, 24);
+    addLight(0xffffff, 1.0, 28, 14, -18);
+    addLight(0x9da2b5, 0.9, -28, 6, 22);
+
+    viewer.renderer.shadowMap.enabled = true;
+    viewer.renderer.shadowMap.type = 1;      // PCF с размытием краёв
+    key.castShadow = true;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.radius = 6;
+    key.shadow.bias = -0.002;
+    key.shadow.normalBias = 0.12;
+
+    var dir = key.position.clone().set(0.76, 0.58, 0.3).normalize();
+    var uniforms = { uNpDir: { value: dir }, uNpSheen: { value: 0.45 } };
+    viewer.playerObject.traverse(function(o){
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      [].concat(o.material).forEach(function(m){
+        m.onBeforeCompile = function(sh){
+          sh.uniforms.uNpDir = uniforms.uNpDir;
+          sh.uniforms.uNpSheen = uniforms.uNpSheen;
+          sh.fragmentShader = 'uniform vec3 uNpDir;\nuniform float uNpSheen;\n' + sh.fragmentShader.replace(
+            '#include <opaque_fragment>',
+            'float npLit = pow(clamp(dot(normal, uNpDir) * 0.85 + 0.15, 0.0, 1.0), 2.0);\n' +
+            'float npFall = smoothstep(-16.0, 20.0, -vViewPosition.x - vViewPosition.y);\n' +
+            'outgoingLight += vec3(0.88, 0.9, 1.0) * uNpSheen * npLit * (0.35 + 0.65 * npFall);\n' +
+            '#include <opaque_fragment>');
+        };
+        m.needsUpdate = true;
+      });
+    });
+
+    var raf = 0, stopped = false;
+    function follow(){
+      if (stopped) return;
+      var ray = window.__npRay;
+      if (ray && !reducedMotion) {
+        var breath = 1 + 0.08 * Math.sin(ray.t * 0.9);
+        dir.set(0.76 - ray.aim * 1.2, 0.58 + ray.aim * 0.6, 0.3).normalize();
+        key.position.set(30 - ray.aim * 45, 28 + ray.aim * 25, 24);
+        key.intensity = 2.0 * breath;
+        uniforms.uNpSheen.value = 0.45 * breath;
+      }
+      raf = requestAnimationFrame(follow);
+    }
+    follow();
+    return function(){ stopped = true; cancelAnimationFrame(raf); };
+  }
+
   var FAQ_SKIN_CFG = {
     fov: 34, camX: -1.6, camY: 6.6, camZ: 39,
     bodyRot:     { x: 0.04,  y: -0.24, z: 0.12 },
@@ -1361,7 +1422,7 @@ window.__npMountFaq = function(){
   };
 
   var canvas = document.getElementById('faqSkinCanvas');
-  var viewer = null, ro = null;
+  var viewer = null, ro = null, stopShader = null;
   if (canvas && window.skinview3d && window.skinview3d.SkinViewer) {
     viewer = new window.skinview3d.SkinViewer({
       canvas: canvas,
@@ -1375,8 +1436,7 @@ window.__npMountFaq = function(){
     viewer.controls.target.set(FAQ_SKIN_CFG.camX, FAQ_SKIN_CFG.camY, 0);
     viewer.camera.position.set(FAQ_SKIN_CFG.camX, FAQ_SKIN_CFG.camY, FAQ_SKIN_CFG.camZ);
     viewer.controls.update();
-    viewer.globalLight.intensity = 3.0;
-    viewer.cameraLight.intensity = 0.6;
+    stopShader = npSkinShader(viewer, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function applyPose(){
       if (!viewer) return;
@@ -1442,6 +1502,7 @@ window.__npMountFaq = function(){
     alive = false;
     ac.abort();
     if (ro) ro.disconnect();
+    if (stopShader) stopShader();
     if (viewer) try { viewer.dispose(); } catch (_) {}
     viewer = null;
   };
