@@ -60,10 +60,10 @@ html.np-leaving .faq-shell{transform:translateY(-8px) scale(.99);opacity:0;filte
 .faq-section-title{margin:0 0 20px;font:700 26px/1.2 var(--sans);letter-spacing:-0.02em;color:#FAFAFA}
 .rules-box,.qa-box{border-radius:18px;border:1px solid rgba(255,255,255,0.08);background:rgba(13,14,18,0.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 48px rgba(0,0,0,0.34);overflow:hidden}
 .rules-list{list-style:none;margin:0;padding:0}
-.rules-list li{display:flex;align-items:flex-start;gap:16px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.06);font:400 14.5px/1.55 var(--sans);color:rgba(242,246,244,0.88);transition:background .18s ease}
+.rules-list li{display:flex;align-items:flex-start;gap:16px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.06);font:400 14.5px/1.55 var(--sans);color:#6F7594;transition:background .18s ease}
 .rules-list li:last-child{border-bottom:none}
 .rules-list li:hover{background:rgba(232,242,255,0.035)}
-.rule-num{flex-shrink:0;min-width:26px;padding-top:1px;font:600 12px/1.5 var(--mono);letter-spacing:0.06em;color:rgba(232,242,255,0.62)}
+.rule-num{flex-shrink:0;min-width:26px;padding-top:1px;font:600 12px/1.5 var(--mono);letter-spacing:0.06em;color:#FAFAFA}
 
 .qa-item{border-bottom:1px solid rgba(255,255,255,0.07)}
 .qa-item:last-child{border-bottom:none}
@@ -167,7 +167,6 @@ html.np-leaving .faq-shell{transform:translateY(-8px) scale(.99);opacity:0;filte
     background: rgba(255, 255, 255, 0.08);
   }
   #np-topbar:hover::before,
-  #np-topbar:focus-within::before,
   #np-topbar.is-active::before {
     opacity: 1;
   }
@@ -830,7 +829,7 @@ html.np-leaving-soft #npBtn.np-authed{
 
   items.forEach(function(el){
     el.addEventListener('mouseenter', function(){ movePill(el); });
-    el.addEventListener('focus', function(){ movePill(el); });
+    el.addEventListener('focus', function(){ if (el.matches && el.matches(':focus-visible')) movePill(el); });
   });
   if (nav) nav.addEventListener('mouseleave', hidePill);
 
@@ -950,7 +949,7 @@ html.np-leaving-soft #npBtn.np-authed{
 
   items.forEach(function(el){
     el.addEventListener('mouseenter', function(){ pinTo(el, false); });
-    el.addEventListener('focus', function(){ pinTo(el, false); });
+    el.addEventListener('focus', function(){ if (el.matches && el.matches(':focus-visible')) pinTo(el, false); });
   });
   nav.addEventListener('mouseleave', function(){
     setTimeout(function(){ if (!nav.matches(':hover')) restore(); }, 10);
@@ -1006,8 +1005,8 @@ html.np-leaving-soft #npBtn.np-authed{
   <section class="faq-section" aria-labelledby="qaTitle">
     <h2 class="faq-section-title" id="qaTitle">Часто задаваемые вопросы</h2>
     <div class="qa-box" id="qaBox">
-      <div class="qa-item is-open">
-        <button type="button" class="qa-trigger" aria-expanded="true">
+      <div class="qa-item">
+        <button type="button" class="qa-trigger" aria-expanded="false">
           <span>Из каких тирлистов я могу перенести свой тир?</span>
           <svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -1040,7 +1039,6 @@ html.np-leaving-soft #npBtn.np-authed{
 
   <footer class="faq-footer">
     <a class="faq-back" href="/"><span class="esc-key">ESC</span> <span>На главную</span></a>
-    <span>C.I.S NetherPot</span>
   </footer>
 </main>
 

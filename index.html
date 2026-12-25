@@ -260,7 +260,6 @@ try{var npRed=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: red
     background: rgba(255, 255, 255, 0.08);
   }
   #np-topbar:hover::before,
-  #np-topbar:focus-within::before,
   #np-topbar.is-active::before {
     opacity: 1;
   }
@@ -923,7 +922,7 @@ html.np-leaving-soft #npBtn.np-authed{
 
   items.forEach(function(el){
     el.addEventListener('mouseenter', function(){ movePill(el); });
-    el.addEventListener('focus', function(){ movePill(el); });
+    el.addEventListener('focus', function(){ if (el.matches && el.matches(':focus-visible')) movePill(el); });
   });
   if (nav) nav.addEventListener('mouseleave', hidePill);
 
@@ -1043,7 +1042,7 @@ html.np-leaving-soft #npBtn.np-authed{
 
   items.forEach(function(el){
     el.addEventListener('mouseenter', function(){ pinTo(el, false); });
-    el.addEventListener('focus', function(){ pinTo(el, false); });
+    el.addEventListener('focus', function(){ if (el.matches && el.matches(':focus-visible')) pinTo(el, false); });
   });
   nav.addEventListener('mouseleave', function(){
     setTimeout(function(){ if (!nav.matches(':hover')) restore(); }, 10);
