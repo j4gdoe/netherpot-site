@@ -6,7 +6,7 @@
 <title>FAQ — C.I.S NetherPot</title>
 <meta name="description" content="Как попасть в топ 10, правила лидерборда и частые вопросы C.I.S NetherPot.">
 <meta name="color-scheme" content="dark">
-<script>try{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}catch(e){}</script>
+<script>try{var ts=Number(sessionStorage.getItem('np_tr_soft')||0);if(ts&&Date.now()-ts<4000){document.documentElement.classList.add('np-entering-soft');sessionStorage.removeItem('np_tr_soft');}else{var t=Number(sessionStorage.getItem('np_tr')||0);if(t&&Date.now()-t<4000){document.documentElement.classList.add('np-entering');sessionStorage.removeItem('np_tr');}}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mc-heads.net" crossorigin>
@@ -571,6 +571,28 @@ html,body{
   }
 }
 /* np-faq-v3:end */
+/* np-soft-tr:start */
+html.np-entering-soft #np-curtain,
+html.np-leaving-soft #np-curtain{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+html.np-leaving-soft #np-topbar{
+  opacity:1!important;
+  filter:none!important;
+}
+html.np-leaving-soft .np-tb-pill{
+  opacity:0!important;
+  transition:opacity .24s ease!important;
+}
+html.np-leaving-soft .faq-shell{
+  transform:translateY(16px);
+  opacity:0;
+  filter:blur(3px);
+  pointer-events:none;
+  transition:transform .3s cubic-bezier(.4,0,1,1),opacity .26s ease,filter .26s ease!important;
+}
+/* np-soft-tr:end */
 </style>
 <!-- np-topbar:head:start -->
 <style id="np-topbar-style">
@@ -1142,6 +1164,28 @@ html,body{
   }
 }
 /* np-faq-v3:end */
+/* np-soft-tr:start */
+html.np-entering-soft #np-curtain,
+html.np-leaving-soft #np-curtain{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+html.np-leaving-soft #np-topbar{
+  opacity:1!important;
+  filter:none!important;
+}
+html.np-leaving-soft .np-tb-pill{
+  opacity:0!important;
+  transition:opacity .24s ease!important;
+}
+html.np-leaving-soft .faq-shell{
+  transform:translateY(16px);
+  opacity:0;
+  filter:blur(3px);
+  pointer-events:none;
+  transition:transform .3s cubic-bezier(.4,0,1,1),opacity .26s ease,filter .26s ease!important;
+}
+/* np-soft-tr:end */
 </style>
 <!-- np-topbar:head:end -->
 </head>
@@ -1162,7 +1206,7 @@ html,body{
   </defs>
 </svg>
 <header id="np-topbar" aria-label="Навигация">
-  <a class="np-tb-brand" href="/index.html" aria-label="netherpot.fun — главная"><span>netherpot.fun</span></a>
+  <a class="np-tb-brand" href="/" aria-label="netherpot.fun — главная"><span>netherpot.fun</span></a>
   <nav class="np-tb-nav" id="npTbNav">
     <span class="np-tb-pill" id="npTbPill" aria-hidden="true"></span>
     <a class="np-tb-item" id="npFaqBtn" href="/faq/" aria-current="page">
@@ -1541,7 +1585,7 @@ function initSideRays(){
   // Мягкое светло-зелёное свечение
   const settings={colorA:parseColor("#FFFFFF"),colorB:parseColor("#71717A"),blend:.5,speed:.8,intensity:1.08,spread:.45,density:5,sharpness:.5,tilt:0,falloff:1.7,glow:1.15,saturation:.35,dust:0,followMouse:true,mouseInfluence:.4,opacity:.82,maxRatio:2};
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,vao=gl.createVertexArray(),size={width:1,height:1},pointer={x:0,y:0,inside:false},aim={value:0,velocity:0},focus={angle:0,strength:0};
-  let time=Math.random()*100,reveal=reduced?1:0,raf=0,last=0,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
+  let time=Math.random()*100,reveal=(reduced||document.documentElement.classList.contains('np-entering-soft'))?1:0,raf=0,last=0,pageVisible=document.visibilityState!=="hidden",lost=false,resizePending=false;
   function applyResize(){const rect=container.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,settings.maxRatio,Math.sqrt(PIXEL_BUDGET/(w*h))),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}size.width=w;size.height=h}
   function resize(){resizePending=true;wake()}
   function pointerAngle(){const x=(pointer.x-size.width/2)/size.height,y=(size.height/2-pointer.y)/size.height,aspect=size.width/size.height;return wrapAngle(Math.atan2(y-0.62,x-(aspect*.5+.1))+2.48-settings.tilt)}
@@ -1625,15 +1669,30 @@ initSideRays();
 <script>
 (function(){
   var doc=document.documentElement,leaving=false,reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(doc.classList.contains('np-entering')){requestAnimationFrame(function(){requestAnimationFrame(function(){doc.classList.remove('np-entering');});});}
-  window.addEventListener('pageshow',function(){leaving=false;doc.classList.remove('np-leaving','np-entering');});
+  if(doc.classList.contains('np-entering')||doc.classList.contains('np-entering-soft')){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      doc.classList.remove('np-entering','np-entering-soft');
+    });});
+  }
+  window.addEventListener('pageshow',function(){
+    leaving=false;
+    doc.classList.remove('np-leaving','np-entering','np-leaving-soft','np-entering-soft');
+  });
   window.__npGo=function(url){
     if(!url||leaving)return;
     if(reduced){window.location.href=url;return;}
     leaving=true;
-    try{sessionStorage.setItem('np_tr',String(Date.now()));}catch(e){}
-    doc.classList.add('np-leaving');
-    setTimeout(function(){window.location.href=url;},290);
+    var path=url;
+    try{path=new URL(url,window.location.href).pathname;}catch(_){}
+    if(path==='/'||/^\/index\.html$/i.test(path)){
+      try{sessionStorage.setItem('np_tr_soft',String(Date.now()));}catch(e){}
+      doc.classList.add('np-leaving-soft');
+      setTimeout(function(){window.location.href=url;},420);
+    }else{
+      try{sessionStorage.setItem('np_tr',String(Date.now()));}catch(e){}
+      doc.classList.add('np-leaving');
+      setTimeout(function(){window.location.href=url;},290);
+    }
   };
   document.addEventListener('click',function(e){
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
